@@ -1,0 +1,42 @@
+export com.surge.server.modules.system.entity.Dict
+    -> package com.surge.server.modules.system.entity.dto
+
+import jakarta.validation.constraints.NotBlank
+import jakarta.validation.constraints.NotNull
+
+// 字典视图
+DictView {
+    #allScalars
+    dictItems {
+        #allScalars
+    }
+}
+
+// 字典简单视图
+DictSelfView {
+    #allScalars
+}
+
+// 字典查询条件
+specification DictSpec {
+    like/i(name)
+
+    like/i(code)
+
+    eq(status)
+}
+
+input DictSaveDto {
+    @NotBlank
+    name
+
+    @NotBlank
+    code
+
+    @NotNull
+    status
+
+    description
+}
+
+

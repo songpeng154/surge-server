@@ -1,0 +1,10 @@
+export com.surge.server.modules.system.entity.Organization
+    -> package com.surge.server.modules.system.entity.dto
+
+OrganizationView {
+    id
+    name
+    status
+    deleted
+}
+

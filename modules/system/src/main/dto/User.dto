@@ -1,0 +1,134 @@
+export com.surge.server.modules.system.entity.User
+    -> package com.surge.server.modules.system.dto
+
+import jakarta.validation.constraints.NotBlank
+import jakarta.validation.constraints.NotNull
+import jakarta.validation.constraints.Pattern
+import jakarta.validation.constraints.Email
+import com.surge.server.common.constant.RegexConstant
+import com.surge.server.infra.translation.annotation.Translator
+import com.surge.server.infra.translation.enums.TranslationType
+
+input UserSaveDto {
+    @NotNull
+    @Pattern(regexp = RegexConstant.ACCOUNT_REGEX, message = "账号必须是8-16位的数字或字母组合")
+    account
+
+    @Email
+    email
+
+    @Pattern(regexp = RegexConstant.PHONE_REGEX, message = "手机号码格式错误")
+    phoneNumber
+
+    @NotNull
+    password
+
+    gender
+
+    avatar
+
+    @NotNull
+    status
+
+    @NotNull
+    @Pattern(regexp = RegexConstant.NICKNAME_REGEX, message = "昵称必须是2-8位的数字或字母组合")
+    nickname
+
+    /**
+     * 角色 ID 列表
+     */
+    id(roles)? as roleIds
+
+    /**
+     * 组织 ID
+     */
+    id(organization) as organizationId
+}
+
+input UserUpdateStatusDto {
+    @NotNull
+    status
+}
+
+
+// 用户视图
+UserView {
+    #allScalars
+    -password
+
+    /**
+    * 性别名称
+    */
+    @Translator(type = TranslationType.DICT, dictCode = "COMMON:GENDER")
+    genderName: String?
+
+    /**
+   * 状态名称
+   */
+    @Translator(type = TranslationType.DICT, dictCode = "SYS:USER:STATUS")
+    statusName: String?
+
+    /**
+     * 创建人名称
+     */
+    @Translator(type = TranslationType.USER_ID_TO_NAME)
+    createByName: String?
+
+    roles {
+        #allScalars
+    }
+}
+
+// 简单用户视图
+UserSelfView {
+    #allScalars
+
+    /**
+    * 性别名称
+    */
+    @Translator(type = TranslationType.DICT, dictCode = "COMMON:GENDER")
+    genderName: String?
+
+    /**
+   * 状态名称
+   */
+    @Translator(type = TranslationType.DICT, dictCode = "SYS:USER:STATUS")
+    statusName: String?
+
+    /**
+     * 创建人名称
+     */
+    @Translator(type = TranslationType.USER_ID_TO_NAME)
+    createByName: String?
+    -password
+}
+
+// 用户查询条件
+specification UserSpec {
+    eq(organizationId)
+
+    eq(account)
+
+    eq(email)
+
+    eq(phoneNumber)
+
+    eq(status)
+
+    eq(gender)
+
+    like/i(nickname)
+}
+
+// 用户分配角色
+input UserAssignRolesDto {
+    @NotNull
+    id!
+
+    @NotNull
+    id(roles) as roleIds
+}
+
+
+
+

@@ -1,0 +1,26 @@
+services:
+  mysql:
+    image: mysql:8.4.5
+    container_name: mysql-8.4.5
+    restart: always
+    ports:
+      - "${MYSQL_PORT}:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    volumes:
+      - ./mysql/data:/var/lib/mysql
+      - ./mysql/log:/var/log/mysql
+      - ./mysql/conf:/etc/mysql/conf.d
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+  redis:
+    image: redis:8.6.2
+    container_name: redis-8.6.2
+    restart: always
+    ports:
+      - "${REDIS_PORT}:6379"
+    volumes:
+      - ./redis/data:/data
+      - ./redis/config/redis.conf:/etc/redis/redis.conf  # 挂载这份配置文件
+    command: redis-server /etc/redis/redis.conf --requirepass ${REDIS_PASSWORD}

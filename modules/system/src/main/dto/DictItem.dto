@@ -1,0 +1,52 @@
+export com.surge.server.modules.system.entity.DictItem
+    -> package com.surge.server.modules.system.entity.dto
+
+import jakarta.validation.constraints.NotBlank
+import jakarta.validation.constraints.NotNull
+
+DictItemView {
+    #allScalars
+
+    dict {
+        #allScalars
+    }
+}
+
+DictItemSelfView {
+    #allScalars
+
+    flat(dict) {
+        code as dictCode
+    }
+}
+
+specification DictItemSpec {
+    @NotNull
+    eq(dictId)!
+
+    like/i(label)
+
+    eq(status)
+}
+
+input DictItemSaveDto {
+    @NotNull
+    dictId
+
+    @NotBlank
+    label
+
+    @NotBlank
+    value
+
+    @NotNull
+    status
+
+    description
+
+    sortNum
+
+    themeColor
+
+    themeType
+}

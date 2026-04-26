@@ -1,0 +1,103 @@
+export com.surge.server.modules.system.entity.Permission
+    -> package com.surge.server.modules.system.dto
+
+import jakarta.validation.constraints.NotBlank
+import jakarta.validation.constraints.NotNull
+
+PermissionView {
+    #allScalars
+
+    parentId
+
+    parent {
+        #allScalars
+    }
+}
+
+PermissionSelfView {
+    #allScalars
+
+    parentId
+}
+
+// 权限查询条件
+specification PermissionSpec {
+    like/i(name)
+
+    eq(parentId)
+
+    eq(type)
+}
+
+input PermissionCreateDto {
+    @NotBlank
+    name
+
+    parentId
+
+    @NotNull
+    type
+
+    path
+
+    pathParams
+
+    permission
+
+    icon
+
+    affixTab
+
+    ignoreAuth
+
+    keepAlive
+
+    iframeSrc
+
+    customizeIframeComponent
+
+    hideMenu
+
+    disabledMenu
+
+    sortNum
+}
+
+input PermissionUpdateDto {
+    @NotNull
+    id
+
+    @NotBlank
+    name
+
+    parentId
+
+    @NotNull
+    type
+
+    path
+
+    pathParams
+
+    permission
+
+    icon
+
+    affixTab
+
+    ignoreAuth
+
+    keepAlive
+
+    iframeSrc
+
+    customizeIframeComponent
+
+    hideMenu
+
+    disabledMenu
+
+    sortNum
+}
+
+

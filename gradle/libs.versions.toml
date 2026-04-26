@@ -1,0 +1,24 @@
+[versions]
+springboot = "3.5.10"
+lombok = "1.18.38"
+jimmer = "0.10.6"
+saToken = "1.44.0"
+redisson = "4.3.1"
+
+[libraries]
+
+spring-boot-dependencies = { module = "org.springframework.boot:spring-boot-dependencies", version.ref = "springboot" }
+spring-boot-starter-web = { module = "org.springframework.boot:spring-boot-starter-web" }
+spring-boot-starter-test = { module = "org.springframework.boot:spring-boot-starter-test" }
+spring-boot-starter-validation = { module = "org.springframework.boot:spring-boot-starter-validation" }
+spring-boot-configuration-processor = { module = "org.springframework.boot:spring-boot-configuration-processor" }
+
+mysql-connector = { module = "com.mysql:mysql-connector-j" }
+redisson = { module = "org.redisson:redisson-spring-boot-starter", version.ref = "redisson" }
+
+lombok = { module = "org.projectlombok:lombok", version.ref = "lombok" }
+jimmer-spring = { module = "org.babyfish.jimmer:jimmer-spring-boot-starter", version.ref = "jimmer" }
+jimmer-apt = { module = "org.babyfish.jimmer:jimmer-apt", version.ref = "jimmer" }
+
+[plugins]
+springboot = { id = "org.springframework.boot", version.ref = "springboot" }

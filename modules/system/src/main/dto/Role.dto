@@ -1,0 +1,42 @@
+export com.surge.server.modules.system.entity.Role
+    -> package com.surge.server.modules.system.dto
+
+import jakarta.validation.constraints.NotBlank
+import jakarta.validation.constraints.NotNull
+
+
+RoleView {
+    #allScalars
+    permissions {
+        #allScalars
+    }
+}
+
+RoleSelfView {
+    #allScalars
+}
+
+
+// 角色查询条件
+specification RoleSpec {
+    like/i(name)
+
+    eq(code)
+
+    eq(status)
+}
+
+input RoleSaveDto {
+    @NotBlank
+    name
+
+    @NotBlank
+    code
+
+    @NotNull
+    status
+
+    description
+
+    id(permissions)? as permissionIds
+}
