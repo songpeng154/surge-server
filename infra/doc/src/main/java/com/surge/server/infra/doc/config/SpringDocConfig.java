@@ -1,0 +1,201 @@
+package com.surge.server.infra.doc.config;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import io.swagger.v3.oas.models.Components;
+import io.swagger.v3.oas.models.OpenAPI;
+import io.swagger.v3.oas.models.info.Contact;
+import io.swagger.v3.oas.models.info.Info;
+import io.swagger.v3.oas.models.security.SecurityRequirement;
+import io.swagger.v3.oas.models.security.SecurityScheme;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springdoc.core.customizers.OpenApiCustomizer;
+import org.springdoc.core.customizers.OperationCustomizer;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+
+/**
+ * SpringDoc + therapi-runtime-javadoc 配置。
+ * <p>
+ * 由于 Jimmer APT 编译期间生成的 DTO 类型在 Therapi 提取时尚未完全解析，
+ * 导致 __Javadoc.json 中参数类型记录为短名（如 "UserSpec"）而非全限定名。
+ * Therapi 运行时加载 JSON 时无法识别这些短名类型，会直接丢弃对应方法的文档。
+ * <p>
+ * 本配置通过直接读取 __Javadoc.json 文件并按方法名模糊匹配来绕过此问题。
+ */
+@Configuration
+public class SpringDocConfig {
+    private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
+
+    /**
+     * 缓存：类全限定名 -> 该类的 Javadoc JSON 数据
+     */
+    private final Map<String, JavadocData> javadocCache = new ConcurrentHashMap<>();
+
+    /**
+     * 记录 tag 名称映射：默认名(如 user-controller) -> 类级 Javadoc 描述(如 用户相关接口)
+     */
+    private final Map<String, String> tagNameMapping = new ConcurrentHashMap<>();
+    
+    
+    
+    // @Value("${sa-token.token-name}") todo:待接入 sa-token
+    String tokenName = "Authorization";
+    
+    @Bean
+    @ConfigurationProperties(prefix = "springdoc.open-api.info")
+    public Info getInfo() {
+        return new Info();
+    }
+    
+    @Bean
+    public OpenAPI customOpenAPI() {
+        OpenAPI openAPI = new OpenAPI();
+        Components components = new Components()
+                .addSecuritySchemes(
+                        tokenName,
+                        new SecurityScheme()
+                                .type(SecurityScheme.Type.APIKEY)
+                                .in(SecurityScheme.In.HEADER)
+                                .name(this.tokenName)
+                );
+        return openAPI.components(components)
+                .addSecurityItem(new SecurityRequirement().addList(tokenName));
+    }
+
+    
+    
+    /**
+     * 解决 Jimmer APT 编译期间 DTO 未决类型导致 Therapi 丢失包名，
+     * 进而导致 SpringDoc 精确匹配方法签名失败的问题。
+     * 直接读取 __Javadoc.json 文件，用方法名模糊匹配来兜底。
+     */
+    @Bean
+    public OperationCustomizer jimmerJavadocOperationCustomizer() {
+        return (operation, handlerMethod) -> {
+            String methodName = handlerMethod.getMethod().getName();
+            Class<?> controllerClass = handlerMethod.getBeanType();
+
+            // 直接从 __Javadoc.json 文件读取，绕过 Therapi 的运行时类型解析
+            JavadocData javadocData = getJavadocData(controllerClass);
+            if (javadocData == null) {
+                return operation;
+            }
+
+            // ---- 用类级 Javadoc 替换 tag 名称 ----
+            String classDoc = extractSummary(javadocData.doc);
+            if (!classDoc.isEmpty() && operation.getTags() != null) {
+                List<String> newTags = new ArrayList<>();
+                for (String tag : operation.getTags()) {
+                    tagNameMapping.put(tag, classDoc);
+                    newTags.add(classDoc);
+                }
+                operation.setTags(newTags);
+            }
+
+            // ---- 用方法级 Javadoc 填充 summary / description ----
+            if (operation.getSummary() == null || operation.getSummary().trim().isEmpty()) {
+                if (javadocData.methods != null) {
+                    for (MethodDoc methodDoc : javadocData.methods) {
+                        if (methodName.equals(methodDoc.name) && methodDoc.doc != null) {
+                            String summary = extractSummary(methodDoc.doc);
+                            if (!summary.isEmpty()) {
+                                operation.setSummary(summary);
+                                operation.setDescription(summary);
+                            }
+                            break;
+                        }
+                    }
+                }
+            }
+
+            return operation;
+        };
+    }
+
+    /**
+     * 将顶层 tags 列表中的 name 也替换为类级 Javadoc 描述，与 operation 内的 tag 保持一致。
+     */
+    @Bean
+    public OpenApiCustomizer tagRenamingCustomizer() {
+        return openApi -> {
+            if (openApi.getTags() == null) {
+                return;
+            }
+            // 去重：多个旧 tag 可能映射到同一个新名字
+            Map<String, io.swagger.v3.oas.models.tags.Tag> deduped = new HashMap<>();
+            for (io.swagger.v3.oas.models.tags.Tag tag : openApi.getTags()) {
+                String newName = tagNameMapping.getOrDefault(tag.getName(), tag.getName());
+                tag.setName(newName);
+                deduped.putIfAbsent(newName, tag);
+            }
+            openApi.setTags(new ArrayList<>(deduped.values()));
+        };
+    }
+
+    /**
+     * 直接从 classpath 加载 __Javadoc.json 文件，绕过 Therapi 的运行时解析。
+     */
+    private JavadocData getJavadocData(Class<?> clazz) {
+        return javadocCache.computeIfAbsent(clazz.getName(), className -> {
+            // __Javadoc.json 的路径规则：与 .class 文件同目录，文件名为 ClassName__Javadoc.json
+            String resourcePath = className.replace('.', '/') + "__Javadoc.json";
+            try (InputStream is = clazz.getClassLoader().getResourceAsStream(resourcePath)) {
+                if (is == null) return null;
+                return OBJECT_MAPPER.readValue(is, JavadocData.class);
+            } catch (Exception e) {
+                return null;
+            }
+        });
+    }
+
+    /**
+     * 从 Javadoc 字符串中提取第一行有意义的描述文本（去掉 @param、@return 等标签行）。
+     */
+    private String extractSummary(String doc) {
+        if (doc == null || doc.isBlank()) {
+            return "";
+        }
+        StringBuilder sb = new StringBuilder();
+        for (String line : doc.split("\\n")) {
+            String trimmed = line.trim();
+            // 跳过 @param, @return, @throws 等标签行
+            if (trimmed.startsWith("@")) {
+                break;
+            }
+            if (!trimmed.isEmpty()) {
+                if (!sb.isEmpty()) {
+                    sb.append(" ");
+                }
+                sb.append(trimmed);
+            }
+        }
+        return sb.toString();
+    }
+
+    /**
+     * 对应 __Javadoc.json 的数据结构
+     */
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    static class JavadocData {
+        public String doc;
+        public List<MethodDoc> methods;
+    }
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    static class MethodDoc {
+        public String name;
+        public List<String> paramTypes;
+        public String doc;
+    }
+}
