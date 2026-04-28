@@ -8,7 +8,7 @@ import com.surge.server.modules.system.entity.DictItem;
 import com.surge.server.modules.system.entity.dto.DictItemSaveDto;
 import com.surge.server.modules.system.entity.dto.DictItemSelfView;
 import com.surge.server.modules.system.entity.dto.DictItemView;
-import com.surge.server.modules.system.enums.SystemModuleCodeEnum;
+import com.surge.server.modules.system.enums.SystemCode;
 import com.surge.server.modules.system.repository.DictItemRepository;
 import lombok.RequiredArgsConstructor;
 import org.babyfish.jimmer.Specification;
@@ -166,7 +166,7 @@ public class DictItemServiceImpl implements DictItemService {
     public void ensureDictItemExist(Long id) {
         boolean b = dictItemRepository.validateDictItemExists(id);
         if (!b)
-            throw new BusinessException(SystemModuleCodeEnum.DICT_ITEM_NOT_FOUND);
+            throw new BusinessException(SystemCode.DICT_ITEM_NOT_FOUND);
     }
     
     /**

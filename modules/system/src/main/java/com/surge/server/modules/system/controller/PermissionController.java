@@ -26,7 +26,7 @@ public class PermissionController {
      * @param permissionSpec 查询参数
      * @return 权限列表
      */
-    @GetMapping("/list")
+    @GetMapping("/")
     public R<List<PermissionSelfView>> getPermissionList(PermissionSpec permissionSpec) {
         List<PermissionSelfView> list = permissionService.getListSpec(permissionSpec);
         return R.success(list);
@@ -38,8 +38,8 @@ public class PermissionController {
      * @param id 权限 id
      * @return 权限详情
      */
-    @GetMapping("/detail")
-    public R<PermissionView> getPermissionDetail(@NotNull Long id) {
+    @GetMapping("/{id}")
+    public R<PermissionView> getPermissionDetail(@PathVariable @NotNull Long id) {
         PermissionView detail = permissionService.getDetailById(id);
         return R.success(detail);
     }
@@ -47,12 +47,12 @@ public class PermissionController {
     /**
      * 创建权限
      *
-     * @param permissionCreateDto 权限创建参数
+     * @param permissionSaveDto 权限创建参数
      * @return 权限 id
      */
-    @PostMapping("/create")
-    public R<Long> createPermission(@RequestBody @Validated PermissionCreateDto permissionCreateDto) {
-        long id = permissionService.create(permissionCreateDto);
+    @PostMapping("/")
+    public R<Long> createPermission(@RequestBody @Validated PermissionSaveDto permissionSaveDto) {
+        long id = permissionService.create(permissionSaveDto);
         return R.success(id);
     }
     
@@ -61,8 +61,8 @@ public class PermissionController {
      *
      * @param permissionUpdateDto 权限更新参数
      */
-    @PutMapping("/update")
-    public R<Void> updatePermission(@RequestBody @Validated PermissionUpdateDto permissionUpdateDto) {
+    @PutMapping("/")
+    public R<Void> updatePermission(@RequestBody @Validated PermissionSaveDto permissionUpdateDto) {
         permissionService.update(permissionUpdateDto);
         return R.success();
     }
@@ -73,8 +73,8 @@ public class PermissionController {
      * @param id 权限 id
      * @return 成功
      */
-    @DeleteMapping("/delete")
-    public R<Void> deletePermission(@NotNull Long id) {
+    @DeleteMapping("/{id}")
+    public R<Void> deletePermission(@PathVariable @NotNull Long id) {
         permissionService.deleteById(id);
         return R.success();
     }

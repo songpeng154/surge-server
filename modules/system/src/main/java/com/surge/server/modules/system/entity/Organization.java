@@ -44,6 +44,9 @@ public interface Organization extends BaseEntity {
     @LogicalDeleted("true")
     boolean deleted();
     
+    /**
+     * 父组织
+     */
     @ManyToOne
     @Nullable
     Organization parent();

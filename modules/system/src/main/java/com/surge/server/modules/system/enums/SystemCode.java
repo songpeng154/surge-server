@@ -9,7 +9,7 @@ import lombok.RequiredArgsConstructor;
  */
 @RequiredArgsConstructor
 @Getter
-public enum SystemModuleCodeEnum implements BaseCodeEnum {
+public enum SystemCode implements BaseCodeEnum {
     /**
      * 10000 用户相关
      */
@@ -27,6 +27,8 @@ public enum SystemModuleCodeEnum implements BaseCodeEnum {
     ROLE_EXISTS(20002, "角色已存在"),
     ROLE_NAME_EXISTS(20003, "角色名已存在"),
     ROLE_CODE_EXISTS(20004, "角色标识已存在"),
+    ROLE_ILLEGAL_USER_ID(20005, "无法设置非法用户，ID 为: %s"),
+    ROLE_ILLEGAL_ORG_ID(20006, "无法设置非法组织，ID 为: %s"),
     
     /**
      * 30000 组织相关

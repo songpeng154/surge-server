@@ -82,7 +82,7 @@ public interface UserService {
      *
      * @param userAssignRolesDto 用户分配角色参数
      */
-    void assignRoles(UserAssignRolesDto userAssignRolesDto);
+    void assignRoles(long id,UserAssignRolesDto userAssignRolesDto);
     
     /**
      * 确保用户存在

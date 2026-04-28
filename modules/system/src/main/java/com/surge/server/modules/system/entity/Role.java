@@ -46,6 +46,13 @@ public interface Role extends BaseEntity {
     @LogicalDeleted("true")
     boolean deleted();
     
+    
+    /**
+     * 用户列表
+     */
+    @ManyToMany(mappedBy = "roles")
+    List<User> users();
+    
     /**
      * 权限列表
      */

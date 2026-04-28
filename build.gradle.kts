@@ -37,6 +37,11 @@ allprojects {
     dependencies {
         // 统一版本管理：使用 enforcedPlatform 强制所有模块严格遵守 Spring Boot BOM 版本，防止第三方库越级
         implementation(enforcedPlatform(rootLibs.spring.boot.dependencies))
+        
+        // 使得所有模块都可以提取 Javadoc 到运行时供 SpringDoc 读取
+        annotationProcessor(rootLibs.therapi.javadoc.scribe)
+        // 供代码里获取 javadoc 的 API
+        implementation(rootLibs.therapi.javadoc)
 
         // 统一注解处理器：Lombok 与 Jimmer
         compileOnly(rootLibs.lombok)

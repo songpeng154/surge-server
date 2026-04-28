@@ -5,6 +5,5 @@ OrganizationView {
     id
     name
     status
-    deleted
 }
 

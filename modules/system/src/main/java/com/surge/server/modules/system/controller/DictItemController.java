@@ -72,9 +72,9 @@ public class DictItemController {
     }
     
     /**
-     * 更新字典
+     * 更新字典项
      *
-     * @param id  字典 id
+     * @param id  字典项 id
      * @param dto 字典更新参数
      * @return 更新结果
      */
@@ -85,9 +85,9 @@ public class DictItemController {
     }
     
     /**
-     * 删除字典
+     * 删除字典项
      *
-     * @param id 字典 id
+     * @param id 字典项 id
      * @return 删除结果
      */
     @DeleteMapping("/{id}")

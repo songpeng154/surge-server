@@ -20,8 +20,6 @@ import org.jspecify.annotations.Nullable;
 @GeneratedBy(
         file = "<system>/src/main/dto/Dict.dto"
 )
-@Description("字典类型表\n"
-                + "对应数据库表: sys_dict\n")
 public class DictSpec implements JSpecification<Dict, DictTable> {
     /**
      * 字典名称

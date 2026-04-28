@@ -50,6 +50,15 @@ input UserUpdateStatusDto {
     status
 }
 
+// 用户分配角色
+input UserAssignRolesDto {
+    /**
+    * 角色 ID 列表
+    */
+    @NotNull
+    id(roles) as roleIds
+}
+
 
 // 用户视图
 UserView {
@@ -120,14 +129,7 @@ specification UserSpec {
     like/i(nickname)
 }
 
-// 用户分配角色
-input UserAssignRolesDto {
-    @NotNull
-    id!
 
-    @NotNull
-    id(roles) as roleIds
-}
 
 
 

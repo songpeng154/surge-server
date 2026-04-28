@@ -50,6 +50,33 @@ public class RoleTableEx extends RoleTable implements TableExProxy<Role, RoleTab
     }
 
     /**
+     * 用户列表
+     */
+    public UserTableEx users() {
+        __beforeJoin();
+        if (raw != null) {
+            return new UserTableEx(raw.joinImplementor(RoleProps.USERS.unwrap()));
+        }
+        return new UserTableEx(joinOperation(RoleProps.USERS.unwrap()));
+    }
+
+    /**
+     * 用户列表
+     */
+    public UserTableEx users(JoinType joinType) {
+        __beforeJoin();
+        if (raw != null) {
+            return new UserTableEx(raw.joinImplementor(RoleProps.USERS.unwrap(), joinType));
+        }
+        return new UserTableEx(joinOperation(RoleProps.USERS.unwrap(), joinType));
+    }
+
+    @Override
+    public Predicate users(Function<UserTableEx, Predicate> block) {
+        return exists(RoleProps.USERS.unwrap(), block);
+    }
+
+    /**
      * 权限列表
      */
     public PermissionTableEx permissions() {

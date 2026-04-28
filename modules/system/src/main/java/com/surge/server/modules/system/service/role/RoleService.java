@@ -2,6 +2,7 @@ package com.surge.server.modules.system.service.role;
 
 import com.surge.server.infra.orm.entity.PageParam;
 import com.surge.server.infra.orm.entity.PageResult;
+import com.surge.server.modules.system.dto.RoleAssignUsersDto;
 import com.surge.server.modules.system.dto.RoleSaveDto;
 import com.surge.server.modules.system.dto.RoleSelfView;
 import com.surge.server.modules.system.dto.RoleView;
@@ -53,6 +54,14 @@ public interface RoleService {
      * @param roleDto 角色参数
      */
     void update(long id, RoleSaveDto roleDto);
+
+    /**
+     * 为角色分配用户
+     *
+     * @param id                    角色 id
+     * @param roleAssignUsersDto    用户列表
+     */
+    void assignUsers(long id, RoleAssignUsersDto roleAssignUsersDto);
     
     /**
      * 根据 ID 删除角色

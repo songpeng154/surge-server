@@ -50,6 +50,9 @@ public interface RoleProps extends BaseEntityProps, Selection<Role> {
     TypedProp.Scalar<Role, Boolean> DELETED = 
         TypedProp.scalar(ImmutableType.get(Role.class).getProp("deleted"));
 
+    TypedProp.ReferenceList<Role, User> USERS = 
+        TypedProp.referenceList(ImmutableType.get(Role.class).getProp("users"));
+
     TypedProp.ReferenceList<Role, Permission> PERMISSIONS = 
         TypedProp.referenceList(ImmutableType.get(Role.class).getProp("permissions"));
 
@@ -82,6 +85,8 @@ public interface RoleProps extends BaseEntityProps, Selection<Role> {
      * 逻辑删除
      */
     PropExpression<Boolean> deleted();
+
+    Predicate users(Function<UserTableEx, Predicate> block);
 
     Predicate permissions(Function<PermissionTableEx, Predicate> block);
 }

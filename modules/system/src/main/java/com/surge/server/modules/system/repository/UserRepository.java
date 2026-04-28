@@ -42,6 +42,21 @@ public class UserRepository extends BaseRepository<User> {
     }
     
     /**
+     * 更新用户角色
+     *
+     * @param id 用户 id
+     * @return 被删除 true 未删除 false
+     */
+    public void updateUserRole(long id, List<Long> roleIds) {
+        // updatePropertyById(id, table.roles(), roleIds);
+        // sql.createQuery(table)
+        //         .where(table.id().eq(id))
+        //         .update()
+        //         .set(table.roleIds(), roleIds)
+        //         .execute();
+    }
+    
+    /**
      * 验证用户是否存在
      *
      * @param id 用户 id

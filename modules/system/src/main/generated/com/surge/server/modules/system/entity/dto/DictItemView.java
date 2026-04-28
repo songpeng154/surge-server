@@ -374,8 +374,6 @@ public class DictItemView implements View<DictItem> {
     }
 
     @GeneratedBy
-    @Description("字典类型表\n"
-                    + "对应数据库表: sys_dict\n")
     public static class TargetOf_dict implements View<Dict> {
         public static final DtoMetadata<Dict, TargetOf_dict> METADATA = 
             new DtoMetadata<Dict, TargetOf_dict>(

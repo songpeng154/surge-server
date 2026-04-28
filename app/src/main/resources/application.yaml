@@ -18,6 +18,20 @@ spring:
     date-format: yyyy-MM-dd HH:mm:ss
     time-zone: GMT+8
 
+springdoc:
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui
+  api-docs:
+    enabled: true
+    path: /api-docs
+  open-api:
+    info:
+      title: Surge 接口文档
+      version: ${version}
+      description: RBAC管理后台
+
+
 ############# Sa-Token 配置 (文档: https://sa-token.cc) ##############
 # sa-token:
 #   # token 名称（同时也是 cookie 名称）

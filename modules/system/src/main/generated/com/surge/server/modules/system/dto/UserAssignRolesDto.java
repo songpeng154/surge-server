@@ -47,14 +47,7 @@ public class UserAssignRolesDto implements Input<User> {
     );
 
     /**
-     * 用户 ID
-     */
-    @FixedInputField
-    @NotNull
-    private Long id;
-
-    /**
-     * 角色列表
+     * 角色 ID 列表
      */
     @FixedInputField
     @NotNull
@@ -64,24 +57,10 @@ public class UserAssignRolesDto implements Input<User> {
     }
 
     public UserAssignRolesDto(@NonNull User base) {
-        this.id = base.id();
         this.roleIds = ROLE_IDS_ACCESSOR.get(base);
     }
 
-    @Description("用户 ID\n")
-    @NotNull
-    public long getId() {
-        if (id == null) {
-            throw new IllegalStateException("The property \"id\" is not specified");
-        }
-        return id;
-    }
-
-    public void setId(long id) {
-        this.id = id;
-    }
-
-    @Description("角色列表\n")
+    @Description("角色 ID 列表\n")
     @NonNull
     @NotNull
     public List<Long> getRoleIds() {
@@ -103,7 +82,6 @@ public class UserAssignRolesDto implements Input<User> {
 
     public User toEntityById(@Nullable Long id) {
         return UserDraft.$.produce(__draft -> {
-            __draft.setId(this.id);
             ROLE_IDS_ACCESSOR.set(__draft, this.roleIds != null ? this.roleIds : Collections.emptyList());
             if (id != null) {
                 __draft.setId(id);
@@ -113,8 +91,7 @@ public class UserAssignRolesDto implements Input<User> {
 
     @Override
     public int hashCode() {
-        int hash = Long.hashCode(id);
-        hash = hash * 31 + Objects.hashCode(roleIds);
+        int hash = Objects.hashCode(roleIds);
         return hash;
     }
 
@@ -124,9 +101,6 @@ public class UserAssignRolesDto implements Input<User> {
             return false;
         }
         UserAssignRolesDto other = (UserAssignRolesDto) o;
-        if (!Objects.equals(id, other.id)) {
-            return false;
-        }
         if (!Objects.equals(roleIds, other.roleIds)) {
             return false;
         }
@@ -137,8 +111,7 @@ public class UserAssignRolesDto implements Input<User> {
     public String toString() {
         StringBuilder builder = new StringBuilder();
         builder.append("UserAssignRolesDto").append('(');
-        builder.append("").append("id=").append(id);
-        builder.append(", ").append("roleIds=").append(roleIds);
+        builder.append("").append("roleIds=").append(roleIds);
         builder.append(')');
         return builder.toString();
     }
@@ -147,14 +120,7 @@ public class UserAssignRolesDto implements Input<User> {
             withPrefix = ""
     )
     public static class Builder {
-        private Long id;
-
         private List<Long> roleIds;
-
-        public Builder id(long id) {
-            this.id = Objects.requireNonNull(id, "The property \"id\" cannot be null");
-            return this;
-        }
 
         public Builder roleIds(List<Long> roleIds) {
             this.roleIds = Objects.requireNonNull(roleIds, "The property \"roleIds\" cannot be null");
@@ -163,10 +129,6 @@ public class UserAssignRolesDto implements Input<User> {
 
         public UserAssignRolesDto build() {
             UserAssignRolesDto _input = new UserAssignRolesDto();
-            if (id == null) {
-                throw Input.unknownNonNullProperty(UserAssignRolesDto.class, "id");
-            }
-            _input.setId(id);
             if (roleIds == null) {
                 throw Input.unknownNonNullProperty(UserAssignRolesDto.class, "roleIds");
             }

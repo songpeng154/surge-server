@@ -1,9 +1,6 @@
 package com.surge.server.modules.system.service.permission;
 
-import com.surge.server.modules.system.dto.PermissionCreateDto;
-import com.surge.server.modules.system.dto.PermissionSelfView;
-import com.surge.server.modules.system.dto.PermissionUpdateDto;
-import com.surge.server.modules.system.dto.PermissionView;
+import com.surge.server.modules.system.dto.*;
 import com.surge.server.modules.system.entity.Permission;
 import com.surge.server.modules.system.repository.PermissionRepository;
 import lombok.RequiredArgsConstructor;
@@ -42,22 +39,22 @@ public class PermissionServiceImpl implements PermissionService {
     /**
      * 创建权限
      *
-     * @param permissionCreateDto 权限创建参数
+     * @param permissionSaveDto 权限创建参数
      * @return 权限 id
      */
     @Override
-    public long create(PermissionCreateDto permissionCreateDto) {
-        return permissionRepository.insert(permissionCreateDto).getModifiedEntity().id();
+    public long create(PermissionSaveDto permissionSaveDto) {
+        return permissionRepository.insert(permissionSaveDto).getModifiedEntity().id();
     }
     
     /**
      * 更新权限
      *
-     * @param permissionUpdateDto 权限更新参数
+     * @param permissionSaveDto 权限更新参数
      */
     @Override
-    public void update(PermissionUpdateDto permissionUpdateDto) {
-        permissionRepository.update(permissionUpdateDto);
+    public void update(PermissionSaveDto permissionSaveDto) {
+        permissionRepository.update(permissionSaveDto);
     }
     
     /**

@@ -40,3 +40,12 @@ input RoleSaveDto {
 
     id(permissions)? as permissionIds
 }
+
+// 为角色分配用户
+input RoleAssignUsersDto {
+    /**
+     * 用户ID列表
+     */
+    @NotNull
+    id(users) as userIds
+}

@@ -29,8 +29,6 @@ import org.jspecify.annotations.Nullable;
 @JsonDeserialize(
         builder = DictSaveDto.Builder.class
 )
-@Description("字典类型表\n"
-                + "对应数据库表: sys_dict\n")
 public class DictSaveDto implements Input<Dict> {
     public static final DtoMetadata<Dict, DictSaveDto> METADATA = 
         new DtoMetadata<Dict, DictSaveDto>(

@@ -111,6 +111,11 @@ public class RoleTable extends AbstractTypedTable<Role> implements RoleProps {
     }
 
     @Override
+    public Predicate users(Function<UserTableEx, Predicate> block) {
+        return exists(RoleProps.USERS.unwrap(), block);
+    }
+
+    @Override
     public Predicate permissions(Function<PermissionTableEx, Predicate> block) {
         return exists(RoleProps.PERMISSIONS.unwrap(), block);
     }

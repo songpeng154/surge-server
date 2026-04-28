@@ -160,6 +160,33 @@ public class RoleFetcher extends AbstractTypedFetcher<Role, RoleFetcher> {
     }
 
     /**
+     * 用户列表
+     */
+    @NewChain
+    public RoleFetcher users() {
+        return add("users");
+    }
+
+    /**
+     * 用户列表
+     */
+    @NewChain
+    public RoleFetcher users(boolean enabled) {
+        return enabled ? add("users") : remove("users");
+    }
+
+    @NewChain
+    public RoleFetcher users(Fetcher<User> childFetcher) {
+        return add("users", childFetcher);
+    }
+
+    @NewChain
+    public RoleFetcher users(Fetcher<User> childFetcher,
+            Consumer<ListFieldConfig<User, UserTable>> fieldConfig) {
+        return add("users", childFetcher, fieldConfig);
+    }
+
+    /**
      * 权限列表
      */
     @NewChain

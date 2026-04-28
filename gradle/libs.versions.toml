@@ -4,6 +4,8 @@ lombok = "1.18.38"
 jimmer = "0.10.6"
 saToken = "1.44.0"
 redisson = "4.3.1"
+springdoc = "2.8.5"
+therapi = "0.15.0"
 
 [libraries]
 
@@ -19,6 +21,10 @@ redisson = { module = "org.redisson:redisson-spring-boot-starter", version.ref =
 lombok = { module = "org.projectlombok:lombok", version.ref = "lombok" }
 jimmer-spring = { module = "org.babyfish.jimmer:jimmer-spring-boot-starter", version.ref = "jimmer" }
 jimmer-apt = { module = "org.babyfish.jimmer:jimmer-apt", version.ref = "jimmer" }
+
+springdoc-openapi = { module = "org.springdoc:springdoc-openapi-starter-webmvc-ui", version.ref = "springdoc" }
+therapi-javadoc = { module = "com.github.therapi:therapi-runtime-javadoc", version.ref = "therapi" }
+therapi-javadoc-scribe = { module = "com.github.therapi:therapi-runtime-javadoc-scribe", version.ref = "therapi" }
 
 [plugins]
 springboot = { id = "org.springframework.boot", version.ref = "springboot" }

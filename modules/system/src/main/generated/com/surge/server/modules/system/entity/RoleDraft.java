@@ -96,6 +96,20 @@ public interface RoleDraft extends Role, BaseEntityDraft {
     @OldChain
     RoleDraft setDeleted(boolean deleted);
 
+    List<UserDraft> users(boolean autoCreate);
+
+    /**
+     * 用户列表
+     */
+    @OldChain
+    RoleDraft setUsers(List<User> users);
+
+    @OldChain
+    RoleDraft addIntoUsers(DraftConsumer<UserDraft> block);
+
+    @OldChain
+    RoleDraft addIntoUsers(User base, DraftConsumer<UserDraft> block);
+
     List<PermissionDraft> permissions(boolean autoCreate);
 
     /**
@@ -136,7 +150,9 @@ public interface RoleDraft extends Role, BaseEntityDraft {
 
         public static final int SLOT_DELETED = 9;
 
-        public static final int SLOT_PERMISSIONS = 10;
+        public static final int SLOT_USERS = 10;
+
+        public static final int SLOT_PERMISSIONS = 11;
 
         public static final ImmutableType TYPE = ImmutableType
             .newBuilder(
@@ -155,6 +171,7 @@ public interface RoleDraft extends Role, BaseEntityDraft {
             .add(SLOT_STATUS, "status", ImmutablePropCategory.SCALAR, CommonStatus.class, false)
             .add(SLOT_DESCRIPTION, "description", ImmutablePropCategory.SCALAR, String.class, true)
             .logicalDeleted(SLOT_DELETED, "deleted", boolean.class, false)
+            .add(SLOT_USERS, "users", ManyToMany.class, User.class, false)
             .add(SLOT_PERMISSIONS, "permissions", ManyToMany.class, Permission.class, false)
             .build();
 
@@ -183,7 +200,7 @@ public interface RoleDraft extends Role, BaseEntityDraft {
         @GeneratedBy(
                 type = Role.class
         )
-        @JsonPropertyOrder({"dummyPropForJacksonError__", "createBy", "createTime", "updateBy", "updateTime", "id", "name", "code", "status", "description", "deleted", "permissions"})
+        @JsonPropertyOrder({"dummyPropForJacksonError__", "createBy", "createTime", "updateBy", "updateTime", "id", "name", "code", "status", "description", "deleted", "users", "permissions"})
         public abstract static class Implementor implements Role, ImmutableSpi {
             @Override
             public final Object __get(PropId prop) {
@@ -211,6 +228,8 @@ public interface RoleDraft extends Role, BaseEntityDraft {
                     		return description();
                     case SLOT_DELETED:
                     		return (Boolean)deleted();
+                    case SLOT_USERS:
+                    		return users();
                     case SLOT_PERMISSIONS:
                     		return permissions();
                     default: throw new IllegalArgumentException("Illegal property name for \"com.surge.server.modules.system.entity.Role\": \"" + prop + "\"");
@@ -240,6 +259,8 @@ public interface RoleDraft extends Role, BaseEntityDraft {
                     		return description();
                     case "deleted":
                     		return (Boolean)deleted();
+                    case "users":
+                    		return users();
                     case "permissions":
                     		return permissions();
                     default: throw new IllegalArgumentException("Illegal property name for \"com.surge.server.modules.system.entity.Role\": \"" + prop + "\"");
@@ -289,6 +310,10 @@ public interface RoleDraft extends Role, BaseEntityDraft {
 
             public final boolean isDeleted() {
                 return deleted();
+            }
+
+            public final List<User> getUsers() {
+                return users();
             }
 
             public final List<Permission> getPermissions() {
@@ -344,6 +369,8 @@ public interface RoleDraft extends Role, BaseEntityDraft {
             boolean __deletedValue;
 
             boolean __deletedLoaded = false;
+
+            NonSharedList<User> __usersValue;
 
             NonSharedList<Permission> __permissionsValue;
 
@@ -450,6 +477,16 @@ public interface RoleDraft extends Role, BaseEntityDraft {
 
             @Override
             @JsonIgnore
+            @Description("用户列表")
+            public List<User> users() {
+                if (__usersValue == null) {
+                    throw new UnloadedException(Role.class, "users");
+                }
+                return __usersValue;
+            }
+
+            @Override
+            @JsonIgnore
             @Description("权限列表")
             public List<Permission> permissions() {
                 if (__permissionsValue == null) {
@@ -464,8 +501,8 @@ public interface RoleDraft extends Role, BaseEntityDraft {
                     Impl copy = (Impl) super.clone();
                     Visibility originalVisibility = this.__visibility;
                     if (originalVisibility != null) {
-                        Visibility newVisibility = Visibility.of(11);
-                        for (int propId = 0; propId < 11; propId++) {
+                        Visibility newVisibility = Visibility.of(12);
+                        for (int propId = 0; propId < 12; propId++) {
                             newVisibility.show(propId, originalVisibility.visible(propId));
                         }
                         copy.__visibility = newVisibility;
@@ -504,6 +541,8 @@ public interface RoleDraft extends Role, BaseEntityDraft {
                     		return __descriptionLoaded;
                     case SLOT_DELETED:
                     		return __deletedLoaded;
+                    case SLOT_USERS:
+                    		return __usersValue != null;
                     case SLOT_PERMISSIONS:
                     		return __permissionsValue != null;
                     default: throw new IllegalArgumentException("Illegal property name for \"com.surge.server.modules.system.entity.Role\": \"" + prop + "\"");
@@ -533,6 +572,8 @@ public interface RoleDraft extends Role, BaseEntityDraft {
                     		return __descriptionLoaded;
                     case "deleted":
                     		return __deletedLoaded;
+                    case "users":
+                    		return __usersValue != null;
                     case "permissions":
                     		return __permissionsValue != null;
                     default: throw new IllegalArgumentException("Illegal property name for \"com.surge.server.modules.system.entity.Role\": \"" + prop + "\"");
@@ -568,6 +609,8 @@ public interface RoleDraft extends Role, BaseEntityDraft {
                     		return __visibility.visible(SLOT_DESCRIPTION);
                     case SLOT_DELETED:
                     		return __visibility.visible(SLOT_DELETED);
+                    case SLOT_USERS:
+                    		return __visibility.visible(SLOT_USERS);
                     case SLOT_PERMISSIONS:
                     		return __visibility.visible(SLOT_PERMISSIONS);
                     default: return true;
@@ -600,6 +643,8 @@ public interface RoleDraft extends Role, BaseEntityDraft {
                     		return __visibility.visible(SLOT_DESCRIPTION);
                     case "deleted":
                     		return __visibility.visible(SLOT_DELETED);
+                    case "users":
+                    		return __visibility.visible(SLOT_USERS);
                     case "permissions":
                     		return __visibility.visible(SLOT_PERMISSIONS);
                     default: return true;
@@ -641,6 +686,9 @@ public interface RoleDraft extends Role, BaseEntityDraft {
                 if (__deletedLoaded) {
                     hash = 31 * hash + Boolean.hashCode(__deletedValue);
                 }
+                if (__usersValue != null) {
+                    hash = 31 * hash + __usersValue.hashCode();
+                }
                 if (__permissionsValue != null) {
                     hash = 31 * hash + __permissionsValue.hashCode();
                 }
@@ -678,6 +726,9 @@ public interface RoleDraft extends Role, BaseEntityDraft {
                 }
                 if (__deletedLoaded) {
                     hash = 31 * hash + Boolean.hashCode(__deletedValue);
+                }
+                if (__usersValue != null) {
+                    hash = 31 * hash + System.identityHashCode(__usersValue);
                 }
                 if (__permissionsValue != null) {
                     hash = 31 * hash + System.identityHashCode(__permissionsValue);
@@ -797,6 +848,16 @@ public interface RoleDraft extends Role, BaseEntityDraft {
                 if (__deletedLoaded && __deletedValue != __other.deleted()) {
                     return false;
                 }
+                if (__isVisible(PropId.byIndex(SLOT_USERS)) != __other.__isVisible(PropId.byIndex(SLOT_USERS))) {
+                    return false;
+                }
+                boolean __usersLoaded = __usersValue != null;
+                if (__usersLoaded != __other.__isLoaded(PropId.byIndex(SLOT_USERS))) {
+                    return false;
+                }
+                if (__usersLoaded && !Objects.equals(__usersValue, __other.users())) {
+                    return false;
+                }
                 if (__isVisible(PropId.byIndex(SLOT_PERMISSIONS)) != __other.__isVisible(PropId.byIndex(SLOT_PERMISSIONS))) {
                     return false;
                 }
@@ -913,6 +974,16 @@ public interface RoleDraft extends Role, BaseEntityDraft {
                     return false;
                 }
                 if (__deletedLoaded && __deletedValue != __other.deleted()) {
+                    return false;
+                }
+                if (__isVisible(PropId.byIndex(SLOT_USERS)) != __other.__isVisible(PropId.byIndex(SLOT_USERS))) {
+                    return false;
+                }
+                boolean __usersLoaded = __usersValue != null;
+                if (__usersLoaded != __other.__isLoaded(PropId.byIndex(SLOT_USERS))) {
+                    return false;
+                }
+                if (__usersLoaded && __usersValue != __other.users()) {
                     return false;
                 }
                 if (__isVisible(PropId.byIndex(SLOT_PERMISSIONS)) != __other.__isVisible(PropId.byIndex(SLOT_PERMISSIONS))) {
@@ -1197,6 +1268,47 @@ public interface RoleDraft extends Role, BaseEntityDraft {
 
             @Override
             @JsonIgnore
+            public List<User> users() {
+                return __ctx.toDraftList((__modified!= null ? __modified : __base).users(), User.class, true);
+            }
+
+            @Override
+            public List<UserDraft> users(boolean autoCreate) {
+                if (autoCreate && (!__isLoaded(PropId.byIndex(SLOT_USERS)))) {
+                    setUsers(new ArrayList<>());
+                }
+                return __ctx.toDraftList((__modified!= null ? __modified : __base).users(), User.class, true);
+            }
+
+            @Override
+            public RoleDraft setUsers(List<User> users) {
+                if (__resolved != null) {
+                    throw new IllegalStateException("The current draft has been resolved so it cannot be modified");
+                }
+                if (users == null) {
+                    throw new IllegalArgumentException(
+                        "'users' cannot be null, please specify non-null value or use nullable annotation to decorate this property"
+                    );
+                }
+                Impl __tmpModified = __modified();
+                __tmpModified.__usersValue = NonSharedList.of(__tmpModified.__usersValue, users);
+                return this;
+            }
+
+            @Override
+            public RoleDraft addIntoUsers(DraftConsumer<UserDraft> block) {
+                addIntoUsers(null, block);
+                return this;
+            }
+
+            @Override
+            public RoleDraft addIntoUsers(User base, DraftConsumer<UserDraft> block) {
+                users(true).add((UserDraft)UserDraft.$.produce(base, block));
+                return this;
+            }
+
+            @Override
+            @JsonIgnore
             public List<Permission> permissions() {
                 return __ctx.toDraftList((__modified!= null ? __modified : __base).permissions(), Permission.class, true);
             }
@@ -1269,6 +1381,8 @@ public interface RoleDraft extends Role, BaseEntityDraft {
                     		if (value == null) throw new IllegalArgumentException("'deleted' cannot be null, if you want to set null, please use any annotation whose simple name is \"Nullable\" to decorate the property");
                             setDeleted((Boolean)value);
                             break;
+                    case SLOT_USERS:
+                    		setUsers((List<User>)value);break;
                     case SLOT_PERMISSIONS:
                     		setPermissions((List<Permission>)value);break;
                     default: throw new IllegalArgumentException("Illegal property id for \"com.surge.server.modules.system.entity.Role\": \"" + prop + "\"");
@@ -1303,6 +1417,8 @@ public interface RoleDraft extends Role, BaseEntityDraft {
                     		if (value == null) throw new IllegalArgumentException("'deleted' cannot be null, if you want to set null, please use any annotation whose simple name is \"Nullable\" to decorate the property");
                             setDeleted((Boolean)value);
                             break;
+                    case "users":
+                    		setUsers((List<User>)value);break;
                     case "permissions":
                     		setPermissions((List<Permission>)value);break;
                     default: throw new IllegalArgumentException("Illegal property name for \"com.surge.server.modules.system.entity.Role\": \"" + prop + "\"");
@@ -1319,7 +1435,7 @@ public interface RoleDraft extends Role, BaseEntityDraft {
                     if (visible) {
                         return;
                     }
-                    __modified().__visibility = __visibility = Visibility.of(11);
+                    __modified().__visibility = __visibility = Visibility.of(12);
                 }
                 int __propIndex = prop.asIndex();
                 switch (__propIndex) {
@@ -1346,6 +1462,8 @@ public interface RoleDraft extends Role, BaseEntityDraft {
                     		__visibility.show(SLOT_DESCRIPTION, visible);break;
                     case SLOT_DELETED:
                     		__visibility.show(SLOT_DELETED, visible);break;
+                    case SLOT_USERS:
+                    		__visibility.show(SLOT_USERS, visible);break;
                     case SLOT_PERMISSIONS:
                     		__visibility.show(SLOT_PERMISSIONS, visible);break;
                     default: throw new IllegalArgumentException(
@@ -1366,7 +1484,7 @@ public interface RoleDraft extends Role, BaseEntityDraft {
                     if (visible) {
                         return;
                     }
-                    __modified().__visibility = __visibility = Visibility.of(11);
+                    __modified().__visibility = __visibility = Visibility.of(12);
                 }
                 switch (prop) {
                     case "createBy":
@@ -1389,6 +1507,8 @@ public interface RoleDraft extends Role, BaseEntityDraft {
                     		__visibility.show(SLOT_DESCRIPTION, visible);break;
                     case "deleted":
                     		__visibility.show(SLOT_DELETED, visible);break;
+                    case "users":
+                    		__visibility.show(SLOT_USERS, visible);break;
                     case "permissions":
                     		__visibility.show(SLOT_PERMISSIONS, visible);break;
                     default: throw new IllegalArgumentException(
@@ -1436,6 +1556,8 @@ public interface RoleDraft extends Role, BaseEntityDraft {
                     case SLOT_DELETED:
                     		__modified().__deletedValue = false;
                     __modified().__deletedLoaded = false;break;
+                    case SLOT_USERS:
+                    		__modified().__usersValue = null;break;
                     case SLOT_PERMISSIONS:
                     		__modified().__permissionsValue = null;break;
                     default: throw new IllegalArgumentException("Illegal property id for \"com.surge.server.modules.system.entity.Role\": \"" + prop + "\", it does not exist or its loaded state is not controllable");
@@ -1475,6 +1597,8 @@ public interface RoleDraft extends Role, BaseEntityDraft {
                     case "deleted":
                     		__modified().__deletedValue = false;
                     __modified().__deletedLoaded = false;break;
+                    case "users":
+                    		__modified().__usersValue = null;break;
                     case "permissions":
                     		__modified().__permissionsValue = null;break;
                     default: throw new IllegalArgumentException("Illegal property name for \"com.surge.server.modules.system.entity.Role\": \"" + prop + "\", it does not exist or its loaded state is not controllable");
@@ -1499,6 +1623,13 @@ public interface RoleDraft extends Role, BaseEntityDraft {
                     Implementor base = __base;
                     Impl __tmpModified = __modified;
                     if (__tmpModified == null) {
+                        if (base.__isLoaded(PropId.byIndex(SLOT_USERS))) {
+                            List<User> oldValue = base.users();
+                            List<User> newValue = __ctx.resolveList(oldValue);
+                            if (oldValue != newValue) {
+                                setUsers(newValue);
+                            }
+                        }
                         if (base.__isLoaded(PropId.byIndex(SLOT_PERMISSIONS))) {
                             List<Permission> oldValue = base.permissions();
                             List<Permission> newValue = __ctx.resolveList(oldValue);
@@ -1509,6 +1640,7 @@ public interface RoleDraft extends Role, BaseEntityDraft {
                         __tmpModified = __modified;
                     }
                     else {
+                        __tmpModified.__usersValue = NonSharedList.of(__tmpModified.__usersValue, __ctx.resolveList(__tmpModified.__usersValue));
                         __tmpModified.__permissionsValue = NonSharedList.of(__tmpModified.__permissionsValue, __ctx.resolveList(__tmpModified.__permissionsValue));
                     }
                     if (__base != null && __tmpModified == null) {
@@ -1609,6 +1741,13 @@ public interface RoleDraft extends Role, BaseEntityDraft {
         public Builder deleted(@NonNull Boolean deleted) {
             if (deleted != null) {
                 __draft.setDeleted(deleted);
+            }
+            return this;
+        }
+
+        public Builder users(@NonNull List<User> users) {
+            if (users != null) {
+                __draft.setUsers(users);
             }
             return this;
         }

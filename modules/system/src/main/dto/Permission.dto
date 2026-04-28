@@ -29,44 +29,7 @@ specification PermissionSpec {
     eq(type)
 }
 
-input PermissionCreateDto {
-    @NotBlank
-    name
-
-    parentId
-
-    @NotNull
-    type
-
-    path
-
-    pathParams
-
-    permission
-
-    icon
-
-    affixTab
-
-    ignoreAuth
-
-    keepAlive
-
-    iframeSrc
-
-    customizeIframeComponent
-
-    hideMenu
-
-    disabledMenu
-
-    sortNum
-}
-
-input PermissionUpdateDto {
-    @NotNull
-    id
-
+input PermissionSaveDto {
     @NotBlank
     name
 

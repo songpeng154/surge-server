@@ -11,6 +11,7 @@ dependencies {
     implementation(project(":infra:redis"))
     implementation(project(":infra:json"))
     implementation(project(":infra:translation"))
+    implementation(project(":infra:doc"))
 
     implementation(project(":modules:system"))
 }

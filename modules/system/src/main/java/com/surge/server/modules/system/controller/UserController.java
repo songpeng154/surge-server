@@ -3,7 +3,12 @@ package com.surge.server.modules.system.controller;
 import com.surge.server.common.entity.R;
 import com.surge.server.infra.orm.entity.PageParam;
 import com.surge.server.infra.orm.entity.PageResult;
-import com.surge.server.modules.system.dto.*;
+import com.surge.server.modules.system.dto.UserSpec;
+import com.surge.server.modules.system.dto.UserSelfView;
+import com.surge.server.modules.system.dto.UserView;
+import com.surge.server.modules.system.dto.UserSaveDto;
+import com.surge.server.modules.system.dto.UserUpdateStatusDto;
+import com.surge.server.modules.system.dto.UserAssignRolesDto;
 import com.surge.server.modules.system.service.user.UserService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
@@ -108,6 +113,22 @@ public class UserController {
     }
     
     /**
+     * 分配角色
+     *
+     * @param id                  用户 id
+     * @param userAssignRolesDto 用户状态参数
+     * @return 更新结果
+     */
+    @PutMapping("/{id}/roles")
+    public R<Void> assignRoles(
+            @PathVariable @NotNull long id,
+            @Valid @RequestBody UserAssignRolesDto userAssignRolesDto
+    ) {
+        userService.assignRoles(id, userAssignRolesDto);
+        return R.success();
+    }
+    
+    /**
      * 删除用户
      *
      * @param id 用户 id
@@ -118,4 +139,6 @@ public class UserController {
         userService.deleteById(id);
         return R.success();
     }
+    
+    
 }

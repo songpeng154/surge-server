@@ -3,10 +3,7 @@ package com.surge.server.modules.system.controller;
 import com.surge.server.common.entity.R;
 import com.surge.server.infra.orm.entity.PageParam;
 import com.surge.server.infra.orm.entity.PageResult;
-import com.surge.server.modules.system.dto.RoleSaveDto;
-import com.surge.server.modules.system.dto.RoleSelfView;
-import com.surge.server.modules.system.dto.RoleSpec;
-import com.surge.server.modules.system.dto.RoleView;
+import com.surge.server.modules.system.dto.*;
 import com.surge.server.modules.system.service.role.RoleService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
@@ -92,6 +89,22 @@ public class RoleController {
             @Valid @RequestBody RoleSaveDto roleSaveDto
     ) {
         roleService.update(id, roleSaveDto);
+        return R.success();
+    }
+    
+    /**
+     * 分配用户
+     *
+     * @param id                角色 id
+     * @param roleAssignUsersDto 分配用户参数
+     * @return 分配结果
+     */
+    @PutMapping("/{id}/users")
+    public R<Void> assignUsers(
+            @NotNull @PathVariable Long id,
+            @Valid @RequestBody RoleAssignUsersDto roleAssignUsersDto
+    ) {
+        roleService.assignUsers(id, roleAssignUsersDto);
         return R.success();
     }
     

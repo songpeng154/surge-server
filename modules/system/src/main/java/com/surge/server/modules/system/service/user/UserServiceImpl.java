@@ -114,10 +114,7 @@ public class UserServiceImpl implements UserService {
         ensureUserExist(id);
         userRepository.updateAndCheckAssociations(userDto.toEntityById(id));
         
-        // 【缓存一致性】同步刷新缓存词条
-        if (userDto.getNickname() != null) {
-            redisCacheTemplate.hashPut(SysCacheKey.USER_NICKNAME, id, userDto.getNickname());
-        }
+        redisCacheTemplate.hashPut(SysCacheKey.USER_NICKNAME, id, userDto.getNickname());
     }
     
     /**
@@ -126,8 +123,20 @@ public class UserServiceImpl implements UserService {
      * @param userUpdateStatusDto 用户参数
      */
     @Override
-    public void updateStatus(long id, UserUpdateStatusDto userUpdateStatusDto) {
+    public void updateStatus(long id,@Validated UserUpdateStatusDto userUpdateStatusDto) {
         userRepository.updateUserStatus(id, userUpdateStatusDto.getStatus());
+    }
+    
+    /**
+     * 分配角色
+     *
+     * @param id 用户 id
+     * @param userAssignRolesDto 用户分配角色参数
+     */
+    @Override
+    @Transactional
+    public void assignRoles(long id,@Validated UserAssignRolesDto userAssignRolesDto) {
+        userRepository.updateAndCheckAssociations(userAssignRolesDto.toEntityById(id));
     }
     
     /**
@@ -145,16 +154,6 @@ public class UserServiceImpl implements UserService {
         redisCacheTemplate.hashDelete(SysCacheKey.USER_NICKNAME, id);
     }
     
-    /**
-     * 分配角色 TODO: 待测试
-     *
-     * @param userAssignRolesDto 用户分配角色参数
-     */
-    @Override
-    @Transactional
-    public void assignRoles(UserAssignRolesDto userAssignRolesDto) {
-        userRepository.update(userAssignRolesDto);
-    }
     
     /**
      * 确保用户存在, 如果不存在则抛出异常

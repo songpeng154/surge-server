@@ -22,8 +22,6 @@ import org.jspecify.annotations.Nullable;
 @GeneratedBy(
         file = "<system>/src/main/dto/Dict.dto"
 )
-@Description("字典类型表\n"
-                + "对应数据库表: sys_dict\n")
 public class DictSelfView implements View<Dict> {
     public static final DtoMetadata<Dict, DictSelfView> METADATA = 
         new DtoMetadata<Dict, DictSelfView>(

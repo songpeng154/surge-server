@@ -3,11 +3,12 @@ package com.surge.server.modules.system.service.role;
 import com.surge.server.common.exception.BusinessException;
 import com.surge.server.infra.orm.entity.PageParam;
 import com.surge.server.infra.orm.entity.PageResult;
+import com.surge.server.modules.system.dto.RoleAssignUsersDto;
 import com.surge.server.modules.system.dto.RoleSaveDto;
 import com.surge.server.modules.system.dto.RoleSelfView;
 import com.surge.server.modules.system.dto.RoleView;
 import com.surge.server.modules.system.entity.Role;
-import com.surge.server.modules.system.enums.SystemModuleCodeEnum;
+import com.surge.server.modules.system.enums.SystemCode;
 import com.surge.server.modules.system.repository.RoleRepository;
 import lombok.RequiredArgsConstructor;
 import org.babyfish.jimmer.Specification;
@@ -59,7 +60,7 @@ public class RoleServiceImpl implements RoleService {
     @Override
     public RoleView getDetailById(Long id) {
         RoleView role = roleRepository.findById(id, RoleView.class);
-        if (role == null) throw new BusinessException(SystemModuleCodeEnum.ROLE_NOT_FOUND);
+        if (role == null) throw new BusinessException(SystemCode.ROLE_NOT_FOUND);
         return role;
     }
     
@@ -88,6 +89,17 @@ public class RoleServiceImpl implements RoleService {
     }
     
     /**
+     * 为角色分配用户
+     *
+     * @param id                 角色 id
+     * @param roleAssignUsersDto 用户列表
+     */
+    @Override
+    public void assignUsers(long id, RoleAssignUsersDto roleAssignUsersDto) {
+        roleRepository.updateAndCheckAssociations(roleAssignUsersDto.toEntityById(id));
+    }
+    
+    /**
      * 删除角色
      *
      * @param id 角色 id
@@ -105,6 +117,6 @@ public class RoleServiceImpl implements RoleService {
     @Override
     public void ensureRoleExist(long id) {
         boolean b = roleRepository.validateRoleExists(id);
-        if (!b) throw new BusinessException(SystemModuleCodeEnum.ROLE_NOT_FOUND);
+        if (!b) throw new BusinessException(SystemCode.ROLE_NOT_FOUND);
     }
 }
