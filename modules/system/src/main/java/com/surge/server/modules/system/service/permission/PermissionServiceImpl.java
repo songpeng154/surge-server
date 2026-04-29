@@ -15,14 +15,23 @@ public class PermissionServiceImpl implements PermissionService {
     private final PermissionRepository permissionRepository;
     
     /**
-     * 根据条件查询权限列表
+     * 获取权限列表
      *
-     * @param specification 查询条件
      * @return 权限列表
      */
     @Override
-    public List<PermissionSelfView> getListSpec(Specification<Permission> specification) {
-        return permissionRepository.findListBySpec(specification, PermissionSelfView.class);
+    public List<PermissionSelfView> getList() {
+        return permissionRepository.findAll(PermissionSelfView.class);
+    }
+
+    /**
+     * 获取权限树
+     *
+     * @return 权限树
+     */
+    @Override
+    public List<PermissionTreeView> getTree() {
+        return permissionRepository.findTree(PermissionTreeView.class);
     }
     
     /**

@@ -447,4 +447,35 @@ public abstract class BaseRepository<T> {
                 .exists();
     }
     
+    /**
+     * 查询全量列表（无条件）
+     *
+     * @param viewType 视图类型
+     * @param <V>      视图类型
+     * @return 列表
+     */
+    public <V extends View<T>> List<V> findAll(Class<V> viewType) {
+        return sql.createQuery(table)
+                .select(table.fetch(viewType))
+                .execute();
+    }
+
+    /**
+     * 查询树形结构（根据 parentId 为 null 获取顶层节点，配合递归 DTO 自动展开子节点）
+     *
+     * @param parentIdProp parentId 属性表达式
+     * @param viewType     递归视图类型
+     * @param <V>          视图类型
+     * @return 树形结构列表
+     */
+    public <V extends View<T>> List<V> findTree(
+            PropExpression<Long> parentIdProp,
+            Class<V> viewType
+    ) {
+        return sql.createQuery(table)
+                .where(parentIdProp.isNull())
+                .select(table.fetch(viewType))
+                .execute();
+    }
+    
 }

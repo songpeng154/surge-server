@@ -1,40 +1,302 @@
-2026-04-28 11:06:07 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.3.Final
-2026-04-28 11:06:07 [main] INFO  c.s.server.SurgeServerApplication - Starting SurgeServerApplication using Java 21.0.5 with PID 28629 (/Users/songpeng/project/surge-server/app/build/classes/java/main started by songpeng in /Users/songpeng/project/surge-server)
-2026-04-28 11:06:07 [main] INFO  c.s.server.SurgeServerApplication - The following 1 profile is active: "dev"
-2026-04-28 11:06:08 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
-2026-04-28 11:06:08 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Jimmer repositories in DEFAULT mode.
-2026-04-28 11:06:08 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 14 ms. Found 0 Jimmer repository interfaces.
-2026-04-28 11:06:08 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
-2026-04-28 11:06:08 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
-2026-04-28 11:06:08 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 4 ms. Found 0 Redis repository interfaces.
-2026-04-28 11:06:08 [main] WARN  o.s.c.s.PostProcessorRegistrationDelegate$BeanPostProcessorChecker - Bean 'org.springdoc.core.configuration.SpringDocSpecPropertiesConfiguration' of type [org.springdoc.core.configuration.SpringDocSpecPropertiesConfiguration] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). The currently created BeanPostProcessor [specificationStringPropertiesCustomizerBeanPostProcessor] is declared through a non-static factory method on that class; consider declaring it as static instead.
-2026-04-28 11:06:08 [main] WARN  o.s.c.s.PostProcessorRegistrationDelegate$BeanPostProcessorChecker - Bean 'org.springdoc.core.properties.SpringDocConfigProperties' of type [org.springdoc.core.properties.SpringDocConfigProperties] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected/applied to a currently created BeanPostProcessor [specificationStringPropertiesCustomizerBeanPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies/advisors. If this bean does not have to be post-processed, declare it with ROLE_INFRASTRUCTURE.
-2026-04-28 11:06:08 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
-2026-04-28 11:06:08 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
-2026-04-28 11:06:08 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
-2026-04-28 11:06:08 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.50]
-2026-04-28 11:06:08 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
-2026-04-28 11:06:08 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 973 ms
-2026-04-28 11:06:08 [main] INFO  org.redisson.Version - Redisson 4.3.1
-2026-04-28 11:06:08 [main] WARN  i.n.r.d.DnsServerAddressStreamProviders - Can not find io.netty.resolver.dns.macos.MacOSDnsServerAddressStreamProvider in the classpath, fallback to system defaults. This may result in incorrect DNS resolutions on MacOS. Check whether you have a dependency on 'io.netty:netty-resolver-dns-native-macos'
-2026-04-28 11:06:08 [redisson-netty-1-5] INFO  o.r.connection.ConnectionsHolder - 1 connections initialized for 127.0.0.1/127.0.0.1:6379
-2026-04-28 11:06:09 [redisson-netty-1-19] INFO  o.r.connection.ConnectionsHolder - 24 connections initialized for 127.0.0.1/127.0.0.1:6379
-2026-04-28 11:06:09 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
-2026-04-28 11:06:09 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
-2026-04-28 11:06:09 [main] INFO  c.s.server.SurgeServerApplication - Started SurgeServerApplication in 1.93 seconds (process running for 2.228)
-2026-04-28 11:06:25 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-04-28 11:06:25 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
-2026-04-28 11:06:25 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
-2026-04-28 11:06:25 [http-nio-8080-exec-1] WARN  o.s.web.servlet.PageNotFound - No mapping for GET /v3/api-docs
-2026-04-28 11:06:25 [http-nio-8080-exec-1] ERROR c.s.s.c.h.GlobalExceptionHandler - 请求地址'/v3/api-docs'不存在.
-2026-04-28 11:06:38 [http-nio-8080-exec-2] INFO  o.s.api.AbstractOpenApiResource - Init duration for springdoc-openapi is: 591 ms
-2026-04-28 11:09:51 [http-nio-8080-exec-4] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
-2026-04-28 11:09:51 [http-nio-8080-exec-4] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@75a5c8a6
-2026-04-28 11:09:51 [http-nio-8080-exec-4] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
-2026-04-28 11:09:51 [http-nio-8080-exec-4] INFO  o.b.j.sql.runtime.ExecutorForLog - Execute SQL===>
-Purpose: MUTATE
-SQL: insert into sys_dict(CREATE_BY, CREATE_TIME, NAME, CODE, STATUS, DESCRIPTION) values(? /* 1 */, ? /* 2026-04-28 11:09:51.55699 */, ? /* 系统组织类型 */, ? /* SYS:ORG:TYPE */, ? /* ENABLED */, ? /* 位量利各经产。比型下别。也完记于节记机示。自但清众出线提书打作。自那些要利价。九车全是据见理能格长。清角角。儿容信我能别公查存。 */)
-Affected row count: 1
+2026-04-29 00:25:30 [HikariPool-1:housekeeper] WARN  com.zaxxer.hikari.pool.PoolBase - HikariPool-1 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@2e78f0e (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2026-04-29 00:56:41 [HikariPool-1:housekeeper] WARN  com.zaxxer.hikari.pool.PoolBase - HikariPool-1 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@5c6f2aa6 (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2026-04-29 01:31:31 [HikariPool-1:housekeeper] WARN  com.zaxxer.hikari.pool.PoolBase - HikariPool-1 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@13764a68 (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2026-04-29 01:48:02 [HikariPool-1:housekeeper] WARN  com.zaxxer.hikari.pool.PoolBase - HikariPool-1 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@419dd8b4 (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2026-04-29 02:20:50 [HikariPool-1:housekeeper] WARN  com.zaxxer.hikari.pool.PoolBase - HikariPool-1 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@6804c3d3 (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2026-04-29 02:53:31 [HikariPool-1:housekeeper] WARN  com.zaxxer.hikari.pool.PoolBase - HikariPool-1 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@34267fc9 (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2026-04-29 02:53:31 [HikariPool-1:housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=3h20m7s462ms).
+2026-04-29 03:28:11 [HikariPool-1:housekeeper] WARN  com.zaxxer.hikari.pool.PoolBase - HikariPool-1 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@2d2e07a5 (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2026-04-29 04:00:34 [HikariPool-1:housekeeper] WARN  com.zaxxer.hikari.pool.PoolBase - HikariPool-1 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@25b3f628 (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2026-04-29 04:33:54 [HikariPool-1:housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1h40m23s708ms).
+2026-04-29 05:57:18 [HikariPool-1:housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1h23m23s456ms).
+2026-04-29 07:01:47 [HikariPool-1:housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1h4m29s249ms).
+2026-04-29 08:43:54 [HikariPool-1:housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1h42m7s117ms).
+2026-04-29 08:46:30 [HikariPool-1:housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=2m36s163ms).
+2026-04-29 09:02:08 [http-nio-8080-exec-6] INFO  o.b.j.sql.runtime.ExecutorForLog - Execute SQL===>
+Purpose: QUERY
+SQL: select
+    tb_1_.ID,
+    tb_1_.CREATE_BY,
+    tb_1_.CREATE_TIME,
+    tb_1_.UPDATE_BY,
+    tb_1_.UPDATE_TIME,
+    tb_1_.NAME,
+    tb_1_.STATUS,
+    tb_1_.TYPE
+from sys_organization tb_1_
+where
+        tb_1_.PARENT_ID is null
+    and
+        tb_1_.DELETED <> ? /* true */
 JDBC response status: success
-Time cost: 18ms
+Time cost: 39ms
 <===Execute SQL
+2026-04-29 09:02:08 [http-nio-8080-exec-6] INFO  o.b.j.sql.runtime.ExecutorForLog - Execute SQL===>
+Purpose: LOAD
+SQL: select
+    tb_1_.PARENT_ID,
+    tb_1_.ID,
+    tb_1_.CREATE_BY,
+    tb_1_.CREATE_TIME,
+    tb_1_.UPDATE_BY,
+    tb_1_.UPDATE_TIME,
+    tb_1_.NAME,
+    tb_1_.STATUS,
+    tb_1_.TYPE
+from sys_organization tb_1_
+where
+        tb_1_.PARENT_ID in (
+            ? /* 1 */, ? /* 6 */
+        )
+    and
+        tb_1_.DELETED <> ? /* true */
+JDBC response status: success
+Time cost: 4ms
+<===Execute SQL
+2026-04-29 09:02:08 [http-nio-8080-exec-6] INFO  o.b.j.sql.runtime.ExecutorForLog - Execute SQL===>
+Purpose: LOAD
+SQL: select
+    tb_1_.PARENT_ID,
+    tb_1_.ID,
+    tb_1_.CREATE_BY,
+    tb_1_.CREATE_TIME,
+    tb_1_.UPDATE_BY,
+    tb_1_.UPDATE_TIME,
+    tb_1_.NAME,
+    tb_1_.STATUS,
+    tb_1_.TYPE
+from sys_organization tb_1_
+where
+        tb_1_.PARENT_ID in (
+            ? /* 2 */, ? /* 3 */
+        )
+    and
+        tb_1_.DELETED <> ? /* true */
+JDBC response status: success
+Time cost: 2ms
+<===Execute SQL
+2026-04-29 09:02:08 [http-nio-8080-exec-6] INFO  o.b.j.sql.runtime.ExecutorForLog - Execute SQL===>
+Purpose: LOAD
+SQL: select
+    tb_1_.PARENT_ID,
+    tb_1_.ID,
+    tb_1_.CREATE_BY,
+    tb_1_.CREATE_TIME,
+    tb_1_.UPDATE_BY,
+    tb_1_.UPDATE_TIME,
+    tb_1_.NAME,
+    tb_1_.STATUS,
+    tb_1_.TYPE
+from sys_organization tb_1_
+where
+        tb_1_.PARENT_ID in (
+            ? /* 4 */, ? /* 5 */
+        )
+    and
+        tb_1_.DELETED <> ? /* true */
+JDBC response status: success
+Time cost: 1ms
+<===Execute SQL
+2026-04-29 09:02:12 [http-nio-8080-exec-7] INFO  o.b.j.sql.runtime.ExecutorForLog - Execute SQL===>
+Purpose: QUERY
+SQL: select
+    tb_1_.ID,
+    tb_1_.CREATE_BY,
+    tb_1_.CREATE_TIME,
+    tb_1_.UPDATE_BY,
+    tb_1_.UPDATE_TIME,
+    tb_1_.NAME,
+    tb_1_.STATUS,
+    tb_1_.TYPE
+from sys_organization tb_1_
+where
+        tb_1_.PARENT_ID is null
+    and
+        tb_1_.DELETED <> ? /* true */
+JDBC response status: success
+Time cost: 4ms
+<===Execute SQL
+2026-04-29 09:02:12 [http-nio-8080-exec-7] INFO  o.b.j.sql.runtime.ExecutorForLog - Execute SQL===>
+Purpose: LOAD
+SQL: select
+    tb_1_.ORGANIZATION_ID,
+    tb_1_.ID,
+    tb_1_.CREATE_BY,
+    tb_1_.CREATE_TIME,
+    tb_1_.UPDATE_BY,
+    tb_1_.UPDATE_TIME,
+    tb_1_.ACCOUNT,
+    tb_1_.EMAIL,
+    tb_1_.PHONE_NUMBER,
+    tb_1_.STATUS,
+    tb_1_.NICKNAME,
+    tb_1_.AVATAR,
+    tb_1_.GENDER
+from sys_user tb_1_
+where
+        tb_1_.ORGANIZATION_ID in (
+            ? /* 1 */, ? /* 6 */
+        )
+    and
+        tb_1_.DELETED <> ? /* true */
+JDBC response status: success
+Time cost: 10ms
+<===Execute SQL
+2026-04-29 09:02:12 [http-nio-8080-exec-7] INFO  o.b.j.sql.runtime.ExecutorForLog - Execute SQL===>
+Purpose: LOAD
+SQL: select
+    tb_1_.PARENT_ID,
+    tb_1_.ID,
+    tb_1_.CREATE_BY,
+    tb_1_.CREATE_TIME,
+    tb_1_.UPDATE_BY,
+    tb_1_.UPDATE_TIME,
+    tb_1_.NAME,
+    tb_1_.STATUS,
+    tb_1_.TYPE
+from sys_organization tb_1_
+where
+        tb_1_.PARENT_ID in (
+            ? /* 1 */, ? /* 6 */
+        )
+    and
+        tb_1_.DELETED <> ? /* true */
+JDBC response status: success
+Time cost: 2ms
+<===Execute SQL
+2026-04-29 09:02:12 [http-nio-8080-exec-7] INFO  o.b.j.sql.runtime.ExecutorForLog - Execute SQL===>
+Purpose: LOAD
+SQL: select
+    tb_1_.PARENT_ID,
+    tb_1_.ID,
+    tb_1_.CREATE_BY,
+    tb_1_.CREATE_TIME,
+    tb_1_.UPDATE_BY,
+    tb_1_.UPDATE_TIME,
+    tb_1_.NAME,
+    tb_1_.STATUS,
+    tb_1_.TYPE
+from sys_organization tb_1_
+where
+        tb_1_.PARENT_ID in (
+            ? /* 2 */, ? /* 3 */
+        )
+    and
+        tb_1_.DELETED <> ? /* true */
+JDBC response status: success
+Time cost: 2ms
+<===Execute SQL
+2026-04-29 09:02:12 [http-nio-8080-exec-7] INFO  o.b.j.sql.runtime.ExecutorForLog - Execute SQL===>
+Purpose: LOAD
+SQL: select
+    tb_1_.PARENT_ID,
+    tb_1_.ID,
+    tb_1_.CREATE_BY,
+    tb_1_.CREATE_TIME,
+    tb_1_.UPDATE_BY,
+    tb_1_.UPDATE_TIME,
+    tb_1_.NAME,
+    tb_1_.STATUS,
+    tb_1_.TYPE
+from sys_organization tb_1_
+where
+        tb_1_.PARENT_ID in (
+            ? /* 4 */, ? /* 5 */
+        )
+    and
+        tb_1_.DELETED <> ? /* true */
+JDBC response status: success
+Time cost: 3ms
+<===Execute SQL
+2026-04-29 09:02:12 [http-nio-8080-exec-7] INFO  o.b.j.sql.runtime.ExecutorForLog - Execute SQL===>
+Purpose: LOAD
+SQL: select
+    tb_1_.ORGANIZATION_ID,
+    tb_1_.ID,
+    tb_1_.CREATE_BY,
+    tb_1_.CREATE_TIME,
+    tb_1_.UPDATE_BY,
+    tb_1_.UPDATE_TIME,
+    tb_1_.ACCOUNT,
+    tb_1_.EMAIL,
+    tb_1_.PHONE_NUMBER,
+    tb_1_.STATUS,
+    tb_1_.NICKNAME,
+    tb_1_.AVATAR,
+    tb_1_.GENDER
+from sys_user tb_1_
+where
+        tb_1_.ORGANIZATION_ID in (
+            ? /* 2 */, ? /* 3 */, ? /* 4 */, ? /* 5 */
+        )
+    and
+        tb_1_.DELETED <> ? /* true */
+JDBC response status: success
+Time cost: 2ms
+<===Execute SQL
+2026-04-29 09:03:09 [SpringApplicationShutdownHook] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-04-29 09:03:11 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2026-04-29 09:03:11 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-04-29 09:03:11 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-04-29 09:03:12 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.3.Final
+2026-04-29 09:03:12 [main] INFO  c.s.server.SurgeServerApplication - Starting SurgeServerApplication using Java 21.0.5 with PID 53977 (/Users/songpeng/project/surge-server/app/build/classes/java/main started by songpeng in /Users/songpeng/project/surge-server)
+2026-04-29 09:03:12 [main] INFO  c.s.server.SurgeServerApplication - The following 1 profile is active: "dev"
+2026-04-29 09:03:13 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-04-29 09:03:13 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Jimmer repositories in DEFAULT mode.
+2026-04-29 09:03:13 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 13 ms. Found 0 Jimmer repository interfaces.
+2026-04-29 09:03:13 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-04-29 09:03:13 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-04-29 09:03:13 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 4 ms. Found 0 Redis repository interfaces.
+2026-04-29 09:03:13 [main] WARN  o.s.c.s.PostProcessorRegistrationDelegate$BeanPostProcessorChecker - Bean 'org.springdoc.core.configuration.SpringDocSpecPropertiesConfiguration' of type [org.springdoc.core.configuration.SpringDocSpecPropertiesConfiguration] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). The currently created BeanPostProcessor [specificationStringPropertiesCustomizerBeanPostProcessor] is declared through a non-static factory method on that class; consider declaring it as static instead.
+2026-04-29 09:03:13 [main] WARN  o.s.c.s.PostProcessorRegistrationDelegate$BeanPostProcessorChecker - Bean 'org.springdoc.core.properties.SpringDocConfigProperties' of type [org.springdoc.core.properties.SpringDocConfigProperties] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected/applied to a currently created BeanPostProcessor [specificationStringPropertiesCustomizerBeanPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies/advisors. If this bean does not have to be post-processed, declare it with ROLE_INFRASTRUCTURE.
+2026-04-29 09:03:13 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-04-29 09:03:13 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-04-29 09:03:13 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-04-29 09:03:13 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.50]
+2026-04-29 09:03:13 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-04-29 09:03:13 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 867 ms
+2026-04-29 09:03:13 [main] INFO  org.redisson.Version - Redisson 4.3.1
+2026-04-29 09:03:13 [main] WARN  i.n.r.d.DnsServerAddressStreamProviders - Can not find io.netty.resolver.dns.macos.MacOSDnsServerAddressStreamProvider in the classpath, fallback to system defaults. This may result in incorrect DNS resolutions on MacOS. Check whether you have a dependency on 'io.netty:netty-resolver-dns-native-macos'
+2026-04-29 09:03:14 [redisson-netty-1-4] INFO  o.r.connection.ConnectionsHolder - 1 connections initialized for 127.0.0.1/127.0.0.1:6379
+2026-04-29 09:03:14 [redisson-netty-1-19] INFO  o.r.connection.ConnectionsHolder - 24 connections initialized for 127.0.0.1/127.0.0.1:6379
+2026-04-29 09:03:14 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-04-29 09:03:14 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2026-04-29 09:03:14 [main] INFO  c.s.server.SurgeServerApplication - Started SurgeServerApplication in 1.713 seconds (process running for 2.025)
+2026-04-29 10:37:24 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-04-29 10:37:24 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-04-29 10:37:24 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 3 ms
+2026-04-29 10:37:25 [http-nio-8080-exec-1] INFO  o.s.api.AbstractOpenApiResource - Init duration for springdoc-openapi is: 753 ms
+2026-04-29 10:52:50 [http-nio-8080-exec-6] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-04-29 10:52:50 [http-nio-8080-exec-6] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@4e2ef19e
+2026-04-29 10:52:50 [http-nio-8080-exec-6] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-04-29 10:52:50 [http-nio-8080-exec-6] INFO  o.b.j.sql.runtime.ExecutorForLog - Execute SQL===>
+Purpose: QUERY
+SQL: select
+    tb_1_.ID,
+    tb_1_.CREATE_BY,
+    tb_1_.CREATE_TIME,
+    tb_1_.UPDATE_BY,
+    tb_1_.UPDATE_TIME,
+    tb_1_.NAME,
+    tb_1_.TYPE,
+    tb_1_.PATH,
+    tb_1_.PATH_PARAMS,
+    tb_1_.PERMISSION,
+    tb_1_.ICON,
+    tb_1_.AFFIX_TAB,
+    tb_1_.IGNORE_AUTH,
+    tb_1_.KEEP_ALIVE,
+    tb_1_.IFRAME_SRC,
+    tb_1_.CUSTOMIZE_IFRAME_COMPONENT,
+    tb_1_.HIDE_MENU,
+    tb_1_.DISABLED_MENU,
+    tb_1_.SORT_NUM
+from sys_permission tb_1_
+where
+        tb_1_.PARENT_ID is null
+    and
+        tb_1_.DELETED <> ? /* true */
+JDBC response status: success
+Time cost: 5ms
+<===Execute SQL
+2026-04-29 11:03:24 [HikariPool-1:housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=2m3s786ms).

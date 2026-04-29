@@ -20,14 +20,12 @@ PermissionSelfView {
     parentId
 }
 
-// 权限查询条件
-specification PermissionSpec {
-    like/i(name)
-
-    eq(parentId)
-
-    eq(type)
+PermissionTreeView {
+    #allScalars
+    children*
 }
+
+
 
 input PermissionSaveDto {
     @NotBlank

@@ -4,8 +4,11 @@ import com.surge.server.infra.orm.repository.BaseRepository;
 import com.surge.server.modules.system.entity.Permission;
 import com.surge.server.modules.system.entity.PermissionTable;
 import com.surge.server.modules.system.entity.Tables;
+import org.babyfish.jimmer.View;
 import org.babyfish.jimmer.sql.JSqlClient;
 import org.springframework.stereotype.Repository;
+
+import java.util.List;
 
 @Repository
 public class PermissionRepository extends BaseRepository<Permission> {
@@ -13,5 +16,15 @@ public class PermissionRepository extends BaseRepository<Permission> {
     
     public PermissionRepository(JSqlClient sql) {
         super(sql, Permission.class, Tables.PERMISSION_TABLE);
+    }
+
+    /**
+     * 获取权限树
+     *
+     * @param viewType 视图类型
+     * @return 权限树列表
+     */
+    public <V extends View<Permission>> List<V> findTree(Class<V> viewType) {
+        return findTree(table.parentId(), viewType);
     }
 }

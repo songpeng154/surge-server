@@ -8,12 +8,18 @@ import java.util.List;
 
 public interface PermissionService {
     /**
-     * 根据条件查询权限列表
+     * 获取权限列表
      *
-     * @param specification 查询条件
      * @return 权限列表
      */
-    List<PermissionSelfView> getListSpec(Specification<Permission> specification);
+    List<PermissionSelfView> getList();
+
+    /**
+     * 获取权限树
+     *
+     * @return 权限树
+     */
+    List<PermissionTreeView> getTree();
     
     
     /**

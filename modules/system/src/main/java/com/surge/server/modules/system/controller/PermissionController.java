@@ -23,13 +23,21 @@ public class PermissionController {
     /**
      * 获取权限列表
      *
-     * @param permissionSpec 查询参数
      * @return 权限列表
      */
     @GetMapping("/")
-    public R<List<PermissionSelfView>> getPermissionList(PermissionSpec permissionSpec) {
-        List<PermissionSelfView> list = permissionService.getListSpec(permissionSpec);
-        return R.success(list);
+    public R<List<PermissionSelfView>> getPermissionList() {
+        return R.success(permissionService.getList());
+    }
+
+    /**
+     * 获取权限树
+     *
+     * @return 权限树
+     */
+    @GetMapping("/tree")
+    public R<List<PermissionTreeView>> getTree() {
+        return R.success(permissionService.getTree());
     }
     
     /**

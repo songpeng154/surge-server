@@ -5,6 +5,8 @@ import com.surge.server.modules.system.enums.PermissionType;
 import jakarta.annotation.Nullable;
 import org.babyfish.jimmer.sql.*;
 
+import java.util.List;
+
 @Entity
 @Table(name = "sys_permission")
 public interface Permission extends BaseEntity {
@@ -117,4 +119,10 @@ public interface Permission extends BaseEntity {
     @ManyToOne
     @Nullable
     Permission parent();
+
+    /**
+     * 子权限列表
+     */
+    @OneToMany(mappedBy = "parent")
+    List<Permission> children();
 }

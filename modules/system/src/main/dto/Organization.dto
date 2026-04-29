@@ -1,9 +1,45 @@
 export com.surge.server.modules.system.entity.Organization
     -> package com.surge.server.modules.system.entity.dto
 
+import jakarta.validation.constraints.NotBlank
+import jakarta.validation.constraints.NotNull
+
+
 OrganizationView {
-    id
-    name
-    status
+    #allScalars
+    parent {
+        #allScalars
+    }
 }
 
+OrganizationSelfView {
+    #allScalars
+}
+
+
+OrganizationTreeView {
+    #allScalars
+    children*
+}
+
+OrganizationUserTreeView {
+    #allScalars
+    users {
+        #allScalars
+        -password
+    }
+    children*
+}
+
+input OrganizationSaveDto {
+    @NotBlank
+    name
+
+    @NotNull
+    status
+
+    @NotNull
+    type
+
+    parentId
+}
