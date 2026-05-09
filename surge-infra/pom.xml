@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.surge.server</groupId>
+        <artifactId>surge-server</artifactId>
+        <version>${revision}</version>
+    </parent>
+
+    <artifactId>surge-infra</artifactId>
+    <packaging>pom</packaging>
+
+    <modules>
+        <module>surge-infra-orm</module>
+        <module>surge-infra-redis</module>
+        <module>surge-infra-translation</module>
+        <module>surge-infra-json</module>
+        <module>surge-infra-doc</module>
+        <module>surge-infra-auth</module>
+    </modules>
+</project>
