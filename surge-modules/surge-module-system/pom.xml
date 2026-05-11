@@ -25,6 +25,10 @@
         </dependency>
         <dependency>
             <groupId>com.surge.server</groupId>
+            <artifactId>surge-infra-auth</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.surge.server</groupId>
             <artifactId>surge-infra-redis</artifactId>
         </dependency>
         <dependency>
