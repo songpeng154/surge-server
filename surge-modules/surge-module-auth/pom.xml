@@ -27,9 +27,5 @@
             <groupId>com.surge.server</groupId>
             <artifactId>surge-infra-orm</artifactId>
         </dependency>
-        <dependency>
-            <groupId>com.surge.server</groupId>
-            <artifactId>surge-module-system</artifactId>
-        </dependency>
     </dependencies>
 </project>
