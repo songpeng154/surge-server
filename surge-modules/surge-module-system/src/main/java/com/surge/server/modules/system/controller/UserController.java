@@ -139,6 +139,26 @@ public class UserController {
         userService.deleteById(id);
         return R.success();
     }
-    
-    
+
+    /**
+     * 获取用户角色 code 列表
+     *
+     * @param id 用户 id
+     * @return 角色 code 列表
+     */
+    @GetMapping("/{id}/role-codes")
+    public R<List<String>> getRoleCodesByUserId(@PathVariable @NotNull Long id) {
+        return R.success(userService.getRoleCodesByUserId(id));
+    }
+
+    /**
+     * 获取用户按钮权限列表
+     *
+     * @param id 用户 id
+     * @return 按钮权限列表
+     */
+    @GetMapping("/{id}/button-permissions")
+    public R<List<String>> getButtonPermissionsByUserId(@PathVariable @NotNull Long id) {
+        return R.success(userService.getButtonPermissionsByUserId(id));
+    }
 }

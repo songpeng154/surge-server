@@ -93,6 +93,46 @@ public interface UserService {
     void assignRoles(long id,UserAssignRolesDto userAssignRolesDto);
     
     /**
+     * 根据用户 id 查询用户的角色 code 列表
+     *
+     * @param userId 用户 id
+     * @return 角色 code 列表
+     */
+    List<String> getRoleCodesByUserId(long userId);
+
+    /**
+     * 根据用户 id 查询用户的按钮权限列表
+     *
+     * @param userId 用户 id
+     * @return 按钮权限列表
+     */
+    List<String> getButtonPermissionsByUserId(long userId);
+
+    /**
+     * 根据用户 id 查询用户的菜单列表（排除按钮权限）
+     *
+     * @param userId   用户 id
+     * @return 菜单扁平列表
+     */
+    List<PermissionSelfView> getMenusByUserId(long userId);
+
+    /**
+     * 更新用户个人信息
+     *
+     * @param userId 用户 id
+     * @param dto    个人信息参数
+     */
+    void updateProfile(long userId, UserUpdateProfileDto dto);
+
+    /**
+     * 更新用户密码
+     *
+     * @param userId      用户 id
+     * @param newPassword 新密码
+     */
+    void updatePassword(long userId, String newPassword);
+
+    /**
      * 确保用户存在
      *
      * @param id 用户 id

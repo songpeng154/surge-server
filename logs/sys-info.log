@@ -213,3 +213,682 @@ limit ? /* 0 */, ? /* 2 */
 JDBC response status: success
 Time cost: 5ms
 <===Execute SQL
+2026-05-09 14:19:20 [SpringApplicationShutdownHook] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-05-09 14:19:22 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2026-05-09 14:19:22 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-05-09 14:19:22 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-05-09 14:19:24 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.3.Final
+2026-05-09 14:19:24 [main] INFO  c.s.server.SurgeServerApplication - Starting SurgeServerApplication using Java 21.0.5 with PID 61425 (/Users/songpeng/project/surge-server/surge-app/target/classes started by songpeng in /Users/songpeng/project/surge-server)
+2026-05-09 14:19:24 [main] INFO  c.s.server.SurgeServerApplication - The following 1 profile is active: "dev"
+2026-05-09 14:19:24 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-05-09 14:19:24 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Jimmer repositories in DEFAULT mode.
+2026-05-09 14:19:24 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 14 ms. Found 0 Jimmer repository interfaces.
+2026-05-09 14:19:25 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-05-09 14:19:25 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-05-09 14:19:25 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 5 ms. Found 0 Redis repository interfaces.
+2026-05-09 14:19:25 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-05-09 14:19:25 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-05-09 14:19:25 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-05-09 14:19:25 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.50]
+2026-05-09 14:19:25 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-05-09 14:19:25 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 745 ms
+2026-05-09 14:19:25 [main] INFO  org.redisson.Version - Redisson 4.3.1
+2026-05-09 14:19:31 [main] INFO  o.a.catalina.core.StandardService - Stopping service [Tomcat]
+2026-05-09 14:19:31 [main] INFO  o.s.b.a.l.ConditionEvaluationReportLogger - 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-05-09 14:21:50 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.3.Final
+2026-05-09 14:21:50 [main] INFO  c.s.server.SurgeServerApplication - Starting SurgeServerApplication using Java 21.0.5 with PID 61480 (/Users/songpeng/project/surge-server/surge-app/target/classes started by songpeng in /Users/songpeng/project/surge-server)
+2026-05-09 14:21:50 [main] INFO  c.s.server.SurgeServerApplication - The following 1 profile is active: "dev"
+2026-05-09 14:21:50 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-05-09 14:21:50 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Jimmer repositories in DEFAULT mode.
+2026-05-09 14:21:50 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 15 ms. Found 0 Jimmer repository interfaces.
+2026-05-09 14:21:51 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-05-09 14:21:51 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-05-09 14:21:51 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 5 ms. Found 0 Redis repository interfaces.
+2026-05-09 14:21:51 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-05-09 14:21:51 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-05-09 14:21:51 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-05-09 14:21:51 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.50]
+2026-05-09 14:21:51 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-05-09 14:21:51 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 802 ms
+2026-05-09 14:21:51 [main] INFO  org.redisson.Version - Redisson 4.3.1
+2026-05-09 14:21:56 [main] INFO  o.a.catalina.core.StandardService - Stopping service [Tomcat]
+2026-05-09 14:21:56 [main] INFO  o.s.b.a.l.ConditionEvaluationReportLogger - 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-05-09 14:30:21 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.3.Final
+2026-05-09 14:30:21 [main] INFO  c.s.server.SurgeServerApplication - Starting SurgeServerApplication using Java 21.0.5 with PID 64605 (/Users/songpeng/project/surge-server/surge-app/target/classes started by songpeng in /Users/songpeng/project/surge-server)
+2026-05-09 14:30:21 [main] INFO  c.s.server.SurgeServerApplication - The following 1 profile is active: "dev"
+2026-05-09 14:30:21 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-05-09 14:30:21 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Jimmer repositories in DEFAULT mode.
+2026-05-09 14:30:21 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 19 ms. Found 0 Jimmer repository interfaces.
+2026-05-09 14:30:21 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-05-09 14:30:21 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-05-09 14:30:21 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 5 ms. Found 0 Redis repository interfaces.
+2026-05-09 14:30:22 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-05-09 14:30:22 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-05-09 14:30:22 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-05-09 14:30:22 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.50]
+2026-05-09 14:30:22 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-05-09 14:30:22 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 777 ms
+2026-05-09 14:30:22 [main] INFO  org.redisson.Version - Redisson 4.3.1
+2026-05-09 14:30:22 [redisson-netty-1-4] INFO  o.r.connection.ConnectionsHolder - 1 connections initialized for 127.0.0.1/127.0.0.1:6379
+2026-05-09 14:30:22 [redisson-netty-1-19] INFO  o.r.connection.ConnectionsHolder - 24 connections initialized for 127.0.0.1/127.0.0.1:6379
+2026-05-09 14:30:22 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-05-09 14:30:22 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2026-05-09 14:30:22 [main] INFO  c.s.server.SurgeServerApplication - Started SurgeServerApplication in 1.605 seconds (process running for 1.868)
+2026-05-09 14:30:50 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-05-09 14:30:50 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-05-09 14:30:50 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2026-05-09 14:30:50 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-05-09 14:30:50 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@b60fc95
+2026-05-09 14:30:50 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-05-09 14:30:50 [http-nio-8080-exec-1] INFO  o.b.j.sql.runtime.ExecutorForLog - Execute SQL===>
+Purpose: QUERY
+SQL: select
+    tb_1_.ID,
+    tb_1_.CREATE_BY,
+    tb_1_.CREATE_TIME,
+    tb_1_.UPDATE_BY,
+    tb_1_.UPDATE_TIME,
+    tb_1_.ACCOUNT,
+    tb_1_.EMAIL,
+    tb_1_.PHONE_NUMBER,
+    tb_1_.STATUS,
+    tb_1_.NICKNAME,
+    tb_1_.AVATAR,
+    tb_1_.GENDER
+from sys_user tb_1_
+where
+    tb_1_.DELETED <> ? /* true */
+JDBC response status: success
+Time cost: 20ms
+<===Execute SQL
+2026-05-09 14:30:50 [http-nio-8080-exec-1] INFO  o.b.j.sql.runtime.ExecutorForLog - Execute SQL===>
+Purpose: QUERY
+SQL: select
+    tb_1_.ID,
+    tb_1_.CREATE_BY,
+    tb_1_.CREATE_TIME,
+    tb_1_.UPDATE_BY,
+    tb_1_.UPDATE_TIME,
+    tb_1_.LABEL,
+    tb_1_.VALUE,
+    tb_1_.STATUS,
+    tb_1_.DESCRIPTION,
+    tb_1_.SORT_NUM,
+    tb_1_.THEME_COLOR,
+    tb_1_.THEME_TYPE,
+    tb_1_.DICT_ID
+from sys_dict_item tb_1_
+inner join sys_dict tb_2_
+    on tb_1_.DICT_ID = tb_2_.ID
+where
+        tb_2_.CODE in (
+            ? /* SYS:USER:STATUS */, ? /* COMMON:GENDER */
+        )
+    and
+        tb_1_.STATUS = ? /* ENABLED */
+JDBC response status: success
+Time cost: 10ms
+<===Execute SQL
+2026-05-09 14:30:50 [http-nio-8080-exec-1] INFO  o.b.j.sql.runtime.ExecutorForLog - Execute SQL===>
+Purpose: LOAD
+SQL: select
+    tb_1_.ID,
+    tb_1_.CODE
+from sys_dict tb_1_
+where
+    tb_1_.ID in (
+        ? /* 1 */, ? /* 3 */
+    )
+JDBC response status: success
+Time cost: 1ms
+<===Execute SQL
+2026-05-09 14:30:50 [http-nio-8080-exec-1] INFO  o.b.j.sql.runtime.ExecutorForLog - Execute SQL===>
+Purpose: QUERY
+SQL: select
+    tb_1_.ID,
+    tb_1_.NICKNAME
+from sys_user tb_1_
+where
+        tb_1_.ID = ? /* 1 */
+    and
+        tb_1_.DELETED <> ? /* true */
+JDBC response status: success
+Time cost: 1ms
+<===Execute SQL
+2026-05-09 14:43:13 [http-nio-8080-exec-3] INFO  o.s.api.AbstractOpenApiResource - Init duration for springdoc-openapi is: 697 ms
+2026-05-09 14:44:55 [SpringApplicationShutdownHook] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-05-09 14:44:57 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2026-05-09 14:44:57 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-05-09 14:44:57 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-05-09 14:44:59 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.3.Final
+2026-05-09 14:44:59 [main] INFO  c.s.server.SurgeServerApplication - Starting SurgeServerApplication using Java 21.0.5 with PID 64888 (/Users/songpeng/project/surge-server/surge-app/target/classes started by songpeng in /Users/songpeng/project/surge-server)
+2026-05-09 14:44:59 [main] INFO  c.s.server.SurgeServerApplication - The following 1 profile is active: "dev"
+2026-05-09 14:44:59 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-05-09 14:44:59 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Jimmer repositories in DEFAULT mode.
+2026-05-09 14:44:59 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 14 ms. Found 0 Jimmer repository interfaces.
+2026-05-09 14:44:59 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-05-09 14:44:59 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-05-09 14:44:59 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 5 ms. Found 0 Redis repository interfaces.
+2026-05-09 14:45:00 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-05-09 14:45:00 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-05-09 14:45:00 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-05-09 14:45:00 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.50]
+2026-05-09 14:45:00 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-05-09 14:45:00 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 716 ms
+2026-05-09 14:45:00 [main] INFO  org.redisson.Version - Redisson 4.3.1
+2026-05-09 14:45:00 [redisson-netty-1-4] INFO  o.r.connection.ConnectionsHolder - 1 connections initialized for 127.0.0.1/127.0.0.1:6379
+2026-05-09 14:45:00 [redisson-netty-1-19] INFO  o.r.connection.ConnectionsHolder - 24 connections initialized for 127.0.0.1/127.0.0.1:6379
+2026-05-09 14:45:00 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-05-09 14:45:00 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2026-05-09 14:45:00 [main] INFO  c.s.server.SurgeServerApplication - Started SurgeServerApplication in 1.514 seconds (process running for 1.734)
+2026-05-09 14:45:03 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-05-09 14:45:03 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-05-09 14:45:03 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2026-05-09 14:45:53 [SpringApplicationShutdownHook] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-05-09 14:45:55 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2026-05-09 14:45:57 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.3.Final
+2026-05-09 14:45:57 [main] INFO  c.s.server.SurgeServerApplication - Starting SurgeServerApplication using Java 21.0.5 with PID 64922 (/Users/songpeng/project/surge-server/surge-app/target/classes started by songpeng in /Users/songpeng/project/surge-server)
+2026-05-09 14:45:57 [main] INFO  c.s.server.SurgeServerApplication - The following 1 profile is active: "dev"
+2026-05-09 14:45:57 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-05-09 14:45:57 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Jimmer repositories in DEFAULT mode.
+2026-05-09 14:45:57 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 14 ms. Found 0 Jimmer repository interfaces.
+2026-05-09 14:45:57 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-05-09 14:45:57 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-05-09 14:45:57 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 4 ms. Found 0 Redis repository interfaces.
+2026-05-09 14:45:57 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-05-09 14:45:57 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-05-09 14:45:57 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-05-09 14:45:57 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.50]
+2026-05-09 14:45:57 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-05-09 14:45:57 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 683 ms
+2026-05-09 14:45:57 [main] INFO  org.redisson.Version - Redisson 4.3.1
+2026-05-09 14:45:58 [redisson-netty-1-4] INFO  o.r.connection.ConnectionsHolder - 1 connections initialized for 127.0.0.1/127.0.0.1:6379
+2026-05-09 14:45:58 [redisson-netty-1-19] INFO  o.r.connection.ConnectionsHolder - 24 connections initialized for 127.0.0.1/127.0.0.1:6379
+2026-05-09 14:45:58 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-05-09 14:45:58 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2026-05-09 14:45:58 [main] INFO  c.s.server.SurgeServerApplication - Started SurgeServerApplication in 1.442 seconds (process running for 1.635)
+2026-05-09 14:46:01 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-05-09 14:46:01 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-05-09 14:46:01 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2026-05-09 14:46:53 [http-nio-8080-exec-2] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-05-09 14:46:53 [http-nio-8080-exec-2] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@580a5fd3
+2026-05-09 14:46:53 [http-nio-8080-exec-2] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-05-09 14:46:53 [http-nio-8080-exec-2] INFO  o.b.j.sql.runtime.ExecutorForLog - Execute SQL===>
+Purpose: QUERY
+SQL: select
+    tb_1_.ID,
+    tb_1_.CREATE_BY,
+    tb_1_.CREATE_TIME,
+    tb_1_.UPDATE_BY,
+    tb_1_.UPDATE_TIME,
+    tb_1_.ACCOUNT,
+    tb_1_.EMAIL,
+    tb_1_.PHONE_NUMBER,
+    tb_1_.PASSWORD,
+    tb_1_.STATUS,
+    tb_1_.NICKNAME,
+    tb_1_.AVATAR,
+    tb_1_.GENDER,
+    tb_1_.DELETED,
+    tb_1_.ORGANIZATION_ID
+from sys_user tb_1_
+where
+        tb_1_.ACCOUNT = ? /* ullamco */
+    and
+        tb_1_.DELETED <> ? /* true */
+limit ? /* 0 */, ? /* 2 */
+JDBC response status: success
+Time cost: 6ms
+<===Execute SQL
+2026-05-09 14:47:25 [http-nio-8080-exec-3] INFO  o.b.j.sql.runtime.ExecutorForLog - Execute SQL===>
+Purpose: QUERY
+SQL: select
+    tb_1_.ID,
+    tb_1_.CREATE_BY,
+    tb_1_.CREATE_TIME,
+    tb_1_.UPDATE_BY,
+    tb_1_.UPDATE_TIME,
+    tb_1_.ACCOUNT,
+    tb_1_.EMAIL,
+    tb_1_.PHONE_NUMBER,
+    tb_1_.PASSWORD,
+    tb_1_.STATUS,
+    tb_1_.NICKNAME,
+    tb_1_.AVATAR,
+    tb_1_.GENDER,
+    tb_1_.DELETED,
+    tb_1_.ORGANIZATION_ID
+from sys_user tb_1_
+where
+        tb_1_.ACCOUNT = ? /* admin */
+    and
+        tb_1_.DELETED <> ? /* true */
+limit ? /* 0 */, ? /* 2 */
+JDBC response status: success
+Time cost: 17ms
+<===Execute SQL
+2026-05-09 14:58:52 [http-nio-8080-exec-10] INFO  o.s.api.AbstractOpenApiResource - Init duration for springdoc-openapi is: 873 ms
+2026-05-09 15:08:44 [http-nio-8080-exec-4] INFO  o.b.j.sql.runtime.ExecutorForLog - Execute SQL===>
+Purpose: QUERY
+SQL: select
+    tb_1_.ID,
+    tb_1_.CREATE_BY,
+    tb_1_.CREATE_TIME,
+    tb_1_.UPDATE_BY,
+    tb_1_.UPDATE_TIME,
+    tb_1_.ACCOUNT,
+    tb_1_.EMAIL,
+    tb_1_.PHONE_NUMBER,
+    tb_1_.STATUS,
+    tb_1_.NICKNAME,
+    tb_1_.AVATAR,
+    tb_1_.GENDER
+from sys_user tb_1_
+where
+    tb_1_.DELETED <> ? /* true */
+JDBC response status: success
+Time cost: 33ms
+<===Execute SQL
+2026-05-09 15:38:44 [SpringApplicationShutdownHook] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-05-09 15:38:46 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2026-05-09 15:38:46 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-05-09 15:38:46 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-05-09 15:38:48 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.3.Final
+2026-05-09 15:38:48 [main] INFO  c.s.server.SurgeServerApplication - Starting SurgeServerApplication using Java 21.0.5 with PID 66236 (/Users/songpeng/project/surge-server/surge-app/target/classes started by songpeng in /Users/songpeng/project/surge-server)
+2026-05-09 15:38:48 [main] INFO  c.s.server.SurgeServerApplication - The following 1 profile is active: "dev"
+2026-05-09 15:38:49 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-05-09 15:38:49 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Jimmer repositories in DEFAULT mode.
+2026-05-09 15:38:49 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 15 ms. Found 0 Jimmer repository interfaces.
+2026-05-09 15:38:49 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-05-09 15:38:49 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-05-09 15:38:49 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 5 ms. Found 0 Redis repository interfaces.
+2026-05-09 15:38:49 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-05-09 15:38:49 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-05-09 15:38:49 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-05-09 15:38:49 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.50]
+2026-05-09 15:38:49 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-05-09 15:38:49 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 799 ms
+2026-05-09 15:38:49 [main] INFO  org.redisson.Version - Redisson 4.3.1
+2026-05-09 15:38:49 [redisson-netty-1-4] INFO  o.r.connection.ConnectionsHolder - 1 connections initialized for 127.0.0.1/127.0.0.1:6379
+2026-05-09 15:38:49 [redisson-netty-1-19] INFO  o.r.connection.ConnectionsHolder - 24 connections initialized for 127.0.0.1/127.0.0.1:6379
+2026-05-09 15:38:50 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-05-09 15:38:50 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2026-05-09 15:38:50 [main] INFO  c.s.server.SurgeServerApplication - Started SurgeServerApplication in 1.629 seconds (process running for 1.871)
+2026-05-09 15:39:27 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-05-09 15:39:27 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-05-09 15:39:27 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2026-05-09 15:39:27 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-05-09 15:39:27 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@36df0393
+2026-05-09 15:39:27 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-05-09 15:39:27 [http-nio-8080-exec-1] INFO  o.b.j.sql.runtime.ExecutorForLog - Execute SQL===>
+Purpose: QUERY
+SQL: select
+    tb_1_.ID,
+    tb_1_.CREATE_BY,
+    tb_1_.CREATE_TIME,
+    tb_1_.UPDATE_BY,
+    tb_1_.UPDATE_TIME,
+    tb_1_.ACCOUNT,
+    tb_1_.EMAIL,
+    tb_1_.PHONE_NUMBER,
+    tb_1_.PASSWORD,
+    tb_1_.STATUS,
+    tb_1_.NICKNAME,
+    tb_1_.AVATAR,
+    tb_1_.GENDER,
+    tb_1_.DELETED,
+    tb_1_.ORGANIZATION_ID
+from sys_user tb_1_
+where
+        tb_1_.ACCOUNT = ? /* admin */
+    and
+        tb_1_.DELETED <> ? /* true */
+limit ? /* 0 */, ? /* 2 */
+JDBC response status: success
+Time cost: 9ms
+<===Execute SQL
+2026-05-09 17:43:50 [http-nio-8080-exec-4] INFO  o.s.api.AbstractOpenApiResource - Init duration for springdoc-openapi is: 737 ms
+2026-05-09 22:15:37 [SpringApplicationShutdownHook] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-05-09 22:15:39 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2026-05-09 22:15:39 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-05-09 22:15:39 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-05-09 22:15:42 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.3.Final
+2026-05-09 22:15:42 [main] INFO  c.s.server.SurgeServerApplication - Starting SurgeServerApplication using Java 21.0.5 with PID 71715 (/Users/songpeng/project/surge-server/surge-app/target/classes started by songpeng in /Users/songpeng/project/surge-server)
+2026-05-09 22:15:42 [main] INFO  c.s.server.SurgeServerApplication - The following 1 profile is active: "dev"
+2026-05-09 22:15:42 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-05-09 22:15:42 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Jimmer repositories in DEFAULT mode.
+2026-05-09 22:15:42 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 13 ms. Found 0 Jimmer repository interfaces.
+2026-05-09 22:15:42 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-05-09 22:15:42 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-05-09 22:15:42 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 4 ms. Found 0 Redis repository interfaces.
+2026-05-09 22:15:43 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-05-09 22:15:43 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-05-09 22:15:43 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-05-09 22:15:43 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.50]
+2026-05-09 22:15:43 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-05-09 22:15:43 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 686 ms
+2026-05-09 22:15:43 [main] INFO  org.redisson.Version - Redisson 4.3.1
+2026-05-09 22:15:43 [redisson-netty-1-4] INFO  o.r.connection.ConnectionsHolder - 1 connections initialized for 127.0.0.1/127.0.0.1:6379
+2026-05-09 22:15:43 [redisson-netty-1-19] INFO  o.r.connection.ConnectionsHolder - 24 connections initialized for 127.0.0.1/127.0.0.1:6379
+2026-05-09 22:15:43 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-05-09 22:15:43 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2026-05-09 22:15:43 [main] INFO  c.s.server.SurgeServerApplication - Started SurgeServerApplication in 1.481 seconds (process running for 1.697)
+2026-05-09 22:15:45 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-05-09 22:15:45 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-05-09 22:15:45 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2026-05-09 22:16:21 [SpringApplicationShutdownHook] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-05-09 22:16:23 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2026-05-09 22:16:24 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.3.Final
+2026-05-09 22:16:24 [main] INFO  c.s.server.SurgeServerApplication - Starting SurgeServerApplication using Java 21.0.5 with PID 71738 (/Users/songpeng/project/surge-server/surge-app/target/classes started by songpeng in /Users/songpeng/project/surge-server)
+2026-05-09 22:16:24 [main] INFO  c.s.server.SurgeServerApplication - The following 1 profile is active: "dev"
+2026-05-09 22:16:24 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-05-09 22:16:24 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Jimmer repositories in DEFAULT mode.
+2026-05-09 22:16:24 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 13 ms. Found 0 Jimmer repository interfaces.
+2026-05-09 22:16:25 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-05-09 22:16:25 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-05-09 22:16:25 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 5 ms. Found 0 Redis repository interfaces.
+2026-05-09 22:16:25 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-05-09 22:16:25 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-05-09 22:16:25 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-05-09 22:16:25 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.50]
+2026-05-09 22:16:25 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-05-09 22:16:25 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 656 ms
+2026-05-09 22:16:25 [main] INFO  org.redisson.Version - Redisson 4.3.1
+2026-05-09 22:16:25 [redisson-netty-1-5] INFO  o.r.connection.ConnectionsHolder - 1 connections initialized for 127.0.0.1/127.0.0.1:6379
+2026-05-09 22:16:25 [redisson-netty-1-19] INFO  o.r.connection.ConnectionsHolder - 24 connections initialized for 127.0.0.1/127.0.0.1:6379
+2026-05-09 22:16:25 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-05-09 22:16:25 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2026-05-09 22:16:25 [main] INFO  c.s.server.SurgeServerApplication - Started SurgeServerApplication in 1.421 seconds (process running for 1.613)
+2026-05-09 22:16:27 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-05-09 22:16:27 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-05-09 22:16:27 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2026-05-09 22:16:27 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-05-09 22:16:28 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@6430b050
+2026-05-09 22:16:28 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-05-09 22:16:28 [http-nio-8080-exec-1] INFO  o.b.j.sql.runtime.ExecutorForLog - Execute SQL===>
+Purpose: QUERY
+SQL: select
+    tb_3_.CODE
+from sys_user tb_1_
+inner join sys_user_role tb_2_
+    on tb_1_.ID = tb_2_.user_id and tb_2_.deleted <> ? /* true */
+inner join sys_role tb_3_
+    on tb_2_.role_id = tb_3_.ID
+where
+        tb_1_.ID = ? /* 1 */
+    and
+        tb_1_.DELETED <> ? /* true */
+    and
+        tb_3_.DELETED <> ? /* true */
+JDBC response status: success
+Time cost: 15ms
+<===Execute SQL
+2026-05-09 22:17:00 [http-nio-8080-exec-2] INFO  o.b.j.sql.runtime.ExecutorForLog - Execute SQL===>
+Purpose: QUERY
+SQL: select
+    tb_3_.CODE
+from sys_user tb_1_
+inner join sys_user_role tb_2_
+    on tb_1_.ID = tb_2_.user_id and tb_2_.deleted <> ? /* true */
+inner join sys_role tb_3_
+    on tb_2_.role_id = tb_3_.ID
+where
+        tb_1_.ID = ? /* 1 */
+    and
+        tb_1_.DELETED <> ? /* true */
+    and
+        tb_3_.DELETED <> ? /* true */
+JDBC response status: success
+Time cost: 1ms
+<===Execute SQL
+2026-05-09 22:17:26 [http-nio-8080-exec-3] INFO  o.b.j.sql.runtime.ExecutorForLog - Execute SQL===>
+Purpose: QUERY
+SQL: select
+    tb_5_.PERMISSION
+from sys_user tb_1_
+inner join sys_user_role tb_2_
+    on tb_1_.ID = tb_2_.user_id and tb_2_.deleted <> ? /* true */
+inner join sys_role tb_3_
+    on tb_2_.role_id = tb_3_.ID
+inner join sys_role_permission tb_4_
+    on tb_3_.ID = tb_4_.role_id and tb_4_.deleted <> ? /* true */
+inner join sys_permission tb_5_
+    on tb_4_.permission_id = tb_5_.ID
+where
+        tb_1_.ID = ? /* 1 */
+    and
+        exists(
+            select
+                1
+            from sys_role tb_6_
+            inner join sys_role_permission tb_7_
+                on tb_6_.ID = tb_7_.role_id and tb_7_.deleted <> ? /* true */
+            inner join sys_permission tb_8_
+                on tb_7_.permission_id = tb_8_.ID
+            inner join sys_user_role tb_9_
+                on tb_6_.ID = tb_9_.role_id and tb_9_.deleted <> ? /* true */
+            where
+                    tb_9_.user_id = tb_1_.ID
+                and
+                        tb_8_.TYPE = ? /* BUTTON */
+                    and
+                        tb_8_.PERMISSION is not null
+                and
+                    tb_6_.DELETED <> ? /* true */
+                and
+                    tb_8_.DELETED <> ? /* true */
+        )
+    and
+        tb_1_.DELETED <> ? /* true */
+    and
+        tb_5_.DELETED <> ? /* true */
+    and
+        tb_3_.DELETED <> ? /* true */
+JDBC response status: success
+Time cost: 23ms
+<===Execute SQL
+2026-05-09 22:34:10 [http-nio-8080-exec-7] INFO  o.b.j.sql.runtime.ExecutorForLog - Execute SQL===>
+Purpose: QUERY
+SQL: select
+    tb_5_.PERMISSION
+from sys_user tb_1_
+inner join sys_user_role tb_2_
+    on tb_1_.ID = tb_2_.user_id and tb_2_.deleted <> ? /* true */
+inner join sys_role tb_3_
+    on tb_2_.role_id = tb_3_.ID
+inner join sys_role_permission tb_4_
+    on tb_3_.ID = tb_4_.role_id and tb_4_.deleted <> ? /* true */
+inner join sys_permission tb_5_
+    on tb_4_.permission_id = tb_5_.ID
+where
+        tb_1_.ID = ? /* 1 */
+    and
+        exists(
+            select
+                1
+            from sys_role tb_6_
+            inner join sys_role_permission tb_7_
+                on tb_6_.ID = tb_7_.role_id and tb_7_.deleted <> ? /* true */
+            inner join sys_permission tb_8_
+                on tb_7_.permission_id = tb_8_.ID
+            inner join sys_user_role tb_9_
+                on tb_6_.ID = tb_9_.role_id and tb_9_.deleted <> ? /* true */
+            where
+                    tb_9_.user_id = tb_1_.ID
+                and
+                        tb_8_.TYPE = ? /* BUTTON */
+                    and
+                        tb_8_.PERMISSION is not null
+                and
+                    tb_6_.DELETED <> ? /* true */
+                and
+                    tb_8_.DELETED <> ? /* true */
+        )
+    and
+        tb_1_.DELETED <> ? /* true */
+    and
+        tb_5_.DELETED <> ? /* true */
+    and
+        tb_3_.DELETED <> ? /* true */
+JDBC response status: success
+Time cost: 5ms
+<===Execute SQL
+2026-05-09 22:44:53 [SpringApplicationShutdownHook] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-05-09 22:44:55 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2026-05-09 22:44:55 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-05-09 22:44:55 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-05-09 22:44:57 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.3.Final
+2026-05-09 22:44:57 [main] INFO  c.s.server.SurgeServerApplication - Starting SurgeServerApplication using Java 21.0.5 with PID 72576 (/Users/songpeng/project/surge-server/surge-app/target/classes started by songpeng in /Users/songpeng/project/surge-server)
+2026-05-09 22:44:57 [main] INFO  c.s.server.SurgeServerApplication - The following 1 profile is active: "dev"
+2026-05-09 22:44:57 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-05-09 22:44:57 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Jimmer repositories in DEFAULT mode.
+2026-05-09 22:44:57 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 14 ms. Found 0 Jimmer repository interfaces.
+2026-05-09 22:44:57 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-05-09 22:44:57 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-05-09 22:44:57 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 5 ms. Found 0 Redis repository interfaces.
+2026-05-09 22:44:58 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-05-09 22:44:58 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-05-09 22:44:58 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-05-09 22:44:58 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.50]
+2026-05-09 22:44:58 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-05-09 22:44:58 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 697 ms
+2026-05-09 22:44:58 [main] INFO  org.redisson.Version - Redisson 4.3.1
+2026-05-09 22:44:58 [redisson-netty-1-4] INFO  o.r.connection.ConnectionsHolder - 1 connections initialized for 127.0.0.1/127.0.0.1:6379
+2026-05-09 22:44:58 [redisson-netty-1-19] INFO  o.r.connection.ConnectionsHolder - 24 connections initialized for 127.0.0.1/127.0.0.1:6379
+2026-05-09 22:44:58 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-05-09 22:44:58 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2026-05-09 22:44:58 [main] INFO  c.s.server.SurgeServerApplication - Started SurgeServerApplication in 1.463 seconds (process running for 1.654)
+2026-05-09 22:45:16 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-05-09 22:45:16 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-05-09 22:45:16 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2026-05-09 22:45:17 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-05-09 22:45:17 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@6d908081
+2026-05-09 22:45:17 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-05-09 22:45:17 [http-nio-8080-exec-1] INFO  o.b.j.sql.runtime.ExecutorForLog - Execute SQL===>
+Purpose: QUERY
+SQL: select
+    tb_5_.PERMISSION
+from sys_user tb_1_
+inner join sys_user_role tb_2_
+    on tb_1_.ID = tb_2_.user_id and tb_2_.deleted <> ? /* true */
+inner join sys_role tb_3_
+    on tb_2_.role_id = tb_3_.ID
+inner join sys_role_permission tb_4_
+    on tb_3_.ID = tb_4_.role_id and tb_4_.deleted <> ? /* true */
+inner join sys_permission tb_5_
+    on tb_4_.permission_id = tb_5_.ID
+where
+        tb_1_.ID = ? /* 1 */
+    and
+        tb_5_.TYPE = ? /* BUTTON */
+    and
+        tb_5_.PERMISSION is not null
+    and
+        tb_1_.DELETED <> ? /* true */
+    and
+        tb_5_.DELETED <> ? /* true */
+    and
+        tb_3_.DELETED <> ? /* true */
+JDBC response status: success
+Time cost: 5ms
+<===Execute SQL
+2026-05-09 22:45:32 [http-nio-8080-exec-2] INFO  o.b.j.sql.runtime.ExecutorForLog - Execute SQL===>
+Purpose: QUERY
+SQL: select
+    tb_5_.PERMISSION
+from sys_user tb_1_
+inner join sys_user_role tb_2_
+    on tb_1_.ID = tb_2_.user_id and tb_2_.deleted <> ? /* true */
+inner join sys_role tb_3_
+    on tb_2_.role_id = tb_3_.ID
+inner join sys_role_permission tb_4_
+    on tb_3_.ID = tb_4_.role_id and tb_4_.deleted <> ? /* true */
+inner join sys_permission tb_5_
+    on tb_4_.permission_id = tb_5_.ID
+where
+        tb_1_.ID = ? /* 2 */
+    and
+        tb_5_.TYPE = ? /* BUTTON */
+    and
+        tb_5_.PERMISSION is not null
+    and
+        tb_1_.DELETED <> ? /* true */
+    and
+        tb_5_.DELETED <> ? /* true */
+    and
+        tb_3_.DELETED <> ? /* true */
+JDBC response status: success
+Time cost: 1ms
+<===Execute SQL
+2026-05-09 22:45:38 [http-nio-8080-exec-3] INFO  o.b.j.sql.runtime.ExecutorForLog - Execute SQL===>
+Purpose: QUERY
+SQL: select
+    tb_5_.PERMISSION
+from sys_user tb_1_
+inner join sys_user_role tb_2_
+    on tb_1_.ID = tb_2_.user_id and tb_2_.deleted <> ? /* true */
+inner join sys_role tb_3_
+    on tb_2_.role_id = tb_3_.ID
+inner join sys_role_permission tb_4_
+    on tb_3_.ID = tb_4_.role_id and tb_4_.deleted <> ? /* true */
+inner join sys_permission tb_5_
+    on tb_4_.permission_id = tb_5_.ID
+where
+        tb_1_.ID = ? /* 3 */
+    and
+        tb_5_.TYPE = ? /* BUTTON */
+    and
+        tb_5_.PERMISSION is not null
+    and
+        tb_1_.DELETED <> ? /* true */
+    and
+        tb_5_.DELETED <> ? /* true */
+    and
+        tb_3_.DELETED <> ? /* true */
+JDBC response status: success
+Time cost: 2ms
+<===Execute SQL
+2026-05-09 22:58:57 [http-nio-8080-exec-7] INFO  o.b.j.sql.runtime.ExecutorForLog - Execute SQL===>
+Purpose: QUERY
+SQL: select
+    tb_3_.CODE
+from sys_user tb_1_
+inner join sys_user_role tb_2_
+    on tb_1_.ID = tb_2_.user_id and tb_2_.deleted <> ? /* true */
+inner join sys_role tb_3_
+    on tb_2_.role_id = tb_3_.ID
+where
+        tb_1_.ID = ? /* 1 */
+    and
+        tb_1_.DELETED <> ? /* true */
+    and
+        tb_3_.DELETED <> ? /* true */
+JDBC response status: success
+Time cost: 26ms
+<===Execute SQL
+2026-05-09 22:59:18 [http-nio-8080-exec-9] INFO  o.b.j.sql.runtime.ExecutorForLog - Execute SQL===>
+Purpose: QUERY
+SQL: select
+    tb_3_.CODE
+from sys_user tb_1_
+inner join sys_user_role tb_2_
+    on tb_1_.ID = tb_2_.user_id and tb_2_.deleted <> ? /* true */
+inner join sys_role tb_3_
+    on tb_2_.role_id = tb_3_.ID
+where
+        tb_1_.ID = ? /* 2 */
+    and
+        tb_1_.DELETED <> ? /* true */
+    and
+        tb_3_.DELETED <> ? /* true */
+JDBC response status: success
+Time cost: 1ms
+<===Execute SQL
+2026-05-09 23:00:08 [SpringApplicationShutdownHook] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-05-09 23:00:10 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2026-05-09 23:00:10 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-05-09 23:00:10 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.

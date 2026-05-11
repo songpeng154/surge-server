@@ -4,7 +4,6 @@ import cn.dev33.satoken.stp.StpUtil;
 import com.surge.server.common.exception.BusinessException;
 import com.surge.server.infra.auth.config.AuthProperties;
 import com.surge.server.modules.auth.dto.AccountLoginDto;
-import com.surge.server.modules.auth.dto.LoginResultDto;
 import com.surge.server.modules.auth.enums.AuthCode;
 import com.surge.server.modules.system.entity.User;
 import com.surge.server.modules.system.enums.UserStatus;
@@ -22,7 +21,7 @@ public class AuthServiceImpl implements AuthService {
     private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
     @Override
-    public LoginResultDto loginByAccount(AccountLoginDto dto) {
+    public String loginByAccount(AccountLoginDto dto) {
         User user = userService.getDetailByAccount(dto.getAccount());
         if (user == null)
             throw new BusinessException(AuthCode.ACCOUNT_OR_PASSWORD_ERROR);
@@ -37,7 +36,7 @@ public class AuthServiceImpl implements AuthService {
             throw new BusinessException(AuthCode.ACCOUNT_DISABLED);
 
         StpUtil.login(user.id(), dto.getRememberMe() != null && dto.getRememberMe());
-        return new LoginResultDto(StpUtil.getTokenValue());
+        return StpUtil.getTokenValue();
     }
 
     @Override

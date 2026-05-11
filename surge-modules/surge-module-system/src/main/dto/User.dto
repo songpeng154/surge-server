@@ -50,6 +50,16 @@ input UserUpdateStatusDto {
     status
 }
 
+// 用户修改个人信息
+input UserUpdateProfileDto {
+    @Pattern(regexp = RegexConstant.NICKNAME_REGEX, message = "昵称必须是2-8位的数字或字母组合")
+    nickname
+
+    avatar
+
+    gender
+}
+
 // 用户分配角色
 input UserAssignRolesDto {
     /**

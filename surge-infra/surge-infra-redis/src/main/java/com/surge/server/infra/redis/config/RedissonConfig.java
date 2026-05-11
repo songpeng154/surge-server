@@ -8,11 +8,11 @@ import org.springframework.context.annotation.Configuration;
 
 @Configuration
 public class RedissonConfig {
-    
+
     @Bean
-    public RedissonAutoConfigurationCustomizer redissonCustomizer() {
+    public RedissonAutoConfigurationCustomizer redissonCustomizer(ObjectMapper objectMapper) {
         return config -> {
-            config.setCodec(new JsonJacksonCodec());
+            config.setCodec(new JsonJacksonCodec(objectMapper.copy()));
         };
     }
 }

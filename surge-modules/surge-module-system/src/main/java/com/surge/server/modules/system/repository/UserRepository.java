@@ -1,17 +1,22 @@
 package com.surge.server.modules.system.repository;
 
 import com.surge.server.infra.orm.repository.BaseRepository;
+import com.surge.server.modules.system.entity.PermissionTableEx;
 import com.surge.server.modules.system.entity.Tables;
 import com.surge.server.modules.system.entity.User;
 import com.surge.server.modules.system.entity.UserTable;
+import com.surge.server.modules.system.enums.PermissionType;
 import com.surge.server.modules.system.enums.UserStatus;
+import org.babyfish.jimmer.View;
 import org.babyfish.jimmer.sql.JSqlClient;
 import org.babyfish.jimmer.sql.ast.tuple.Tuple2;
 import org.springframework.stereotype.Repository;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
+
 
 @Repository
 public class UserRepository extends BaseRepository<User> {
@@ -27,8 +32,8 @@ public class UserRepository extends BaseRepository<User> {
      * @param ids id 列表
      * @return 昵称 map
      */
-
-    public Map<Long, String> selectNicknameMapByIds(List<Long> ids) {
+    
+    public Map<Long, String> findNicknameMapByIds(List<Long> ids) {
         return sql.createQuery(table)
                 .where(table.id().in(ids))
                 .select(table.id(), table.nickname())
@@ -36,7 +41,7 @@ public class UserRepository extends BaseRepository<User> {
                 .stream()
                 .collect(Collectors.toMap(Tuple2::get_1, Tuple2::get_2));
     }
-
+    
     /**
      * 根据账号查询用户
      *
@@ -47,6 +52,56 @@ public class UserRepository extends BaseRepository<User> {
         return findByCondition(table.account().eq(account));
     }
     
+    /**
+     * 根据用户 id 查询用户的角色 code 列表
+     *
+     * @param userId 用户 id
+     * @return 角色 code 列表
+     */
+    public List<String> findRoleCodesByUserId(long userId) {
+        return new ArrayList<>(
+                sql.createQuery(table)
+                        .where(table.id().eq(userId))
+                        .select(table.asTableEx().roles().code())
+                        .execute()
+        );
+    }
+    
+    /**
+     * 根据用户 id 查询用户的按钮权限列表
+     *
+     * @param userId 用户 id
+     * @return 按钮权限列表
+     */
+    public List<String> findButtonPermissionsByUserId(long userId) {
+        PermissionTableEx permissions = table.asTableEx().roles().permissions();
+        return new ArrayList<>(
+                sql.createQuery(table)
+                        .where(table.id().eq(userId))
+                        .where(permissions.type().eq(PermissionType.BUTTON))
+                        .where(permissions.permission().isNotNull())
+                        .select(permissions.permission())
+                        .execute()
+        );
+    }
+    
+    /**
+     * 根据用户 id 查询用户的菜单列表，排除按钮权限
+     *
+     * @param userId   用户 id
+     * @param viewType 视图类型
+     * @return 菜单扁平列表
+     */
+    public <V extends View<?>> List<V> findMenusByUserId(long userId, Class<V> viewType) {
+        PermissionTableEx permissions = table.asTableEx().roles().permissions();
+        return new ArrayList<>(
+                sql.createQuery(table)
+                        .where(table.id().eq(userId))
+                        .where(permissions.type().ne(PermissionType.BUTTON))
+                        .select(permissions.fetch(viewType))
+                        .execute()
+        );
+    }
     
     /**
      * 更新用户状态
@@ -56,6 +111,16 @@ public class UserRepository extends BaseRepository<User> {
      */
     public void updateUserStatus(long id, UserStatus status) {
         updatePropertyById(id, table.status(), status);
+    }
+
+    /**
+     * 修改用户密码
+     *
+     * @param userId      用户 id
+     * @param newPassword 新密码
+     */
+    public void updatePassword(long userId, String newPassword) {
+        updatePropertyById(userId, table.password(), newPassword);
     }
     
     

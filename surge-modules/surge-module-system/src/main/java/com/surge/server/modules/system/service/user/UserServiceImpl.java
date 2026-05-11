@@ -68,7 +68,7 @@ public class UserServiceImpl implements UserService {
         return redisCacheTemplate.hashBatchGetOrLoad(
                 SysCacheKey.USER_NICKNAME,
                 ids,
-                userRepository::selectNicknameMapByIds,
+                userRepository::findNicknameMapByIds,
                 redisProperties.getTtl().getDay()
         );
     }
@@ -166,6 +166,63 @@ public class UserServiceImpl implements UserService {
     }
     
     
+    /**
+     * 根据用户 id 查询用户的角色 code 列表
+     *
+     * @param userId 用户 id
+     * @return 角色 code 列表
+     */
+    @Override
+    public List<String> getRoleCodesByUserId(long userId) {
+        return userRepository.findRoleCodesByUserId(userId);
+    }
+
+    /**
+     * 根据用户 id 查询用户的按钮权限列表
+     *
+     * @param userId 用户 id
+     * @return 按钮权限列表
+     */
+    @Override
+    public List<String> getButtonPermissionsByUserId(long userId) {
+        return userRepository.findButtonPermissionsByUserId(userId);
+    }
+
+    /**
+     * 根据用户 id 查询用户的菜单列表（排除按钮权限）
+     *
+     * @param userId   用户 id
+     * @return 菜单扁平列表
+     */
+    @Override
+    public List<PermissionSelfView> getMenusByUserId(long userId) {
+        return userRepository.findMenusByUserId(userId,PermissionSelfView.class);
+    }
+
+    /**
+     * 更新用户个人信息
+     *
+     * @param userId 用户 id
+     * @param dto    个人信息参数
+     */
+    @Override
+    public void updateProfile(long userId, UserUpdateProfileDto dto) {
+        userRepository.update(dto.toEntityById(userId));
+    }
+
+    /**
+     * 更新用户密码
+     *
+     * @param userId      用户 id
+     * @param oldPassword 旧密码
+     * @param newPassword 新密码
+     */
+    @Override
+    public void updatePassword(long userId, String oldPassword,String newPassword) {
+        
+        userRepository.updatePassword(userId, newPassword);
+    }
+
     /**
      * 确保用户存在, 如果不存在则抛出异常
      *
