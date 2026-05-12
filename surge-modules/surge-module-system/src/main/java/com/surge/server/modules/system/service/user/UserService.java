@@ -3,7 +3,8 @@ package com.surge.server.modules.system.service.user;
 import com.surge.server.infra.orm.entity.PageParam;
 import com.surge.server.infra.orm.entity.PageResult;
 import com.surge.server.modules.system.dto.*;
-import com.surge.server.modules.system.entity.User;
+import com.surge.server.modules.system.model.dto.UpdatePasswordDto;
+import com.surge.server.modules.system.model.entity.User;
 import org.babyfish.jimmer.Specification;
 
 import java.util.List;
@@ -47,12 +48,12 @@ public interface UserService {
     UserView getDetailById(Long id);
 
     /**
-     * 根据账号获取用户详情
+     * 根据账号获取用户认证信息
      *
      * @param account 账号
-     * @return 用户实体，不存在返回 null
+     * @return 用户认证信息，不存在返回 null
      */
-    User getDetailByAccount(String account);
+    UserAuthView findAuthInfoByAccount(String account);
     
     /**
      * 创建用户
@@ -128,9 +129,18 @@ public interface UserService {
      * 更新用户密码
      *
      * @param userId      用户 id
+     * @param updatePasswordDto 更新密码dto
+     */
+    void updatePassword(long userId, UpdatePasswordDto updatePasswordDto);
+    
+    
+    /**
+     * 更新用户密码
+     *
+     * @param userId      用户 id
      * @param newPassword 新密码
      */
-    void updatePassword(long userId, String newPassword);
+    void updatePasswordByAdmin(long userId, String newPassword);
 
     /**
      * 确保用户存在

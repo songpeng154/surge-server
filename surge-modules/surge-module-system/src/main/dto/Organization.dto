@@ -1,4 +1,4 @@
-export com.surge.server.modules.system.entity.Organization
+export com.surge.server.modules.system.model.entity.Organization
     -> package com.surge.server.modules.system.entity.dto
 
 import jakarta.validation.constraints.NotBlank

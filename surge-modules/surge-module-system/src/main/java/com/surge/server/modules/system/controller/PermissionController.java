@@ -67,11 +67,15 @@ public class PermissionController {
     /**
      * 更新权限
      *
+     * @param id                  权限 id
      * @param permissionUpdateDto 权限更新参数
      */
-    @PutMapping("/")
-    public R<Void> updatePermission(@RequestBody @Validated PermissionSaveDto permissionUpdateDto) {
-        permissionService.update(permissionUpdateDto);
+    @PutMapping("/{id}")
+    public R<Void> updatePermission(
+            @PathVariable @NotNull long id,
+            @RequestBody @Validated PermissionSaveDto permissionUpdateDto
+    ) {
+        permissionService.update(id, permissionUpdateDto);
         return R.success();
     }
     

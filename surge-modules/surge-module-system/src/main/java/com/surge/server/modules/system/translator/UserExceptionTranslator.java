@@ -2,8 +2,8 @@ package com.surge.server.modules.system.translator;
 
 import com.surge.server.common.exception.BusinessException;
 import com.surge.server.infra.orm.translator.JimmerExceptionTranslator;
-import com.surge.server.modules.system.entity.UserProps;
 import com.surge.server.modules.system.enums.SystemCode;
+import com.surge.server.modules.system.model.entity.UserProps;
 import org.babyfish.jimmer.sql.exception.SaveException;
 import org.babyfish.jimmer.sql.runtime.ExceptionTranslator;
 import org.springframework.stereotype.Component;

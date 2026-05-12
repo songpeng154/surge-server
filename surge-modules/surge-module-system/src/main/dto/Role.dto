@@ -1,4 +1,4 @@
-export com.surge.server.modules.system.entity.Role
+export com.surge.server.modules.system.model.entity.Role
     -> package com.surge.server.modules.system.dto
 
 import jakarta.validation.constraints.NotBlank

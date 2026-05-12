@@ -1,24 +1,35 @@
 package com.surge.server.modules.system.service.user;
 
-import com.surge.server.common.enums.CommonCode;
 import com.surge.server.common.exception.BusinessException;
+import com.surge.server.infra.auth.config.AuthProperties;
 import com.surge.server.infra.orm.entity.PageParam;
 import com.surge.server.infra.orm.entity.PageResult;
 import com.surge.server.infra.redis.config.RedisProperties;
 import com.surge.server.infra.redis.utils.RedisCacheTemplate;
 import com.surge.server.modules.system.constant.SysCacheKey;
-import com.surge.server.modules.system.dto.*;
-import com.surge.server.modules.system.entity.User;
+import com.surge.server.modules.system.dto.PermissionSelfView;
+import com.surge.server.modules.system.dto.UserAuthView;
+import com.surge.server.modules.system.dto.UserAssignRolesDto;
+import com.surge.server.modules.system.dto.UserSaveDto;
+import com.surge.server.modules.system.dto.UserSelfView;
+import com.surge.server.modules.system.dto.UserUpdateProfileDto;
+import com.surge.server.modules.system.dto.UserUpdateStatusDto;
+import com.surge.server.modules.system.dto.UserView;
+import com.surge.server.modules.system.model.dto.UpdatePasswordDto;
+import com.surge.server.modules.system.model.entity.User;
+import com.surge.server.modules.system.enums.SystemCode;
 import com.surge.server.modules.system.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.babyfish.jimmer.Specification;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 @Slf4j
 @Service
@@ -28,6 +39,8 @@ public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
     private final RedisCacheTemplate redisCacheTemplate;
     private final RedisProperties redisProperties;
+    private final AuthProperties authProperties;
+    private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
     
     /**
      * 获取用户全部列表
@@ -83,19 +96,19 @@ public class UserServiceImpl implements UserService {
     public UserView getDetailById(Long id) {
         UserView user = userRepository.findById(id, UserView.class);
         if (user == null)
-            throw new BusinessException(CommonCode.DATA_NOT_FOUND);
+            throw new BusinessException(SystemCode.USER_NOT_FOUND);
         return user;
     }
 
     /**
-     * 根据账号获取用户详情
+     * 根据账号获取用户认证信息
      *
      * @param account 账号
-     * @return 用户实体，不存在返回 null
+     * @return 用户认证信息，不存在返回 null
      */
     @Override
-    public User getDetailByAccount(String account) {
-        return userRepository.findByAccount(account);
+    public UserAuthView findAuthInfoByAccount(String account) {
+        return userRepository.findByAccount(account, UserAuthView.class);
     }
     
     /**
@@ -135,6 +148,7 @@ public class UserServiceImpl implements UserService {
      */
     @Override
     public void updateStatus(long id,@Validated UserUpdateStatusDto userUpdateStatusDto) {
+        ensureUserExist(id);
         userRepository.updateUserStatus(id, userUpdateStatusDto.getStatus());
     }
     
@@ -147,6 +161,7 @@ public class UserServiceImpl implements UserService {
     @Override
     @Transactional
     public void assignRoles(long id,@Validated UserAssignRolesDto userAssignRolesDto) {
+        ensureUserExist(id);
         userRepository.updateAndCheckAssociations(userAssignRolesDto.toEntityById(id));
     }
     
@@ -207,6 +222,7 @@ public class UserServiceImpl implements UserService {
      */
     @Override
     public void updateProfile(long userId, UserUpdateProfileDto dto) {
+        ensureUserExist(userId);
         userRepository.update(dto.toEntityById(userId));
     }
 
@@ -214,13 +230,34 @@ public class UserServiceImpl implements UserService {
      * 更新用户密码
      *
      * @param userId      用户 id
-     * @param oldPassword 旧密码
-     * @param newPassword 新密码
+     * @param updatePasswordDto      更新用户dto
+     *
      */
     @Override
-    public void updatePassword(long userId, String oldPassword,String newPassword) {
-        
+    public void updatePassword(long userId, UpdatePasswordDto updatePasswordDto) {
+        User user = userRepository.findById(userId);
+        if (user == null)
+            throw new BusinessException(SystemCode.USER_NOT_FOUND);
+
+        boolean passwordMatch = authProperties.isPasswordEncrypt()
+                ? passwordEncoder.matches(updatePasswordDto.getOldPassword(), user.password())
+                : Objects.equals(user.password(), updatePasswordDto.getOldPassword());
+        if (!passwordMatch)
+            throw new BusinessException(SystemCode.USER_OLD_PASSWORD_ERROR);
+
+        String newPassword = authProperties.isPasswordEncrypt()
+                ? passwordEncoder.encode(updatePasswordDto.getNewPassword())
+                : updatePasswordDto.getNewPassword();
         userRepository.updatePassword(userId, newPassword);
+    }
+
+    @Override
+    public void updatePasswordByAdmin(long userId, String newPassword) {
+        ensureUserExist(userId);
+        String encodedPassword = authProperties.isPasswordEncrypt()
+                ? passwordEncoder.encode(newPassword)
+                : newPassword;
+        userRepository.updatePassword(userId, encodedPassword);
     }
 
     /**
@@ -232,7 +269,7 @@ public class UserServiceImpl implements UserService {
     public void ensureUserExist(long id) {
         boolean b = userRepository.validateUserExists(id);
         if (!b)
-            throw new BusinessException(CommonCode.DATA_NOT_FOUND);
+            throw new BusinessException(SystemCode.USER_NOT_FOUND);
     }
     
 }

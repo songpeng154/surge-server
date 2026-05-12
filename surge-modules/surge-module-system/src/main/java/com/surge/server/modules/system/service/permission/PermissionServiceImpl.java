@@ -1,10 +1,10 @@
 package com.surge.server.modules.system.service.permission;
 
+import com.surge.server.common.exception.BusinessException;
 import com.surge.server.modules.system.dto.*;
-import com.surge.server.modules.system.entity.Permission;
+import com.surge.server.modules.system.enums.SystemCode;
 import com.surge.server.modules.system.repository.PermissionRepository;
 import lombok.RequiredArgsConstructor;
-import org.babyfish.jimmer.Specification;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -42,7 +42,10 @@ public class PermissionServiceImpl implements PermissionService {
      */
     @Override
     public PermissionView getDetailById(long id) {
-        return permissionRepository.findById(id, PermissionView.class);
+        PermissionView permission = permissionRepository.findById(id, PermissionView.class);
+        if (permission == null)
+            throw new BusinessException(SystemCode.PERMISSION_NOT_FOUND);
+        return permission;
     }
     
     /**
@@ -59,11 +62,13 @@ public class PermissionServiceImpl implements PermissionService {
     /**
      * 更新权限
      *
+     * @param id                权限 id
      * @param permissionSaveDto 权限更新参数
      */
     @Override
-    public void update(PermissionSaveDto permissionSaveDto) {
-        permissionRepository.update(permissionSaveDto);
+    public void update(long id, PermissionSaveDto permissionSaveDto) {
+        ensurePermissionExist(id);
+        permissionRepository.update(permissionSaveDto.toEntityById(id));
     }
     
     /**
@@ -73,6 +78,13 @@ public class PermissionServiceImpl implements PermissionService {
      */
     @Override
     public void deleteById(long id) {
+        ensurePermissionExist(id);
         permissionRepository.deleteById(id);
+    }
+
+    @Override
+    public void ensurePermissionExist(long id) {
+        if (!permissionRepository.validatePermissionExists(id))
+            throw new BusinessException(SystemCode.PERMISSION_NOT_FOUND);
     }
 }

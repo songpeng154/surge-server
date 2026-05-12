@@ -1,12 +1,9 @@
 package com.surge.server.modules.system.repository;
 
 import com.surge.server.infra.orm.repository.BaseRepository;
-import com.surge.server.modules.system.entity.PermissionTableEx;
-import com.surge.server.modules.system.entity.Tables;
-import com.surge.server.modules.system.entity.User;
-import com.surge.server.modules.system.entity.UserTable;
 import com.surge.server.modules.system.enums.PermissionType;
 import com.surge.server.modules.system.enums.UserStatus;
+import com.surge.server.modules.system.model.entity.*;
 import org.babyfish.jimmer.View;
 import org.babyfish.jimmer.sql.JSqlClient;
 import org.babyfish.jimmer.sql.ast.tuple.Tuple2;
@@ -48,8 +45,8 @@ public class UserRepository extends BaseRepository<User> {
      * @param account 账号
      * @return 用户实体，不存在返回 null
      */
-    public User findByAccount(String account) {
-        return findByCondition(table.account().eq(account));
+    public <V extends View<User>> V findByAccount(String account, Class<V> viewType) {
+        return findByCondition(table.account().eq(account), viewType);
     }
     
     /**
@@ -92,7 +89,7 @@ public class UserRepository extends BaseRepository<User> {
      * @param viewType 视图类型
      * @return 菜单扁平列表
      */
-    public <V extends View<?>> List<V> findMenusByUserId(long userId, Class<V> viewType) {
+    public <V extends View<Permission>> List<V> findMenusByUserId(long userId, Class<V> viewType) {
         PermissionTableEx permissions = table.asTableEx().roles().permissions();
         return new ArrayList<>(
                 sql.createQuery(table)
@@ -122,7 +119,6 @@ public class UserRepository extends BaseRepository<User> {
     public void updatePassword(long userId, String newPassword) {
         updatePropertyById(userId, table.password(), newPassword);
     }
-    
     
     /**
      * 验证用户是否存在

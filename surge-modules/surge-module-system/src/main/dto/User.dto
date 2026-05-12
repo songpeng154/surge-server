@@ -1,4 +1,4 @@
-export com.surge.server.modules.system.entity.User
+export com.surge.server.modules.system.model.entity.User
     -> package com.surge.server.modules.system.dto
 
 import jakarta.validation.constraints.NotBlank
@@ -122,6 +122,13 @@ UserSelfView {
     -password
 }
 
+// 用户认证视图
+UserAuthView {
+    id
+    password
+    status
+}
+
 // 用户查询条件
 specification UserSpec {
     eq(organizationId)
@@ -138,8 +145,6 @@ specification UserSpec {
 
     like/i(nickname)
 }
-
-
 
 
 

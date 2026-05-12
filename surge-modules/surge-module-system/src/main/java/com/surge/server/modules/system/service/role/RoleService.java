@@ -6,7 +6,7 @@ import com.surge.server.modules.system.dto.RoleAssignUsersDto;
 import com.surge.server.modules.system.dto.RoleSaveDto;
 import com.surge.server.modules.system.dto.RoleSelfView;
 import com.surge.server.modules.system.dto.RoleView;
-import com.surge.server.modules.system.entity.Role;
+import com.surge.server.modules.system.model.entity.Role;
 import org.babyfish.jimmer.Specification;
 
 import java.util.List;

@@ -1,10 +1,10 @@
 package com.surge.server.modules.system.service.dict;
 
-import com.surge.server.common.enums.CommonCode;
 import com.surge.server.common.exception.BusinessException;
 import com.surge.server.infra.orm.entity.PageParam;
 import com.surge.server.infra.orm.entity.PageResult;
-import com.surge.server.modules.system.entity.Dict;
+import com.surge.server.modules.system.enums.SystemCode;
+import com.surge.server.modules.system.model.entity.Dict;
 import com.surge.server.modules.system.entity.dto.DictSaveDto;
 import com.surge.server.modules.system.entity.dto.DictSelfView;
 import com.surge.server.modules.system.entity.dto.DictView;
@@ -58,7 +58,10 @@ public class DictServiceImpl implements DictService {
      */
     @Override
     public DictView getDetailById(Long id) {
-        return dictRepository.findById(id, DictView.class);
+        DictView dict = dictRepository.findById(id, DictView.class);
+        if (dict == null)
+            throw new BusinessException(SystemCode.DICT_NOT_FOUND);
+        return dict;
     }
     
     /**
@@ -103,6 +106,6 @@ public class DictServiceImpl implements DictService {
     @Override
     public void ensureDictExist(Long id) {
         boolean b = dictRepository.validateDictExists(id);
-        if (!b) throw new BusinessException(CommonCode.DATA_NOT_FOUND);
+        if (!b) throw new BusinessException(SystemCode.DICT_NOT_FOUND);
     }
 }

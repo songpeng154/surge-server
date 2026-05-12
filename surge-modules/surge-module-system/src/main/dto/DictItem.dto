@@ -1,4 +1,4 @@
-export com.surge.server.modules.system.entity.DictItem
+export com.surge.server.modules.system.model.entity.DictItem
     -> package com.surge.server.modules.system.entity.dto
 
 import jakarta.validation.constraints.NotBlank

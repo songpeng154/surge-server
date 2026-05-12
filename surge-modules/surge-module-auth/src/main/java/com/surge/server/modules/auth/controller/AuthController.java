@@ -2,7 +2,7 @@ package com.surge.server.modules.auth.controller;
 
 import cn.dev33.satoken.annotation.SaCheckLogin;
 import com.surge.server.common.entity.R;
-import com.surge.server.modules.auth.dto.AccountLoginDto;
+import com.surge.server.modules.auth.model.dto.AccountLoginDto;
 import com.surge.server.modules.auth.service.AuthService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;

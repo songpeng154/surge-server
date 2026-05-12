@@ -35,7 +35,20 @@ public abstract class BaseRepository<T> {
     public <V extends View<T>> V findById(Object id, Class<V> viewClass) {
         return sql.findById(viewClass, id);
     }
-
+    
+    /**
+     * 根据 ID 获取实体视图
+     *
+     * @param id        ID
+     * @return 实体视图
+     */
+    public T findById(Object id) {
+        return sql.createQuery(table)
+                .where(table.getId().eq(id))
+                .select(table)
+                .fetchOneOrNull();
+    }
+    
     /**
      * 根据条件查询单个实体
      *
@@ -46,6 +59,20 @@ public abstract class BaseRepository<T> {
         return sql.createQuery(table)
                 .where(condition)
                 .select(table)
+                .fetchOneOrNull();
+    }
+    
+    /**
+     * 根据条件查询单个实体
+     *
+     * @param condition 查询条件
+     * @param viewClass 视图类型
+     * @return 实体视图，不存在返回 null
+     */
+    public <V extends View<T>> V findByCondition(Predicate condition,Class<V> viewClass) {
+        return sql.createQuery(table)
+                .where(condition)
+                .select(table.fetch(viewClass))
                 .fetchOneOrNull();
     }
     
@@ -490,7 +517,6 @@ public abstract class BaseRepository<T> {
                 .where(prop.eq(value))
                 .exists();
     }
-    
     
     
 }

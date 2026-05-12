@@ -7,7 +7,7 @@ import com.surge.server.modules.system.dto.RoleAssignUsersDto;
 import com.surge.server.modules.system.dto.RoleSaveDto;
 import com.surge.server.modules.system.dto.RoleSelfView;
 import com.surge.server.modules.system.dto.RoleView;
-import com.surge.server.modules.system.entity.Role;
+import com.surge.server.modules.system.model.entity.Role;
 import com.surge.server.modules.system.enums.SystemCode;
 import com.surge.server.modules.system.repository.RoleRepository;
 import lombok.RequiredArgsConstructor;
@@ -96,6 +96,7 @@ public class RoleServiceImpl implements RoleService {
      */
     @Override
     public void assignUsers(long id, RoleAssignUsersDto roleAssignUsersDto) {
+        ensureRoleExist(id);
         roleRepository.updateAndCheckAssociations(roleAssignUsersDto.toEntityById(id));
     }
     
@@ -106,6 +107,7 @@ public class RoleServiceImpl implements RoleService {
      */
     @Override
     public void deleteById(long id) {
+        ensureRoleExist(id);
         roleRepository.deleteById(id);
     }
     

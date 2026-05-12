@@ -69,6 +69,7 @@ public class OrganizationServiceImpl implements OrganizationService {
      */
     @Override
     public void deleteById(long id) {
+        ensureOrganizationExist(id);
         organizationRepository.deleteById(id);
     }
     

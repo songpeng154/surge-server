@@ -2,7 +2,7 @@ package com.surge.server.modules.system.service.dict;
 
 import com.surge.server.infra.orm.entity.PageParam;
 import com.surge.server.infra.orm.entity.PageResult;
-import com.surge.server.modules.system.entity.Dict;
+import com.surge.server.modules.system.model.entity.Dict;
 import com.surge.server.modules.system.entity.dto.DictSaveDto;
 import com.surge.server.modules.system.entity.dto.DictSelfView;
 import com.surge.server.modules.system.entity.dto.DictView;

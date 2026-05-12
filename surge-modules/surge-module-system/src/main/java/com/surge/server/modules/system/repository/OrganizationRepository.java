@@ -1,9 +1,9 @@
 package com.surge.server.modules.system.repository;
 
 import com.surge.server.infra.orm.repository.BaseRepository;
-import com.surge.server.modules.system.entity.Organization;
-import com.surge.server.modules.system.entity.OrganizationTable;
-import com.surge.server.modules.system.entity.Tables;
+import com.surge.server.modules.system.model.entity.Organization;
+import com.surge.server.modules.system.model.entity.OrganizationTable;
+import com.surge.server.modules.system.model.entity.Tables;
 import org.babyfish.jimmer.View;
 import org.babyfish.jimmer.sql.JSqlClient;
 import org.springframework.stereotype.Repository;

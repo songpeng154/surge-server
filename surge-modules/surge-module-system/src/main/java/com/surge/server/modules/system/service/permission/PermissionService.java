@@ -1,8 +1,6 @@
 package com.surge.server.modules.system.service.permission;
 
 import com.surge.server.modules.system.dto.*;
-import com.surge.server.modules.system.entity.Permission;
-import org.babyfish.jimmer.Specification;
 
 import java.util.List;
 
@@ -41,9 +39,10 @@ public interface PermissionService {
     /**
      * 更新权限
      *
+     * @param id                权限 id
      * @param permissionSaveDto 权限更新参数
      */
-    void update(PermissionSaveDto permissionSaveDto);
+    void update(long id, PermissionSaveDto permissionSaveDto);
     
     /**
      * 根据 ID 删除权限
@@ -51,4 +50,11 @@ public interface PermissionService {
      * @param id 权限 id
      */
     void deleteById(long id);
+
+    /**
+     * 确保权限存在, 如果不存在则抛出异常
+     *
+     * @param id 权限 id
+     */
+    void ensurePermissionExist(long id);
 }

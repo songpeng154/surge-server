@@ -1,6 +1,6 @@
 package com.surge.server.modules.auth.service;
 
-import com.surge.server.modules.auth.dto.AccountLoginDto;
+import com.surge.server.modules.auth.model.dto.AccountLoginDto;
 
 public interface AuthService {
 

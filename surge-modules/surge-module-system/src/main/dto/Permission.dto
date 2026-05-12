@@ -1,4 +1,4 @@
-export com.surge.server.modules.system.entity.Permission
+export com.surge.server.modules.system.model.entity.Permission
     -> package com.surge.server.modules.system.dto
 
 import jakarta.validation.constraints.NotBlank
@@ -60,5 +60,4 @@ input PermissionSaveDto {
 
     sortNum
 }
-
 

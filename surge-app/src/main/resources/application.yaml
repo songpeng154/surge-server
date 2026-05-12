@@ -28,7 +28,7 @@ springdoc:
   open-api:
     info:
       title: Surge 接口文档
-      version: ${version}
+      version: @project.version@
       description: RBAC管理后台
 
 

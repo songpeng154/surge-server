@@ -21,5 +21,6 @@
         <module>surge-infra-json</module>
         <module>surge-infra-doc</module>
         <module>surge-infra-auth</module>
+        <module>surge-infra-mail</module>
     </modules>
 </project>

@@ -1,4 +1,4 @@
-package com.surge.server.modules.system.entity;
+package com.surge.server.modules.system.model.entity;
 
 import com.surge.server.infra.orm.entity.BaseEntity;
 import com.surge.server.modules.system.enums.PermissionType;

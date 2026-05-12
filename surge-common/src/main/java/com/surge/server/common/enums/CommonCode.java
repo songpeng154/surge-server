@@ -11,7 +11,6 @@ public enum CommonCode implements BaseCodeEnum {
     UNAUTHORIZED(401, "未授权"),
     FORBIDDEN(403, "禁止访问"),
     NOT_FOUND(404, "资源不存在"),
-    DATA_NOT_FOUND(404, "该数据不存在"),
     METHOD_NOT_ALLOWED(405, "方法不允许"),
     ERROR(500, "系统异常，请稍后重试");
     

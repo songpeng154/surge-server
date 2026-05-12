@@ -1,6 +1,6 @@
 package com.surge.server.modules.system.service.dict;
 
-import com.surge.server.modules.system.entity.DictItem;
+import com.surge.server.modules.system.model.entity.DictItem;
 import com.surge.server.modules.system.entity.dto.DictItemSaveDto;
 import com.surge.server.modules.system.entity.dto.DictItemSelfView;
 import com.surge.server.modules.system.entity.dto.DictItemView;

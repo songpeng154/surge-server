@@ -4,7 +4,7 @@ import com.surge.server.common.exception.BusinessException;
 import com.surge.server.infra.redis.constant.RedisConstant;
 import com.surge.server.infra.redis.utils.RedisCacheTemplate;
 import com.surge.server.modules.system.constant.SysCacheKey;
-import com.surge.server.modules.system.entity.DictItem;
+import com.surge.server.modules.system.model.entity.DictItem;
 import com.surge.server.modules.system.entity.dto.DictItemSaveDto;
 import com.surge.server.modules.system.entity.dto.DictItemSelfView;
 import com.surge.server.modules.system.entity.dto.DictItemView;
@@ -104,7 +104,10 @@ public class DictItemServiceImpl implements DictItemService {
      */
     @Override
     public DictItemView getDetailById(Long id) {
-        return dictItemRepository.findById(id, DictItemView.class);
+        DictItemView dictItem = dictItemRepository.findById(id, DictItemView.class);
+        if (dictItem == null)
+            throw new BusinessException(SystemCode.DICT_ITEM_NOT_FOUND);
+        return dictItem;
     }
     
     
@@ -150,7 +153,6 @@ public class DictItemServiceImpl implements DictItemService {
      */
     @Override
     public void deleteById(Long id) {
-        ensureDictItemExist(id);
         DictItemView view = getDetailById(id);
         String dictCode = view.getDict().getCode();
         dictItemRepository.deleteById(id);

@@ -2,9 +2,9 @@ package com.surge.server.modules.system.repository;
 
 import com.surge.server.common.enums.CommonStatus;
 import com.surge.server.infra.orm.repository.BaseRepository;
-import com.surge.server.modules.system.entity.DictItem;
-import com.surge.server.modules.system.entity.DictItemTable;
-import com.surge.server.modules.system.entity.Tables;
+import com.surge.server.modules.system.model.entity.DictItem;
+import com.surge.server.modules.system.model.entity.DictItemTable;
+import com.surge.server.modules.system.model.entity.Tables;
 import org.babyfish.jimmer.View;
 import org.babyfish.jimmer.sql.JSqlClient;
 import org.babyfish.jimmer.sql.ast.Predicate;

@@ -3,11 +3,11 @@ package com.surge.server.modules.auth.service;
 import cn.dev33.satoken.stp.StpUtil;
 import com.surge.server.common.exception.BusinessException;
 import com.surge.server.infra.auth.config.AuthProperties;
-import com.surge.server.infra.auth.provider.AuthUserInfo;
-import com.surge.server.infra.auth.provider.AuthUserProvider;
-import com.surge.server.modules.auth.dto.AccountLoginDto;
-import com.surge.server.modules.auth.dto.LoginResultDto;
+import com.surge.server.modules.auth.model.dto.AccountLoginDto;
 import com.surge.server.modules.auth.enums.AuthCode;
+import com.surge.server.modules.system.dto.UserAuthView;
+import com.surge.server.modules.system.enums.UserStatus;
+import com.surge.server.modules.system.service.user.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -16,27 +16,27 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class AuthServiceImpl implements AuthService {
 
-    private final AuthUserProvider authUserProvider;
     private final AuthProperties authProperties;
+    private final UserService userService;
     private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
     @Override
-    public LoginResultDto loginByAccount(AccountLoginDto dto) {
-        AuthUserInfo user = authUserProvider.getByAccount(dto.getAccount());
+    public String loginByAccount(AccountLoginDto dto) {
+        UserAuthView user = userService.findAuthInfoByAccount(dto.getAccount());
         if (user == null)
             throw new BusinessException(AuthCode.ACCOUNT_OR_PASSWORD_ERROR);
 
         boolean passwordMatch = authProperties.isPasswordEncrypt()
-                ? passwordEncoder.matches(dto.getPassword(), user.password())
-                : dto.getPassword().equals(user.password());
+                ? passwordEncoder.matches(dto.getPassword(), user.getPassword())
+                : dto.getPassword().equals(user.getPassword());
         if (!passwordMatch)
             throw new BusinessException(AuthCode.ACCOUNT_OR_PASSWORD_ERROR);
 
-        if (!user.enabled())
+        if (user.getStatus() != UserStatus.ENABLED)
             throw new BusinessException(AuthCode.ACCOUNT_DISABLED);
 
-        StpUtil.login(user.id(), dto.getRememberMe() != null && dto.getRememberMe());
-        return new LoginResultDto(StpUtil.getTokenValue());
+        StpUtil.login(user.getId(), Boolean.TRUE.equals(dto.getRememberMe()));
+        return StpUtil.getTokenValue();
     }
 
     @Override
