@@ -48,6 +48,18 @@ public class UserRepository extends BaseRepository<User> {
     public <V extends View<User>> V findByAccount(String account, Class<V> viewType) {
         return findByCondition(table.account().eq(account), viewType);
     }
+
+    /**
+     * 根据邮箱查询用户
+     *
+     * @param email    邮箱
+     * @param viewType 视图类型
+     * @param <V>      视图类型
+     * @return 用户视图，不存在返回 null
+     */
+    public <V extends View<User>> V findByEmail(String email, Class<V> viewType) {
+        return findByCondition(table.email().eq(email), viewType);
+    }
     
     /**
      * 根据用户 id 查询用户的角色 code 列表

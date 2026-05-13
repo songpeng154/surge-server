@@ -22,5 +22,6 @@
         <module>surge-infra-doc</module>
         <module>surge-infra-auth</module>
         <module>surge-infra-mail</module>
+        <module>surge-infra-captcha</module>
     </modules>
 </project>

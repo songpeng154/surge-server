@@ -54,6 +54,10 @@
         </dependency>
         <dependency>
             <groupId>com.surge.server</groupId>
+            <artifactId>surge-infra-mail</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.surge.server</groupId>
             <artifactId>surge-module-system</artifactId>
         </dependency>
         <dependency>

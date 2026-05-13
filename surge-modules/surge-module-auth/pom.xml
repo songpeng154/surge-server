@@ -25,7 +25,15 @@
         </dependency>
         <dependency>
             <groupId>com.surge.server</groupId>
+            <artifactId>surge-infra-mail</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.surge.server</groupId>
             <artifactId>surge-infra-orm</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.surge.server</groupId>
+            <artifactId>surge-infra-redis</artifactId>
         </dependency>
         <dependency>
             <groupId>com.surge.server</groupId>

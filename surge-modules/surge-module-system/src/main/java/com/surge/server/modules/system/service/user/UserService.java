@@ -54,6 +54,14 @@ public interface UserService {
      * @return 用户认证信息，不存在返回 null
      */
     UserAuthView findAuthInfoByAccount(String account);
+
+    /**
+     * 根据邮箱获取用户认证信息
+     *
+     * @param email 邮箱
+     * @return 用户认证信息，不存在返回 null
+     */
+    UserAuthView findAuthInfoByEmail(String email);
     
     /**
      * 创建用户

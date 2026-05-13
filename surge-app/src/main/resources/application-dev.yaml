@@ -9,6 +9,20 @@ spring:
       host: 127.0.0.1
       port: 6379
       password: 123456
+      
+  mail:
+    host: smtp.example.com
+    port: 465
+    username: your_account@example.com
+    password: your_password
+    protocol: smtp
+    properties:
+      mail:
+        smtp:
+          auth: true
+          ssl:
+            enable: true
+
 
 jimmer:
   dialect: org.babyfish.jimmer.sql.dialect.MySqlDialect

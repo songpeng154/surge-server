@@ -110,6 +110,17 @@ public class UserServiceImpl implements UserService {
     public UserAuthView findAuthInfoByAccount(String account) {
         return userRepository.findByAccount(account, UserAuthView.class);
     }
+
+    /**
+     * 根据邮箱获取用户认证信息
+     *
+     * @param email 邮箱
+     * @return 用户认证信息，不存在返回 null
+     */
+    @Override
+    public UserAuthView findAuthInfoByEmail(String email) {
+        return userRepository.findByEmail(email, UserAuthView.class);
+    }
     
     /**
      * 创建用户
