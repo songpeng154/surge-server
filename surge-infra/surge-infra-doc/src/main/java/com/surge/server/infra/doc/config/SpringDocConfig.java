@@ -2,28 +2,26 @@ package com.surge.server.infra.doc.config;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.type.SimpleType;
+import com.github.therapi.runtimejavadoc.ClassJavadoc;
+import com.github.therapi.runtimejavadoc.FieldJavadoc;
+import com.github.therapi.runtimejavadoc.RuntimeJavadoc;
 import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.OpenAPI;
-import io.swagger.v3.oas.models.media.Schema;
-import io.swagger.v3.oas.models.info.Contact;
 import io.swagger.v3.oas.models.info.Info;
+import io.swagger.v3.oas.models.media.Schema;
 import io.swagger.v3.oas.models.security.SecurityRequirement;
 import io.swagger.v3.oas.models.security.SecurityScheme;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springdoc.core.customizers.OpenApiCustomizer;
 import org.springdoc.core.customizers.OperationCustomizer;
+import org.springdoc.core.customizers.PropertyCustomizer;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import java.io.InputStream;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
@@ -52,7 +50,7 @@ public class SpringDocConfig {
     
     
     
-    // @Value("${sa-token.token-name}") todo:待接入 sa-token
+    @Value("${sa-token.token-name}")
     String tokenName = "Authorization";
     
     @Bean
@@ -75,7 +73,69 @@ public class SpringDocConfig {
         return openAPI.components(components)
                 .addSecurityItem(new SecurityRequirement().addList(tokenName));
     }
-
+    
+    /**
+     * 为枚举类型的 Schema 添加 OpenAPI 扩展字段，供前端类型生成脚本使用。
+     * <p>
+     * 添加的扩展字段：
+     * <ul>
+     *   <li>x-enum-name: 枚举类名</li>
+     *   <li>x-enum-varnames: 枚举常量名列表</li>
+     *   <li>x-enum-description: 枚举类的 Javadoc 注释</li>
+     *   <li>x-enum-value-descriptions: 每个枚举常量的 Javadoc 注释列表</li>
+     * </ul>
+     */
+    @Bean
+    public PropertyCustomizer enumNamePropertyCustomizer() {
+        return (schema, type) -> {
+            if (schema.getEnum() == null || schema.getEnum().isEmpty()) {
+                return schema;
+            }
+            
+            Class<?> clazz = switch (type.getType()) {
+                case Class<?> c -> c;
+                case SimpleType st -> st.getRawClass();
+                default -> null;
+            };
+            
+            if (clazz == null || !clazz.isEnum()) {
+                return schema;
+            }
+            
+            Enum<?>[] constants = (Enum<?>[]) clazz.getEnumConstants();
+            
+            schema.addExtension("x-enum-name", clazz.getSimpleName());
+            schema.addExtension("x-enum-varnames", Arrays.stream(constants).map(Enum::name).toList());
+            
+            ClassJavadoc classDoc = RuntimeJavadoc.getJavadoc(clazz);
+            if (classDoc == null) {
+                return schema;
+            }
+            
+            String comment = classDoc.getComment().toString();
+            if (!comment.isEmpty()) {
+                schema.addExtension("x-enum-description", comment);
+            }
+            
+            Map<String, String> fieldDocMap = new HashMap<>();
+            for (FieldJavadoc fieldDoc : classDoc.getEnumConstants()) {
+                String desc = fieldDoc.getComment().toString();
+                if (!desc.isEmpty()) {
+                    fieldDocMap.put(fieldDoc.getName(), desc);
+                }
+            }
+            
+            List<String> valueDescriptions = Arrays.stream(constants)
+                    .map(e -> fieldDocMap.getOrDefault(e.name(), ""))
+                    .toList();
+            schema.addExtension("x-enum-value-descriptions", valueDescriptions);
+            
+            return schema;
+        };
+    }
+    
+    
+    
     /**
      * Jimmer 当前不会把 @MappedSuperclass 上字段的 Javadoc 传播到生成 DTO/View 的
      * getter 描述中，这里在最终 OpenAPI 上对通用审计字段做一次全局兜底。
@@ -240,7 +300,6 @@ public class SpringDocConfig {
         public String doc;
     }
 
-    @SuppressWarnings("unchecked")
     private static Schema<?> copySchema(Schema<?> schema) {
         return (Schema<?>) OBJECT_MAPPER.convertValue(schema, schema.getClass());
     }
