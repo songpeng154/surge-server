@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.OpenAPI;
+import io.swagger.v3.oas.models.media.Schema;
 import io.swagger.v3.oas.models.info.Contact;
 import io.swagger.v3.oas.models.info.Info;
 import io.swagger.v3.oas.models.security.SecurityRequirement;
@@ -19,6 +20,7 @@ import org.springframework.context.annotation.Configuration;
 
 import java.io.InputStream;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -36,6 +38,7 @@ import java.util.concurrent.ConcurrentHashMap;
 @Configuration
 public class SpringDocConfig {
     private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
+    private static final Map<String, String> AUDIT_FIELD_DESCRIPTIONS = createAuditFieldDescriptions();
 
     /**
      * 缓存：类全限定名 -> 该类的 Javadoc JSON 数据
@@ -71,6 +74,44 @@ public class SpringDocConfig {
                 );
         return openAPI.components(components)
                 .addSecurityItem(new SecurityRequirement().addList(tokenName));
+    }
+
+    /**
+     * Jimmer 当前不会把 @MappedSuperclass 上字段的 Javadoc 传播到生成 DTO/View 的
+     * getter 描述中，这里在最终 OpenAPI 上对通用审计字段做一次全局兜底。
+     * <p>
+     * 不能使用 PropertyCustomizer 直接改属性 schema，因为 springdoc 在某些基础类型场景下
+     * 可能复用同一个 Schema 实例，导致 createBy/updateBy 这类字段描述串值。
+     */
+    @Bean
+    public OpenApiCustomizer auditFieldDescriptionCustomizer() {
+        return openApi -> {
+            if (openApi.getComponents() == null || openApi.getComponents().getSchemas() == null) {
+                return;
+            }
+            for (Schema<?> schema : openApi.getComponents().getSchemas().values()) {
+                Map<String, Schema> properties = schema.getProperties();
+                if (properties == null || properties.isEmpty()) {
+                    continue;
+                }
+                for (Map.Entry<String, Schema> entry : properties.entrySet()) {
+                    String description = AUDIT_FIELD_DESCRIPTIONS.get(entry.getKey());
+                    if (description == null) {
+                        continue;
+                    }
+                    Schema<?> property = entry.getValue();
+                    if (property == null) {
+                        continue;
+                    }
+                    if (description.equals(property.getDescription())) {
+                        continue;
+                    }
+                    Schema<?> copiedProperty = copySchema(property);
+                    copiedProperty.setDescription(description);
+                    entry.setValue(copiedProperty);
+                }
+            }
+        };
     }
 
     
@@ -197,5 +238,19 @@ public class SpringDocConfig {
         public String name;
         public List<String> paramTypes;
         public String doc;
+    }
+
+    @SuppressWarnings("unchecked")
+    private static Schema<?> copySchema(Schema<?> schema) {
+        return (Schema<?>) OBJECT_MAPPER.convertValue(schema, schema.getClass());
+    }
+
+    private static Map<String, String> createAuditFieldDescriptions() {
+        Map<String, String> descriptions = new HashMap<>();
+        descriptions.put("createBy", "创建者");
+        descriptions.put("createTime", "创建时间");
+        descriptions.put("updateBy", "更新者");
+        descriptions.put("updateTime", "更新时间");
+        return Collections.unmodifiableMap(descriptions);
     }
 }

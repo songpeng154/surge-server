@@ -54,12 +54,9 @@ public class SmtpMailServiceImpl implements MailService {
     }
 
     /**
-     * 校验邮件功能是否启用，以及是否完成基础发件人配置。
+     * 校验基础发件人配置。
      */
     private void validateMailEnabled() {
-        if (!mailProperties.isEnabled()) {
-            throw new IllegalStateException("邮件功能未启用");
-        }
         if (!StringUtils.hasText(mailProperties.getFrom())) {
             throw new IllegalStateException("未配置默认发件人邮箱");
         }

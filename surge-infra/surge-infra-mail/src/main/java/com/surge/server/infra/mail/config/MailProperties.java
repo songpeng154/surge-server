@@ -11,11 +11,6 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 public class MailProperties {
 
     /**
-     * 是否启用邮件能力
-     */
-    private boolean enabled = true;
-
-    /**
      * 默认发件人邮箱
      */
     private String from;

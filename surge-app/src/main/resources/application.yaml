@@ -17,6 +17,18 @@ spring:
   jackson:
     date-format: yyyy-MM-dd HH:mm:ss
     time-zone: GMT+8
+  mail:
+    host: smtp.qq.com
+    port: 465
+    username: 419626398@qq.com
+    password: wfdrzqnfaqhcbifb
+    protocol: smtp
+    properties:
+      mail:
+        smtp:
+          auth: true
+          ssl:
+            enable: true
 
 springdoc:
   swagger-ui:
@@ -72,4 +84,8 @@ infra:
       - /*/api-docs
       - /*/api-docs/**
       - /auth/login/account
-      - /**/**
+  
+  mail:
+    from: 419626398@qq.com
+    from-name: Surge Server
+    default-encoding: UTF-8

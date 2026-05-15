@@ -13,7 +13,7 @@ public class PageParam {
      */
     @NotNull(message = "分页页数不能为空")
     @Min(value = 1, message = "分页页数最小值为 1")
-    private Integer pageNo;
+    private Integer page;
     
     /**
      * 每页条数，默认值为 10
@@ -30,6 +30,6 @@ public class PageParam {
      */
     @JsonIgnore
     public int getRawPageNo() {
-        return this.pageNo - 1;
+        return this.page - 1;
     }
 }
