@@ -108,6 +108,12 @@ public interface Permission extends BaseEntity {
     Integer sortNum();
     
     /**
+     * 是否为根页面（首页入口）
+     */
+    @Nullable
+    Boolean rootPage();
+    
+    /**
      * 逻辑删除
      */
     @LogicalDeleted("true")

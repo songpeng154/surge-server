@@ -7,17 +7,10 @@ import com.surge.server.infra.orm.entity.PageResult;
 import com.surge.server.infra.redis.config.RedisProperties;
 import com.surge.server.infra.redis.utils.RedisCacheTemplate;
 import com.surge.server.modules.system.constant.SysCacheKey;
-import com.surge.server.modules.system.dto.PermissionSelfView;
-import com.surge.server.modules.system.dto.UserAuthView;
-import com.surge.server.modules.system.dto.UserAssignRolesDto;
-import com.surge.server.modules.system.dto.UserSaveDto;
-import com.surge.server.modules.system.dto.UserSelfView;
-import com.surge.server.modules.system.dto.UserUpdateProfileDto;
-import com.surge.server.modules.system.dto.UserUpdateStatusDto;
-import com.surge.server.modules.system.dto.UserView;
+import com.surge.server.modules.system.dto.*;
+import com.surge.server.modules.system.enums.SystemCode;
 import com.surge.server.modules.system.model.dto.UpdatePasswordDto;
 import com.surge.server.modules.system.model.entity.User;
-import com.surge.server.modules.system.enums.SystemCode;
 import com.surge.server.modules.system.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -224,7 +217,18 @@ public class UserServiceImpl implements UserService {
     public List<PermissionSelfView> getMenusByUserId(long userId) {
         return userRepository.findMenusByUserId(userId,PermissionSelfView.class);
     }
-
+    
+    /**
+     * 根据用户 id 查询用户的角色列表
+     *
+     * @param userId 用户 id
+     * @return 角色列表
+     */
+    @Override
+    public List<RoleSelfView> getRolesByUserId(long userId) {
+        return userRepository.findRolesByUserId(userId,RoleSelfView.class);
+    }
+    
     /**
      * 更新用户个人信息
      *

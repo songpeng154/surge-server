@@ -16,9 +16,9 @@ import org.springframework.web.bind.annotation.*;
  *
  */
 @RestController
-@RequestMapping("/user-profile")
+@RequestMapping("/profile")
 @RequiredArgsConstructor
-public class UserProfileController {
+public class ProfileController {
     final private UserService userService;
 
     /**
@@ -30,20 +30,15 @@ public class UserProfileController {
         
         UserView userinfo = userService.getDetailById(userId);
 
-        UserProfileView profileView = new UserProfileView();
+        UserProfileView profileView =  UserProfileView
+                .builder()
+                .user(userinfo)
+                .permissions(userService.getButtonPermissionsByUserId(userId))
+                .menus(userService.getMenusByUserId(userId))
+                .roles(userService.getRolesByUserId(userId))
+                .build();
         
-        profileView.setUser(userinfo);
-        profileView.setPermissions(userService.getButtonPermissionsByUserId(userId));
-        profileView.setMenus(userService.getMenusByUserId(userId));
         return R.success(profileView);
-    }
-
-    /**
-     * 获取当前用户详情（用户信息 + 角色 + 权限 + 菜单）
-     */
-    @GetMapping("/detail")
-    public R<UserProfileView> getCurrentUserDetail() {
-        return getCurrentUser();
     }
 
     /**

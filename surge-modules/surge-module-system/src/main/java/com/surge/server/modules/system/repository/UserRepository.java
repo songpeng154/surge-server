@@ -1,5 +1,6 @@
 package com.surge.server.modules.system.repository;
 
+import com.surge.server.common.enums.CommonStatus;
 import com.surge.server.infra.orm.repository.BaseRepository;
 import com.surge.server.modules.system.enums.PermissionType;
 import com.surge.server.modules.system.enums.UserStatus;
@@ -108,6 +109,25 @@ public class UserRepository extends BaseRepository<User> {
                         .where(table.id().eq(userId))
                         .where(permissions.type().ne(PermissionType.BUTTON))
                         .select(permissions.fetch(viewType))
+                        .execute()
+        );
+    }
+    
+    /**
+     * 根据用户 id 查询用户的角色列表，排除按钮权限
+     *
+     * @param userId   用户 id
+     * @param viewType 视图类型
+     * @return 菜单扁平列表
+     */
+    public <V extends View<Role>> List<V> findRolesByUserId(long userId, Class<V> viewType) {
+        RoleTableEx roles = table.asTableEx().roles();
+        
+        return new ArrayList<>(
+                sql.createQuery(table)
+                        .where(table.id().eq(userId))
+                        .where(roles.status().eq(CommonStatus.ENABLED))
+                        .select(roles.fetch(viewType))
                         .execute()
         );
     }

@@ -124,6 +124,14 @@ public interface UserService {
      * @return 菜单扁平列表
      */
     List<PermissionSelfView> getMenusByUserId(long userId);
+    
+    /**
+     * 根据用户 id 查询用户的角色列表
+     *
+     * @param userId 用户 id
+     * @return 角色列表
+     */
+    List<RoleSelfView> getRolesByUserId(long userId);
 
     /**
      * 更新用户个人信息

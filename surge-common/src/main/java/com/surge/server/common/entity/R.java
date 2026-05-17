@@ -25,7 +25,7 @@ public class R<T> implements Serializable {
     /**
      * 结果
      */
-    private T data;
+    private T result;
     
     public static <T> R<T> success() {
         CommonCode success = CommonCode.SUCCESS;
@@ -83,7 +83,7 @@ public class R<T> implements Serializable {
     public static <T> R<T> restResult(T result, int code, String msg) {
         R<T> r = new R<>();
         r.setCode(code);
-        r.setData(result);
+        r.setResult(result);
         r.setMsg(msg);
         return r;
     }
