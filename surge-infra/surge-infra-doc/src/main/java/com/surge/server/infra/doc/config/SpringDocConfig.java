@@ -9,6 +9,7 @@ import com.github.therapi.runtimejavadoc.RuntimeJavadoc;
 import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Info;
+import io.swagger.v3.oas.models.media.ArraySchema;
 import io.swagger.v3.oas.models.media.Schema;
 import io.swagger.v3.oas.models.security.SecurityRequirement;
 import io.swagger.v3.oas.models.security.SecurityScheme;
@@ -25,6 +26,8 @@ import org.springframework.context.annotation.Configuration;
 
 import java.io.InputStream;
 import java.lang.reflect.Method;
+import java.lang.reflect.ParameterizedType;
+import java.lang.reflect.Type;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -41,16 +44,21 @@ import java.util.concurrent.ConcurrentHashMap;
 public class SpringDocConfig {
     private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
     private static final Map<String, String> AUDIT_FIELD_DESCRIPTIONS = createAuditFieldDescriptions();
-
+    
     /**
      * 缓存：类全限定名 -> 该类的 Javadoc JSON 数据
      */
     private final Map<String, JavadocData> javadocCache = new ConcurrentHashMap<>();
-
+    
     /**
      * 记录 tag 名称映射：默认名(如 user-controller) -> 类级 Javadoc 描述(如 用户相关接口)
      */
     private final Map<String, String> tagNameMapping = new ConcurrentHashMap<>();
+    
+    /**
+     * 缓存：扫描到的 DTO/VO 类，简单类名 -> Class。延迟初始化，首次使用时填充。
+     */
+    private volatile Map<String, Class<?>> dtoClassCache;
     
     
     
@@ -72,7 +80,7 @@ public class SpringDocConfig {
                         new SecurityScheme()
                                 .type(SecurityScheme.Type.APIKEY)
                                 .in(SecurityScheme.In.HEADER)
-                                .name(this.tokenName)
+                                .name(tokenName)
                 );
         return openAPI.components(components)
                 .addSecurityItem(new SecurityRequirement().addList(tokenName));
@@ -177,7 +185,7 @@ public class SpringDocConfig {
             }
         };
     }
-
+    
     
     
     /**
@@ -190,13 +198,13 @@ public class SpringDocConfig {
         return (operation, handlerMethod) -> {
             String methodName = handlerMethod.getMethod().getName();
             Class<?> controllerClass = handlerMethod.getBeanType();
-
+            
             // 直接从 __Javadoc.json 文件读取，绕过 Therapi 的运行时类型解析
             JavadocData javadocData = getJavadocData(controllerClass);
             if (javadocData == null) {
                 return operation;
             }
-
+            
             // ---- 用类级 Javadoc 替换 tag 名称 ----
             String classDoc = extractSummary(javadocData.doc);
             if (!classDoc.isEmpty() && operation.getTags() != null) {
@@ -207,7 +215,7 @@ public class SpringDocConfig {
                 }
                 operation.setTags(newTags);
             }
-
+            
             // ---- 用方法级 Javadoc 填充 summary / description ----
             if (operation.getSummary() == null || operation.getSummary().trim().isEmpty()) {
                 if (javadocData.methods != null) {
@@ -223,11 +231,11 @@ public class SpringDocConfig {
                     }
                 }
             }
-
+            
             return operation;
         };
     }
-
+    
     /**
      * 将顶层 tags 列表中的 name 也替换为类级 Javadoc 描述，与 operation 内的 tag 保持一致。
      */
@@ -247,23 +255,25 @@ public class SpringDocConfig {
             openApi.setTags(new ArrayList<>(deduped.values()));
         };
     }
-
+    
     /**
      * 直接从 classpath 加载 __Javadoc.json 文件，绕过 Therapi 的运行时解析。
      */
     private JavadocData getJavadocData(Class<?> clazz) {
-        return javadocCache.computeIfAbsent(clazz.getName(), className -> {
-            // __Javadoc.json 的路径规则：与 .class 文件同目录，文件名为 ClassName__Javadoc.json
+        // computeIfAbsent 不能存 null，用空 JavadocData 作哨兵表示"已查找但不存在"
+        JavadocData data = javadocCache.computeIfAbsent(clazz.getName(), className -> {
             String resourcePath = className.replace('.', '/') + "__Javadoc.json";
             try (InputStream is = clazz.getClassLoader().getResourceAsStream(resourcePath)) {
-                if (is == null) return null;
+                if (is == null) return new JavadocData();
                 return OBJECT_MAPPER.readValue(is, JavadocData.class);
             } catch (Exception e) {
-                return null;
+                return new JavadocData();
             }
         });
+        // doc 和 methods 均为 null 表示哨兵（文件不存在）
+        return (data.doc == null && data.methods == null) ? null : data;
     }
-
+    
     /**
      * 从 Javadoc 字符串中提取第一行有意义的描述文本（去掉 @param、@return 等标签行）。
      */
@@ -287,7 +297,7 @@ public class SpringDocConfig {
         }
         return sb.toString();
     }
-
+    
     /**
      * 对应 __Javadoc.json 的数据结构
      */
@@ -296,18 +306,18 @@ public class SpringDocConfig {
         public String doc;
         public List<MethodDoc> methods;
     }
-
+    
     @JsonIgnoreProperties(ignoreUnknown = true)
     static class MethodDoc {
         public String name;
         public List<String> paramTypes;
         public String doc;
     }
-
+    
     private static Schema<?> copySchema(Schema<?> schema) {
         return (Schema<?>) OBJECT_MAPPER.convertValue(schema, schema.getClass());
     }
-
+    
     private static Map<String, String> createAuditFieldDescriptions() {
         Map<String, String> descriptions = new HashMap<>();
         descriptions.put("createBy", "创建者");
@@ -403,7 +413,7 @@ public class SpringDocConfig {
     public OpenApiCustomizer nonNullRequiredCustomizer(ApplicationContext context) {
         String basePackage = context.getBeansWithAnnotation(SpringBootApplication.class)
                 .values().iterator().next().getClass().getPackageName();
-        Map<String, Class<?>> classMap = scanDtoClasses(basePackage);
+        Map<String, Class<?>> classMap = getDtoClassCache(basePackage);
         
         return openApi -> {
             if (openApi.getComponents() == null || openApi.getComponents().getSchemas() == null) {
@@ -441,24 +451,168 @@ public class SpringDocConfig {
         };
     }
     
+    /**
+     * 修复自引用类型（递归树结构）在 OpenAPI schema 中属性丢失的问题。
+     * <p>
+     * 当 DTO 包含对自身的引用（如 TreeView.children: List&lt;TreeView&gt;）时，
+     * SpringDoc 在 schema 解析过程中可能跳过该属性以避免无限递归。
+     * 此 customizer 在 schema 生成后扫描所有 DTO，补充缺失的自引用属性。
+     */
+    @Bean
+    public OpenApiCustomizer selfReferenceFixCustomizer(ApplicationContext context) {
+        String basePackage = context.getBeansWithAnnotation(SpringBootApplication.class)
+                .values().iterator().next().getClass().getPackageName();
+        Map<String, Class<?>> classMap = getDtoClassCache(basePackage);
+        
+        return openApi -> {
+            if (openApi.getComponents() == null || openApi.getComponents().getSchemas() == null) {
+                return;
+            }
+            Map<String, Schema> schemas = openApi.getComponents().getSchemas();
+            
+            for (var entry : schemas.entrySet()) {
+                Schema<?> schema = entry.getValue();
+                Class<?> clazz = classMap.get(entry.getKey());
+                if (clazz == null || schema.getProperties() == null) {
+                    continue;
+                }
+                
+                String ref = "#/components/schemas/" + entry.getKey();
+                
+                for (Method method : clazz.getMethods()) {
+                    // 只处理无参 getter 方法
+                    if (method.getParameterCount() != 0 || method.getDeclaringClass() == Object.class) {
+                        continue;
+                    }
+                    
+                    String propName = extractPropertyName(method.getName());
+                    if (propName == null) {
+                        continue;
+                    }
+                    
+                    Type genericType = method.getGenericReturnType();
+                    Class<?> rawType = method.getReturnType();
+                    
+                    // 检查是否为自引用：List<Self> 或 Self
+                    boolean isSelfRefList = List.class.isAssignableFrom(rawType)
+                            && genericType instanceof ParameterizedType pt
+                            && pt.getActualTypeArguments().length == 1
+                            && pt.getActualTypeArguments()[0] == clazz;
+                    boolean isSelfRefDirect = rawType == clazz;
+                    
+                    if (!isSelfRefList && !isSelfRefDirect) {
+                        continue;
+                    }
+                    
+                    // 获取描述：优先使用 Javadoc，其次使用现有 schema 的描述
+                    String description = getMethodDescription(method);
+                    if (description == null) {
+                        Schema<?> existing = schema.getProperties().get(propName);
+                        if (existing != null) {
+                            description = existing.getDescription();
+                        }
+                    }
+                    
+                    // 构建新的 schema（ArraySchema 或 $ref）
+                    Schema<?> newProp = isSelfRefList
+                            ? createArraySchema(ref, description)
+                            : createRefSchema(ref, description);
+                    
+                    schema.addProperty(propName, newProp);
+                }
+            }
+        };
+    }
+    
+    private Schema<?> createArraySchema(String ref, String description) {
+        ArraySchema arraySchema = new ArraySchema();
+        arraySchema.setItems(new Schema<>().$ref(ref));
+        if (description != null) {
+            arraySchema.setDescription(description);
+        }
+        return arraySchema;
+    }
+    
+    private Schema<?> createRefSchema(String ref, String description) {
+        Schema<?> schema = new Schema<>();
+        schema.set$ref(ref);
+        if (description != null) {
+            schema.setDescription(description);
+        }
+        return schema;
+    }
+    
+    private String extractPropertyName(String methodName) {
+        if (methodName.startsWith("get") && methodName.length() > 3
+                && Character.isUpperCase(methodName.charAt(3))) {
+            return Character.toLowerCase(methodName.charAt(3)) + methodName.substring(4);
+        }
+        if (methodName.startsWith("is") && methodName.length() > 2
+                && Character.isUpperCase(methodName.charAt(2))) {
+            return Character.toLowerCase(methodName.charAt(2)) + methodName.substring(3);
+        }
+        return null;
+    }
+    
+    private String getMethodDescription(Method method) {
+        String fieldName = extractPropertyName(method.getName());
+        if (fieldName == null) {
+            return null;
+        }
+        ClassJavadoc classDoc = RuntimeJavadoc.getJavadoc(method.getDeclaringClass());
+        if (classDoc != null) {
+            for (FieldJavadoc fieldDoc : classDoc.getFields()) {
+                if (fieldDoc.getName().equals(fieldName)) {
+                    String comment = fieldDoc.getComment().toString().trim();
+                    if (!comment.isEmpty()) {
+                        return comment;
+                    }
+                }
+            }
+        }
+        return null;
+    }
+    
     private boolean isNonNullProperty(Class<?> clazz, String propName, boolean nullMarked) {
-        String getterName = "get" + Character.toUpperCase(propName.charAt(0)) + propName.substring(1);
-        try {
-            Method getter = clazz.getMethod(getterName);
-            if (getter.getReturnType().isPrimitive()) {
-                return true;
-            }
-            var annotatedType = getter.getAnnotatedReturnType();
-            if (annotatedType.isAnnotationPresent(org.jspecify.annotations.NonNull.class)) {
-                return true;
-            }
-            if (nullMarked) {
-                return !annotatedType.isAnnotationPresent(org.jspecify.annotations.Nullable.class);
-            }
-            return false;
-        } catch (NoSuchMethodException e) {
+        Method getter = findGetter(clazz, propName);
+        if (getter == null) {
             return false;
         }
+        if (getter.getReturnType().isPrimitive()) {
+            return true;
+        }
+        var annotatedType = getter.getAnnotatedReturnType();
+        if (annotatedType.isAnnotationPresent(org.jspecify.annotations.NonNull.class)) {
+            return true;
+        }
+        if (nullMarked) {
+            return !annotatedType.isAnnotationPresent(org.jspecify.annotations.Nullable.class);
+        }
+        return false;
+    }
+    
+    private Method findGetter(Class<?> clazz, String propName) {
+        String capitalized = Character.toUpperCase(propName.charAt(0)) + propName.substring(1);
+        try {
+            return clazz.getMethod("get" + capitalized);
+        } catch (NoSuchMethodException ignored) {
+        }
+        try {
+            return clazz.getMethod("is" + capitalized);
+        } catch (NoSuchMethodException ignored) {
+        }
+        return null;
+    }
+    
+    private Map<String, Class<?>> getDtoClassCache(String basePackage) {
+        if (dtoClassCache == null) {
+            synchronized (this) {
+                if (dtoClassCache == null) {
+                    dtoClassCache = scanDtoClasses(basePackage);
+                }
+            }
+        }
+        return dtoClassCache;
     }
     
     private Map<String, Class<?>> scanDtoClasses(String basePackage) {

@@ -1,5 +1,5 @@
 server:
-  port: 8080
+  port: 8991
   servlet:
     context-path: /
 spring:
@@ -84,6 +84,7 @@ infra:
       - /*/api-docs
       - /*/api-docs/**
       - /auth/login/account
+      - /auth/logout
   
   mail:
     from: 419626398@qq.com
