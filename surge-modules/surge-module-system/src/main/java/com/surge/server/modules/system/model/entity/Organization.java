@@ -43,8 +43,8 @@ public interface Organization extends BaseEntity {
     /**
      * 逻辑删除
      */
-    @LogicalDeleted("true")
-    boolean deleted();
+    @LogicalDeleted
+    long deleted();
 
     /**
      * 父组织

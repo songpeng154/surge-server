@@ -30,7 +30,7 @@ public class RoleController {
      * @param sorts    排序字段
      * @return 角色列表
      */
-    @GetMapping("/")
+    @GetMapping
     public R<List<RoleSelfView>> getRoleList(
             RoleSpec roleSpec,
             @RequestParam(required = false) String sorts
@@ -72,7 +72,7 @@ public class RoleController {
      * @param roleSaveDto 角色参数
      * @return 角色 id
      */
-    @PostMapping("/")
+    @PostMapping
     public R<Long> create(@Valid @RequestBody RoleSaveDto roleSaveDto) {
         return R.success(roleService.create(roleSaveDto));
     }

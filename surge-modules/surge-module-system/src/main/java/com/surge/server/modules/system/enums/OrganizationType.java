@@ -13,4 +13,9 @@ public enum OrganizationType {
      * 部门
      */
     DEPARTMENT,
+
+    /**
+     * 团队
+     */
+    TEAM,
 }

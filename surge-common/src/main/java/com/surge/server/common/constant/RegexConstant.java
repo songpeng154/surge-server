@@ -19,4 +19,9 @@ public class RegexConstant {
      * 手机号: 简单的 1 开头 11 位数字
      */
     public static final String PHONE_REGEX = "^1\\d{10}$";
+
+    /**
+     * 手机号或空字符串，用于可选手机号字段的格式校验。
+     */
+    public static final String PHONE_OR_EMPTY_REGEX = "^$|^1\\d{10}$";
 }

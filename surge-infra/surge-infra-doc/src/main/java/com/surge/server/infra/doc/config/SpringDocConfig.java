@@ -155,36 +155,36 @@ public class SpringDocConfig {
      * 不能使用 PropertyCustomizer 直接改属性 schema，因为 springdoc 在某些基础类型场景下
      * 可能复用同一个 Schema 实例，导致 createBy/updateBy 这类字段描述串值。
      */
-    @Bean
-    public OpenApiCustomizer auditFieldDescriptionCustomizer() {
-        return openApi -> {
-            if (openApi.getComponents() == null || openApi.getComponents().getSchemas() == null) {
-                return;
-            }
-            for (Schema<?> schema : openApi.getComponents().getSchemas().values()) {
-                Map<String, Schema> properties = schema.getProperties();
-                if (properties == null || properties.isEmpty()) {
-                    continue;
-                }
-                for (Map.Entry<String, Schema> entry : properties.entrySet()) {
-                    String description = AUDIT_FIELD_DESCRIPTIONS.get(entry.getKey());
-                    if (description == null) {
-                        continue;
-                    }
-                    Schema<?> property = entry.getValue();
-                    if (property == null) {
-                        continue;
-                    }
-                    if (description.equals(property.getDescription())) {
-                        continue;
-                    }
-                    Schema<?> copiedProperty = copySchema(property);
-                    copiedProperty.setDescription(description);
-                    entry.setValue(copiedProperty);
-                }
-            }
-        };
-    }
+//    @Bean
+//    public OpenApiCustomizer auditFieldDescriptionCustomizer() {
+//        return openApi -> {
+//            if (openApi.getComponents() == null || openApi.getComponents().getSchemas() == null) {
+//                return;
+//            }
+//            for (Schema<?> schema : openApi.getComponents().getSchemas().values()) {
+//                Map<String, Schema> properties = schema.getProperties();
+//                if (properties == null || properties.isEmpty()) {
+//                    continue;
+//                }
+//                for (Map.Entry<String, Schema> entry : properties.entrySet()) {
+//                    String description = AUDIT_FIELD_DESCRIPTIONS.get(entry.getKey());
+//                    if (description == null) {
+//                        continue;
+//                    }
+//                    Schema<?> property = entry.getValue();
+//                    if (property == null) {
+//                        continue;
+//                    }
+//                    if (description.equals(property.getDescription())) {
+//                        continue;
+//                    }
+//                    Schema<?> copiedProperty = copySchema(property);
+//                    copiedProperty.setDescription(description);
+//                    entry.setValue(copiedProperty);
+//                }
+//            }
+//        };
+//    }
     
     
     
@@ -450,6 +450,39 @@ public class SpringDocConfig {
             }
         };
     }
+
+    /**
+     * 将 Jimmer 生成 DTO getter 上的 jspecify {@code @Nullable} 反映到 OpenAPI schema。
+     */
+    @Bean
+    public OpenApiCustomizer nullablePropertyCustomizer(ApplicationContext context) {
+        String basePackage = context.getBeansWithAnnotation(SpringBootApplication.class)
+                .values().iterator().next().getClass().getPackageName();
+        Map<String, Class<?>> classMap = getDtoClassCache(basePackage);
+
+        return openApi -> {
+            if (openApi.getComponents() == null || openApi.getComponents().getSchemas() == null) {
+                return;
+            }
+            for (var entry : openApi.getComponents().getSchemas().entrySet()) {
+                Schema<?> schema = entry.getValue();
+                if (schema.getProperties() == null || schema.getProperties().isEmpty()) {
+                    continue;
+                }
+                Class<?> clazz = classMap.get(entry.getKey());
+                if (clazz == null) {
+                    continue;
+                }
+                for (var propertyEntry : schema.getProperties().entrySet()) {
+                    Method getter = findGetter(clazz, propertyEntry.getKey());
+                    if (getter != null && getter.getAnnotatedReturnType()
+                            .isAnnotationPresent(org.jspecify.annotations.Nullable.class)) {
+                        propertyEntry.getValue().setNullable(true);
+                    }
+                }
+            }
+        };
+    }
     
     /**
      * 修复自引用类型（递归树结构）在 OpenAPI schema 中属性丢失的问题。
@@ -590,7 +623,7 @@ public class SpringDocConfig {
         }
         return false;
     }
-    
+
     private Method findGetter(Class<?> clazz, String propName) {
         String capitalized = Character.toUpperCase(propName.charAt(0)) + propName.substring(1);
         try {

@@ -26,7 +26,7 @@ public class OrganizationController {
      *
      * @return 组织列表
      */
-    @GetMapping("/")
+    @GetMapping
     public R<List<OrganizationSelfView>> getOrganizationList() {
         return R.success(organizationService.getList());
     }
@@ -48,7 +48,7 @@ public class OrganizationController {
      * @param dto 组织参数
      * @return 组织 id
      */
-    @PostMapping("/")
+    @PostMapping
     public R<Long> create(@Valid @RequestBody OrganizationSaveDto dto) {
         return R.success(organizationService.create(dto));
     }

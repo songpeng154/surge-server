@@ -25,7 +25,7 @@ public class PermissionController {
      *
      * @return 权限列表
      */
-    @GetMapping("/")
+    @GetMapping
     public R<List<PermissionSelfView>> getPermissionList() {
         return R.success(permissionService.getList());
     }
@@ -58,9 +58,10 @@ public class PermissionController {
      * @param permissionSaveDto 权限创建参数
      * @return 权限 id
      */
-    @PostMapping("/")
+    @PostMapping
     public R<Long> createPermission(@RequestBody @Validated PermissionSaveDto permissionSaveDto) {
         long id = permissionService.create(permissionSaveDto);
+
         return R.success(id);
     }
     

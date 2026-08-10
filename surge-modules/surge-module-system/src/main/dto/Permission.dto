@@ -22,6 +22,9 @@ PermissionSelfView {
 
 PermissionTreeView {
     #allScalars
+
+    parentId
+
     children*
 }
 
@@ -59,5 +62,7 @@ input PermissionSaveDto {
     disabledMenu
 
     sortNum
+
+//    rootPage
 }
 

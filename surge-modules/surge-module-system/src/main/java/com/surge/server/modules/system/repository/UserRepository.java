@@ -23,14 +23,13 @@ public class UserRepository extends BaseRepository<User> {
     public UserRepository(JSqlClient sql) {
         super(sql, User.class, Tables.USER_TABLE);
     }
-    
+
     /**
      * 根据 id 列表查询昵称
      *
      * @param ids id 列表
      * @return 昵称 map
      */
-    
     public Map<Long, String> findNicknameMapByIds(List<Long> ids) {
         return sql.createQuery(table)
                 .where(table.id().in(ids))
@@ -61,7 +60,7 @@ public class UserRepository extends BaseRepository<User> {
     public <V extends View<User>> V findByEmail(String email, Class<V> viewType) {
         return findByCondition(table.email().eq(email), viewType);
     }
-    
+
     /**
      * 根据用户 id 查询用户的角色 code 列表
      *
@@ -172,23 +171,4 @@ public class UserRepository extends BaseRepository<User> {
         return existsBy(table.account(), account);
     }
     
-    /**
-     * 验证手机号是否存在
-     *
-     * @param phone 手机号
-     * @return 存在 true 不存在 false
-     */
-    public boolean validatePhoneNumberExists(String phone) {
-        return existsBy(table.phoneNumber(), phone);
-    }
-    
-    /**
-     * 验证邮箱是否存在
-     *
-     * @param email 邮箱
-     * @return 存在 true 不存在 false
-     */
-    public boolean validateEmailExists(String email) {
-        return existsBy(table.email(), email);
-    }
 }

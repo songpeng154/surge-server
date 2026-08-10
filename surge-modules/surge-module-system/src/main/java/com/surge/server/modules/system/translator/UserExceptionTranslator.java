@@ -14,11 +14,11 @@ public class UserExceptionTranslator implements JimmerExceptionTranslator {
     public Exception translateNotUnique(SaveException.NotUnique e, ExceptionTranslator.Args args) {
         //  验证账号是否存在
         if (e.isMatched(UserProps.ACCOUNT)) return new BusinessException(SystemCode.USER_ACCOUNT_EXISTS);
-        
+
         //  验证手机号是否存在
         if (e.isMatched(UserProps.PHONE_NUMBER))
             return new BusinessException(SystemCode.USER_PHONE_NUMBER_EXISTS);
-        
+
         //  验证邮箱是否存在
         if (e.isMatched(UserProps.EMAIL)) return new BusinessException(SystemCode.USER_EMAIL_EXISTS);
         return null;

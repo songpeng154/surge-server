@@ -33,7 +33,7 @@ public class DictController {
      * @param sorts    排序字段
      * @return 字典列表
      */
-    @GetMapping("/")
+    @GetMapping
     public R<List<DictSelfView>> getDictList(DictSpec dictSpec, @RequestParam(required = false) String sorts) {
         return R.success(dictService.getListBySpec(dictSpec, sorts));
     }
@@ -72,7 +72,7 @@ public class DictController {
      * @param dictSaveDto 字典创建参数
      * @return 字典 id
      */
-    @PostMapping("/")
+    @PostMapping
     public R<Long> createDict(@Valid @RequestBody DictSaveDto dictSaveDto) {
         return R.success(dictService.create(dictSaveDto));
     }

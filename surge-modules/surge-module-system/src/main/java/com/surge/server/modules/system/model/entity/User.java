@@ -32,6 +32,8 @@ public interface User extends BaseEntity {
     
     /**
      * 邮箱
+     * <p>
+     * 空字符串表示未填写，保存前会归一化为 null；非空邮箱需要保证唯一。
      */
     @Nullable
     @Key(group = "email")
@@ -39,6 +41,8 @@ public interface User extends BaseEntity {
     
     /**
      * 手机号
+     * <p>
+     * 空字符串表示未填写，保存前会归一化为 null；非空手机号需要保证唯一。
      */
     @Nullable
     @Key(group = "phoneNumber")
@@ -74,8 +78,8 @@ public interface User extends BaseEntity {
     /**
      * 逻辑删除
      */
-    @LogicalDeleted("true")
-    boolean deleted();
+    @LogicalDeleted
+    long deleted();
     
     /**
      * 组织
@@ -93,7 +97,7 @@ public interface User extends BaseEntity {
             inverseJoinColumnName = "role_id",
             logicalDeletedFilter = @JoinTable.LogicalDeletedFilter(
                     columnName = "deleted",
-                    value = "true"
+                    type = long.class
             )
     )
     List<Role> roles();

@@ -1,7 +1,6 @@
 export com.surge.server.modules.system.model.entity.User
     -> package com.surge.server.modules.system.dto
 
-import jakarta.validation.constraints.NotBlank
 import jakarta.validation.constraints.NotNull
 import jakarta.validation.constraints.Pattern
 import jakarta.validation.constraints.Email
@@ -9,7 +8,7 @@ import com.surge.server.common.constant.RegexConstant
 import com.surge.server.infra.translation.annotation.Translator
 import com.surge.server.infra.translation.enums.TranslationType
 
-input UserSaveDto {
+input UserCreateDto {
     @NotNull
     @Pattern(regexp = RegexConstant.ACCOUNT_REGEX, message = "账号必须是8-16位的数字或字母组合")
     account
@@ -17,7 +16,7 @@ input UserSaveDto {
     @Email
     email
 
-    @Pattern(regexp = RegexConstant.PHONE_REGEX, message = "手机号码格式错误")
+    @Pattern(regexp = RegexConstant.PHONE_OR_EMPTY_REGEX, message = "手机号码格式错误")
     phoneNumber
 
     @NotNull
@@ -45,6 +44,40 @@ input UserSaveDto {
     id(organization) as organizationId
 }
 
+input UserUpdateDto {
+    @NotNull
+    @Pattern(regexp = RegexConstant.ACCOUNT_REGEX, message = "账号必须是8-16位的数字或字母组合")
+    account
+
+    @Email
+    email
+
+    @Pattern(regexp = RegexConstant.PHONE_OR_EMPTY_REGEX, message = "手机号码格式错误")
+    phoneNumber
+
+    gender
+
+    avatar
+
+    @NotNull
+    status
+
+    @NotNull
+    @Pattern(regexp = RegexConstant.NICKNAME_REGEX, message = "昵称必须是2-8位的数字或字母组合")
+    nickname
+
+    /**
+     * 角色 ID 列表
+     */
+    id(roles)? as roleIds
+
+    /**
+     * 组织 ID
+     */
+    id(organization) as organizationId
+}
+
+
 input UserUpdateStatusDto {
     @NotNull
     status
@@ -69,7 +102,6 @@ input UserAssignRolesDto {
     id(roles) as roleIds
 }
 
-
 // 用户视图
 UserView {
     #allScalars
@@ -92,6 +124,8 @@ UserView {
      */
     @Translator(type = TranslationType.USER_ID_TO_NAME)
     createByName: String?
+
+    organizationId
 
     roles {
         #allScalars
@@ -119,6 +153,9 @@ UserSelfView {
      */
     @Translator(type = TranslationType.USER_ID_TO_NAME)
     createByName: String?
+
+    organizationId
+
     -password
 }
 
@@ -145,7 +182,3 @@ specification UserSpec {
 
     like/i(nickname)
 }
-
-
-
-

@@ -69,7 +69,7 @@ public interface UserService {
      * @param userDto 用户参数
      * @return 用户 id
      */
-    long create(UserSaveDto userDto);
+    long create(UserCreateDto userDto);
     
     /**
      * 更新用户
@@ -77,7 +77,7 @@ public interface UserService {
      * @param id      用户 id
      * @param userDto 用户参数
      */
-    void update(long id, UserSaveDto userDto);
+    void update(long id, UserUpdateDto userDto);
     
     /**
      * 更新用户状态
@@ -151,12 +151,11 @@ public interface UserService {
     
     
     /**
-     * 更新用户密码
+     * 管理员重置用户密码
      *
-     * @param userId      用户 id
-     * @param newPassword 新密码
+     * @param userId 用户 id
      */
-    void updatePasswordByAdmin(long userId, String newPassword);
+    void resetPasswordByAdmin(long userId);
 
     /**
      * 确保用户存在

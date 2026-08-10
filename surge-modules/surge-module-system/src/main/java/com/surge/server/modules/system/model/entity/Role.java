@@ -43,8 +43,8 @@ public interface Role extends BaseEntity {
     /**
      * 逻辑删除
      */
-    @LogicalDeleted("true")
-    boolean deleted();
+    @LogicalDeleted
+    long deleted();
     
     
     /**
@@ -63,7 +63,7 @@ public interface Role extends BaseEntity {
             inverseJoinColumnName = "permission_id",
             logicalDeletedFilter = @JoinTable.LogicalDeletedFilter(
                     columnName = "deleted",
-                    value = "true"
+                    type = long.class
             )
     )
     List<Permission> permissions();

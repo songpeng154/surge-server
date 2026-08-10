@@ -3,17 +3,12 @@ package com.surge.server.modules.system.controller;
 import com.surge.server.common.entity.R;
 import com.surge.server.infra.orm.entity.PageParam;
 import com.surge.server.infra.orm.entity.PageResult;
-import com.surge.server.modules.system.dto.UserSpec;
-import com.surge.server.modules.system.dto.UserSelfView;
-import com.surge.server.modules.system.dto.UserView;
-import com.surge.server.modules.system.dto.UserSaveDto;
-import com.surge.server.modules.system.dto.UserUpdateStatusDto;
-import com.surge.server.modules.system.dto.UserAssignRolesDto;
+import com.surge.server.modules.system.dto.*;
 import com.surge.server.modules.system.service.user.UserService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
-import org.redisson.api.RedissonClient;
+
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -28,7 +23,7 @@ import java.util.List;
 @Validated
 public class UserController {
     private final UserService userService;
-    
+
     /**
      * 获取全部用户
      *
@@ -36,14 +31,14 @@ public class UserController {
      * @param sorts    排序参数
      * @return 用户列表
      */
-    @GetMapping("/")
+    @GetMapping
     public R<List<UserSelfView>> getUserList(
             @Valid UserSpec userSpec,
             @RequestParam(required = false) String sorts
     ) {
         return R.success(userService.getListBySpec(userSpec, sorts));
     }
-    
+
     /**
      * 获取用户分页列表
      *
@@ -60,7 +55,7 @@ public class UserController {
     ) {
         return R.success(userService.getPageListSpec(pageParam, userSpec, sorts));
     }
-    
+
     /**
      * 获取用户详情
      *
@@ -71,18 +66,18 @@ public class UserController {
     public R<UserView> getUserDetail(@PathVariable @NotNull Long id) {
         return R.success(userService.getDetailById(id));
     }
-    
+
     /**
      * 创建用户
      *
      * @param userDto 用户参数
      * @return 用户 id
      */
-    @PostMapping("/")
-    public R<Long> createUser(@Valid @RequestBody UserSaveDto userDto) {
+    @PostMapping
+    public R<Long> createUser(@Valid @RequestBody UserCreateDto userDto) {
         return R.success(userService.create(userDto));
     }
-    
+
     /**
      * 更新用户
      *
@@ -91,11 +86,11 @@ public class UserController {
      * @return 更新结果
      */
     @PutMapping("/{id}")
-    public R<Void> updateUser(@PathVariable @NotNull long id, @Valid @RequestBody UserSaveDto userDto) {
+    public R<Void> updateUser(@PathVariable @NotNull long id, @Valid @RequestBody UserUpdateDto userDto) {
         userService.update(id, userDto);
         return R.success();
     }
-    
+
     /**
      * 更新用户状态
      *
@@ -111,7 +106,7 @@ public class UserController {
         userService.updateStatus(id, userUpdateStatusDto);
         return R.success();
     }
-    
+
     /**
      * 分配角色
      *
@@ -127,7 +122,7 @@ public class UserController {
         userService.assignRoles(id, userAssignRolesDto);
         return R.success();
     }
-    
+
     /**
      * 删除用户
      *
@@ -160,5 +155,17 @@ public class UserController {
     @GetMapping("/{id}/button-permissions")
     public R<List<String>> getButtonPermissionsByUserId(@PathVariable @NotNull Long id) {
         return R.success(userService.getButtonPermissionsByUserId(id));
+    }
+
+    /**
+     * 管理员重置用户密码
+     *
+     * @param id 用户 id
+     * @return 重置结果
+     */
+    @PutMapping("/{id}/password")
+    public R<Void> resetPassword(@PathVariable @NotNull long id) {
+        userService.resetPasswordByAdmin(id);
+        return R.success();
     }
 }

@@ -32,7 +32,7 @@ public class DictItemController {
      * @param spec 字典项查询条件
      * @return 字典项列表
      */
-    @GetMapping("/")
+    @GetMapping
     public R<List<DictItemSelfView>> getList(@Valid DictItemSpec spec) {
         return R.success(dictItemService.getListBySpec(spec));
     }
@@ -66,7 +66,7 @@ public class DictItemController {
      * @param dto 字典创建参数
      * @return 字典项 id
      */
-    @PostMapping("/")
+    @PostMapping
     public R<Long> create(@Valid @RequestBody DictItemSaveDto dto) {
         return R.success(dictItemService.create(dto));
     }

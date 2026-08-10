@@ -116,8 +116,8 @@ public interface Permission extends BaseEntity {
     /**
      * 逻辑删除
      */
-    @LogicalDeleted("true")
-    boolean deleted();
+    @LogicalDeleted
+    long deleted();
     
     /**
      * 父权限

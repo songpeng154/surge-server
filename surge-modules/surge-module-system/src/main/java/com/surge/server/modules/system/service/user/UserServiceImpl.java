@@ -1,6 +1,7 @@
 package com.surge.server.modules.system.service.user;
 
 import com.surge.server.common.exception.BusinessException;
+import com.surge.server.common.utils.StringUtils;
 import com.surge.server.infra.auth.config.AuthProperties;
 import com.surge.server.infra.orm.entity.PageParam;
 import com.surge.server.infra.orm.entity.PageResult;
@@ -122,7 +123,9 @@ public class UserServiceImpl implements UserService {
      */
     @Override
     @Transactional
-    public long create(@Validated UserSaveDto userDto) {
+    public long create(@Validated UserCreateDto userDto) {
+        userDto.setEmail(StringUtils.emptyToNull(userDto.getEmail()));
+        userDto.setPhoneNumber(StringUtils.emptyToNull(userDto.getPhoneNumber()));
         return userRepository
                 .insertAndCheckAssociations(userDto)
                 .getModifiedEntity()
@@ -137,9 +140,11 @@ public class UserServiceImpl implements UserService {
      */
     @Override
     @Transactional
-    public void update(long id, @Validated UserSaveDto userDto) {
+    public void update(long id, @Validated UserUpdateDto userDto) {
         // 确保用户存在
         ensureUserExist(id);
+        userDto.setEmail(StringUtils.emptyToNull(userDto.getEmail()));
+        userDto.setPhoneNumber(StringUtils.emptyToNull(userDto.getPhoneNumber()));
         userRepository.updateAndCheckAssociations(userDto.toEntityById(id));
         
         redisCacheTemplate.hashPut(SysCacheKey.USER_NICKNAME, id, userDto.getNickname());
@@ -267,11 +272,12 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public void updatePasswordByAdmin(long userId, String newPassword) {
+    public void resetPasswordByAdmin(long userId) {
         ensureUserExist(userId);
+        String defaultPassword = authProperties.getUserDefaultPassword();
         String encodedPassword = authProperties.isPasswordEncrypt()
-                ? passwordEncoder.encode(newPassword)
-                : newPassword;
+                ? passwordEncoder.encode(defaultPassword)
+                : defaultPassword;
         userRepository.updatePassword(userId, encodedPassword);
     }
 
@@ -286,5 +292,5 @@ public class UserServiceImpl implements UserService {
         if (!b)
             throw new BusinessException(SystemCode.USER_NOT_FOUND);
     }
-    
+
 }

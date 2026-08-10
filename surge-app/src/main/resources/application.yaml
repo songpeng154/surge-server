@@ -73,6 +73,7 @@ infra:
       wait-time: 5
       lease-time: 10
   auth:
+    user-default-password: "123456"
     whitelist:
       - /*.html
       - /**/*.html
