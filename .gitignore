@@ -34,3 +34,9 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Docker runtime ###
+/deploy/docker/.env
+/deploy/docker/mysql/data/
+/deploy/docker/mysql/log/
+/deploy/docker/redis/data/
