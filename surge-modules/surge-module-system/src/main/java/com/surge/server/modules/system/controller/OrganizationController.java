@@ -27,7 +27,7 @@ public class OrganizationController {
      * @return 组织列表
      */
     @GetMapping
-    public R<List<OrganizationSelfView>> getOrganizationList() {
+    public R<List<OrganizationSummaryView>> getOrganizationList() {
         return R.success(organizationService.getList());
     }
     
@@ -38,7 +38,7 @@ public class OrganizationController {
      * @return 组织详情
      */
     @GetMapping("/{id}")
-    public R<OrganizationView> getOrganizationDetail(@NotNull @PathVariable Long id) {
+    public R<OrganizationDetailView> getOrganizationDetail(@NotNull @PathVariable Long id) {
         return R.success(organizationService.getDetailById(id));
     }
     

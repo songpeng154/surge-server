@@ -4,7 +4,7 @@ export com.surge.server.modules.system.model.entity.Permission
 import jakarta.validation.constraints.NotBlank
 import jakarta.validation.constraints.NotNull
 
-PermissionView {
+PermissionDetailView {
     #allScalars
 
     parentId
@@ -14,7 +14,7 @@ PermissionView {
     }
 }
 
-PermissionSelfView {
+PermissionSummaryView {
     #allScalars
 
     parentId

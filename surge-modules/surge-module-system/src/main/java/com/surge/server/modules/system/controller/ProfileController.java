@@ -3,7 +3,7 @@ package com.surge.server.modules.system.controller;
 import cn.dev33.satoken.stp.StpUtil;
 import com.surge.server.common.entity.R;
 import com.surge.server.modules.system.dto.UserUpdateProfileDto;
-import com.surge.server.modules.system.dto.UserView;
+import com.surge.server.modules.system.dto.UserDetailView;
 import com.surge.server.modules.system.model.dto.UpdatePasswordDto;
 import com.surge.server.modules.system.model.vo.UserProfileView;
 import com.surge.server.modules.system.service.user.UserService;
@@ -28,7 +28,7 @@ public class ProfileController {
     public R<UserProfileView> getCurrentUser() {
         long userId = StpUtil.getLoginIdAsLong();
         
-        UserView userinfo = userService.getDetailById(userId);
+        UserDetailView userinfo = userService.getDetailById(userId);
 
         UserProfileView profileView =  UserProfileView
                 .builder()

@@ -32,7 +32,7 @@ public class UserController {
      * @return 用户列表
      */
     @GetMapping
-    public R<List<UserSelfView>> getUserList(
+    public R<List<UserSummaryView>> getUserList(
             @Valid UserSpec userSpec,
             @RequestParam(required = false) String sorts
     ) {
@@ -48,7 +48,7 @@ public class UserController {
      * @return 用户分页列表
      */
     @GetMapping("/page")
-    public R<PageResult<UserSelfView>> getUserPageList(
+    public R<PageResult<UserSummaryView>> getUserPageList(
             @Validated PageParam pageParam,
             UserSpec userSpec,
             @RequestParam(required = false) String sorts
@@ -63,7 +63,7 @@ public class UserController {
      * @return 用户详情
      */
     @GetMapping("/{id}")
-    public R<UserView> getUserDetail(@PathVariable @NotNull Long id) {
+    public R<UserDetailView> getUserDetail(@PathVariable @NotNull Long id) {
         return R.success(userService.getDetailById(id));
     }
 

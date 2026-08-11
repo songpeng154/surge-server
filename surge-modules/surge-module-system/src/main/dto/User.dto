@@ -103,7 +103,7 @@ input UserAssignRolesDto {
 }
 
 // 用户视图
-UserView {
+UserDetailView {
     #allScalars
     -password
 
@@ -133,7 +133,7 @@ UserView {
 }
 
 // 简单用户视图
-UserSelfView {
+UserSummaryView {
     #allScalars
 
     /**

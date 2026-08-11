@@ -2,7 +2,7 @@ package com.surge.server.modules.system.controller;
 
 import com.surge.server.common.entity.R;
 import com.surge.server.modules.system.entity.dto.DictItemSaveDto;
-import com.surge.server.modules.system.entity.dto.DictItemSelfView;
+import com.surge.server.modules.system.entity.dto.DictItemSummaryView;
 import com.surge.server.modules.system.entity.dto.DictItemSpec;
 import com.surge.server.modules.system.service.dict.DictItemService;
 import jakarta.validation.Valid;
@@ -33,7 +33,7 @@ public class DictItemController {
      * @return 字典项列表
      */
     @GetMapping
-    public R<List<DictItemSelfView>> getList(@Valid DictItemSpec spec) {
+    public R<List<DictItemSummaryView>> getList(@Valid DictItemSpec spec) {
         return R.success(dictItemService.getListBySpec(spec));
     }
     
@@ -44,7 +44,7 @@ public class DictItemController {
      * @return 字典项列表
      */
     @GetMapping("/code/{code}")
-    public R<List<DictItemSelfView>> getListByCode(@NonNull @PathVariable String code) {
+    public R<List<DictItemSummaryView>> getListByCode(@NonNull @PathVariable String code) {
         return R.success(dictItemService.getListByDictCode(code));
     }
     
@@ -56,7 +56,7 @@ public class DictItemController {
      * @return 字典项分组 Map：Key 为字典编码，Value 为对应的字典项列表
      */
     @GetMapping("/grouped")
-    public R<Map<String, List<DictItemSelfView>>> getGroupedDictItemsByCodes(@NotEmpty @RequestParam List<String> codes) {
+    public R<Map<String, List<DictItemSummaryView>>> getGroupedDictItemsByCodes(@NotEmpty @RequestParam List<String> codes) {
         return R.success(dictItemService.getGroupedDictItemsByCodes(codes));
     }
     

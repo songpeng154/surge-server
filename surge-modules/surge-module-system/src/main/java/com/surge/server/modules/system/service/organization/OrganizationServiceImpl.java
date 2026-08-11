@@ -21,8 +21,8 @@ public class OrganizationServiceImpl implements OrganizationService {
      * @return 组织列表
      */
     @Override
-    public List<OrganizationSelfView> getList() {
-        return organizationRepository.findAll(OrganizationSelfView.class);
+    public List<OrganizationSummaryView> getList() {
+        return organizationRepository.findAll(OrganizationSummaryView.class);
     }
     
     /**
@@ -32,8 +32,8 @@ public class OrganizationServiceImpl implements OrganizationService {
      * @return 组织详情
      */
     @Override
-    public OrganizationView getDetailById(Long id) {
-        OrganizationView org = organizationRepository.findById(id, OrganizationView.class);
+    public OrganizationDetailView getDetailById(Long id) {
+        OrganizationDetailView org = organizationRepository.findById(id, OrganizationDetailView.class);
         if (org == null) throw new BusinessException(SystemCode.ORG_NOT_FOUND);
         return org;
     }

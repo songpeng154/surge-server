@@ -19,7 +19,7 @@ public interface UserService {
      * @param sorts         排序字段
      * @return 用户列表
      */
-    List<UserSelfView> getListBySpec(Specification<User> specification, String sorts);
+    List<UserSummaryView> getListBySpec(Specification<User> specification, String sorts);
     
     
     /**
@@ -29,7 +29,7 @@ public interface UserService {
      * @param specification 查询参数
      * @return 用户列表
      */
-    PageResult<UserSelfView> getPageListSpec(PageParam pageParam, Specification<User> specification, String sorts);
+    PageResult<UserSummaryView> getPageListSpec(PageParam pageParam, Specification<User> specification, String sorts);
     
     /**
      * 根据 ID 列表获取用户昵称映射
@@ -45,7 +45,7 @@ public interface UserService {
      * @param id 用户 id
      * @return 用户详情
      */
-    UserView getDetailById(Long id);
+    UserDetailView getDetailById(Long id);
 
     /**
      * 根据账号获取用户认证信息
@@ -123,7 +123,7 @@ public interface UserService {
      * @param userId   用户 id
      * @return 菜单扁平列表
      */
-    List<PermissionSelfView> getMenusByUserId(long userId);
+    List<PermissionSummaryView> getMenusByUserId(long userId);
     
     /**
      * 根据用户 id 查询用户的角色列表
@@ -131,7 +131,7 @@ public interface UserService {
      * @param userId 用户 id
      * @return 角色列表
      */
-    List<RoleSelfView> getRolesByUserId(long userId);
+    List<RoleSummaryView> getRolesByUserId(long userId);
 
     /**
      * 更新用户个人信息

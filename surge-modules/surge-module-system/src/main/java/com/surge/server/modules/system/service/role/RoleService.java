@@ -4,8 +4,8 @@ import com.surge.server.infra.orm.entity.PageParam;
 import com.surge.server.infra.orm.entity.PageResult;
 import com.surge.server.modules.system.dto.RoleAssignUsersDto;
 import com.surge.server.modules.system.dto.RoleSaveDto;
-import com.surge.server.modules.system.dto.RoleSelfView;
-import com.surge.server.modules.system.dto.RoleView;
+import com.surge.server.modules.system.dto.RoleSummaryView;
+import com.surge.server.modules.system.dto.RoleDetailView;
 import com.surge.server.modules.system.model.entity.Role;
 import org.babyfish.jimmer.Specification;
 
@@ -20,7 +20,7 @@ public interface RoleService {
      * @param sorts         排序字段
      * @return 角色列表
      */
-    List<RoleSelfView> getListBySpec(Specification<Role> specification, String sorts);
+    List<RoleSummaryView> getListBySpec(Specification<Role> specification, String sorts);
     
     /**
      * 根据条件获取角色分页列表
@@ -30,7 +30,7 @@ public interface RoleService {
      * @param sorts         排序字段
      * @return 角色列表
      */
-    PageResult<RoleSelfView> getPageListBySpec(PageParam pageParam, Specification<Role> specification, String sorts);
+    PageResult<RoleSummaryView> getPageListBySpec(PageParam pageParam, Specification<Role> specification, String sorts);
     
     /**
      * 根据 ID 获取角色详情
@@ -38,7 +38,7 @@ public interface RoleService {
      * @param id 角色 id
      * @return 角色详情
      */
-    RoleView getDetailById(Long id);
+    RoleDetailView getDetailById(Long id);
     
     /**
      * 创建角色

@@ -31,7 +31,7 @@ public class RoleController {
      * @return 角色列表
      */
     @GetMapping
-    public R<List<RoleSelfView>> getRoleList(
+    public R<List<RoleSummaryView>> getRoleList(
             RoleSpec roleSpec,
             @RequestParam(required = false) String sorts
     ) {
@@ -47,7 +47,7 @@ public class RoleController {
      * @return 角色列表
      */
     @GetMapping("/page")
-    public R<PageResult<RoleSelfView>> getRolePageList(
+    public R<PageResult<RoleSummaryView>> getRolePageList(
             @Validated PageParam pageParam,
             RoleSpec roleSpec,
             @RequestParam(required = false) String sorts
@@ -62,7 +62,7 @@ public class RoleController {
      * @return 角色详情
      */
     @GetMapping("/{id}")
-    public R<RoleView> getRoleDetail(@NotNull @PathVariable Long id) {
+    public R<RoleDetailView> getRoleDetail(@NotNull @PathVariable Long id) {
         return R.success(roleService.getDetailById(id));
     }
     

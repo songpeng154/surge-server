@@ -6,8 +6,8 @@ import com.surge.server.infra.orm.entity.PageResult;
 import com.surge.server.modules.system.enums.SystemCode;
 import com.surge.server.modules.system.model.entity.Dict;
 import com.surge.server.modules.system.entity.dto.DictSaveDto;
-import com.surge.server.modules.system.entity.dto.DictSelfView;
-import com.surge.server.modules.system.entity.dto.DictView;
+import com.surge.server.modules.system.entity.dto.DictSummaryView;
+import com.surge.server.modules.system.entity.dto.DictDetailView;
 import com.surge.server.modules.system.repository.DictRepository;
 import lombok.RequiredArgsConstructor;
 import org.babyfish.jimmer.Specification;
@@ -29,8 +29,8 @@ public class DictServiceImpl implements DictService {
      * @return 字典列表
      */
     @Override
-    public List<DictSelfView> getListBySpec(Specification<Dict> specification, String sorts) {
-        return dictRepository.findListBySpec(specification, sorts, DictSelfView.class);
+    public List<DictSummaryView> getListBySpec(Specification<Dict> specification, String sorts) {
+        return dictRepository.findListBySpec(specification, sorts, DictSummaryView.class);
     }
     
     /**
@@ -42,12 +42,12 @@ public class DictServiceImpl implements DictService {
      * @return 字典列表
      */
     @Override
-    public PageResult<DictSelfView> getPageListBySpec(
+    public PageResult<DictSummaryView> getPageListBySpec(
             PageParam pageParam,
             Specification<Dict> specification,
             String sorts
     ) {
-        return dictRepository.findPageListBySpec(pageParam, specification, sorts, DictSelfView.class);
+        return dictRepository.findPageListBySpec(pageParam, specification, sorts, DictSummaryView.class);
     }
     
     /**
@@ -57,8 +57,8 @@ public class DictServiceImpl implements DictService {
      * @return 字典详情
      */
     @Override
-    public DictView getDetailById(Long id) {
-        DictView dict = dictRepository.findById(id, DictView.class);
+    public DictDetailView getDetailById(Long id) {
+        DictDetailView dict = dictRepository.findById(id, DictDetailView.class);
         if (dict == null)
             throw new BusinessException(SystemCode.DICT_NOT_FOUND);
         return dict;

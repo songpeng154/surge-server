@@ -4,9 +4,9 @@ import com.surge.server.common.entity.R;
 import com.surge.server.infra.orm.entity.PageParam;
 import com.surge.server.infra.orm.entity.PageResult;
 import com.surge.server.modules.system.entity.dto.DictSaveDto;
-import com.surge.server.modules.system.entity.dto.DictSelfView;
+import com.surge.server.modules.system.entity.dto.DictSummaryView;
 import com.surge.server.modules.system.entity.dto.DictSpec;
-import com.surge.server.modules.system.entity.dto.DictView;
+import com.surge.server.modules.system.entity.dto.DictDetailView;
 import com.surge.server.modules.system.service.dict.DictService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
@@ -34,7 +34,7 @@ public class DictController {
      * @return 字典列表
      */
     @GetMapping
-    public R<List<DictSelfView>> getDictList(DictSpec dictSpec, @RequestParam(required = false) String sorts) {
+    public R<List<DictSummaryView>> getDictList(DictSpec dictSpec, @RequestParam(required = false) String sorts) {
         return R.success(dictService.getListBySpec(dictSpec, sorts));
     }
     
@@ -47,7 +47,7 @@ public class DictController {
      * @return 字典列表
      */
     @GetMapping("/page")
-    public R<PageResult<DictSelfView>> getDictPageList(
+    public R<PageResult<DictSummaryView>> getDictPageList(
             PageParam pageParam,
             DictSpec dictSpec,
             @RequestParam(required = false) String sorts
@@ -62,7 +62,7 @@ public class DictController {
      * @return 字典详情
      */
     @GetMapping("/{id}")
-    public R<DictView> getDictDetail(@PathVariable @NotNull Long id) {
+    public R<DictDetailView> getDictDetail(@PathVariable @NotNull Long id) {
         return R.success(dictService.getDetailById(id));
     }
     

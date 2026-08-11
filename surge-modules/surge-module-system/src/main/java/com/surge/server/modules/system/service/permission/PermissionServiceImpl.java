@@ -20,8 +20,8 @@ public class PermissionServiceImpl implements PermissionService {
      * @return 权限列表
      */
     @Override
-    public List<PermissionSelfView> getList() {
-        return permissionRepository.findAll(PermissionSelfView.class);
+    public List<PermissionSummaryView> getList() {
+        return permissionRepository.findAll(PermissionSummaryView.class);
     }
 
     /**
@@ -41,8 +41,8 @@ public class PermissionServiceImpl implements PermissionService {
      * @return 权限详情
      */
     @Override
-    public PermissionView getDetailById(long id) {
-        PermissionView permission = permissionRepository.findById(id, PermissionView.class);
+    public PermissionDetailView getDetailById(long id) {
+        PermissionDetailView permission = permissionRepository.findById(id, PermissionDetailView.class);
         if (permission == null)
             throw new BusinessException(SystemCode.PERMISSION_NOT_FOUND);
         return permission;

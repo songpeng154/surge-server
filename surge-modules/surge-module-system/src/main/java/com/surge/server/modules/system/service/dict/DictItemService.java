@@ -2,8 +2,8 @@ package com.surge.server.modules.system.service.dict;
 
 import com.surge.server.modules.system.model.entity.DictItem;
 import com.surge.server.modules.system.entity.dto.DictItemSaveDto;
-import com.surge.server.modules.system.entity.dto.DictItemSelfView;
-import com.surge.server.modules.system.entity.dto.DictItemView;
+import com.surge.server.modules.system.entity.dto.DictItemSummaryView;
+import com.surge.server.modules.system.entity.dto.DictItemDetailView;
 import org.babyfish.jimmer.Specification;
 
 import java.util.List;
@@ -16,7 +16,7 @@ public interface DictItemService {
      * @param specification 查询条件
      * @return 字典项列表
      */
-    List<DictItemSelfView> getListBySpec(Specification<DictItem> specification);
+    List<DictItemSummaryView> getListBySpec(Specification<DictItem> specification);
     
     /**
      * 根据字典编码获取字典项列表
@@ -24,7 +24,7 @@ public interface DictItemService {
      * @param dictCode 字典编码
      * @return 字典项列表
      */
-    List<DictItemSelfView> getListByDictCode(String dictCode);
+    List<DictItemSummaryView> getListByDictCode(String dictCode);
     
     /**
      * 按字典代码分组字典项
@@ -32,7 +32,7 @@ public interface DictItemService {
      * @param codes 字典编码列表
      * @return 字典项分组 Map：Key 为字典编码，Value 为对应的字典项列表
      */
-    Map<String, List<DictItemSelfView>> getGroupedDictItemsByCodes(List<String> codes);
+    Map<String, List<DictItemSummaryView>> getGroupedDictItemsByCodes(List<String> codes);
     
     /**
      * 根据字典编码和字典值批量查询 label 映射。
@@ -49,7 +49,7 @@ public interface DictItemService {
      * @param id 字典项 ID
      * @return 字典项详情
      */
-    DictItemView getDetailById(Long id);
+    DictItemDetailView getDetailById(Long id);
     
     /**
      * 创建字典项

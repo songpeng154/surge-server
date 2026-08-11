@@ -5,14 +5,14 @@ import jakarta.validation.constraints.NotBlank
 import jakarta.validation.constraints.NotNull
 
 
-RoleView {
+RoleDetailView {
     #allScalars
     permissions {
         #allScalars
     }
 }
 
-RoleSelfView {
+RoleSummaryView {
     #allScalars
 }
 

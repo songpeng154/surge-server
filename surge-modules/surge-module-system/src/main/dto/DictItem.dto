@@ -4,7 +4,7 @@ export com.surge.server.modules.system.model.entity.DictItem
 import jakarta.validation.constraints.NotBlank
 import jakarta.validation.constraints.NotNull
 
-DictItemView {
+DictItemDetailView {
     #allScalars
 
     dict {
@@ -12,7 +12,7 @@ DictItemView {
     }
 }
 
-DictItemSelfView {
+DictItemSummaryView {
     #allScalars
 
     flat(dict) {

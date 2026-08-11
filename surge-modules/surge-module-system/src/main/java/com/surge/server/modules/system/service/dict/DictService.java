@@ -4,8 +4,8 @@ import com.surge.server.infra.orm.entity.PageParam;
 import com.surge.server.infra.orm.entity.PageResult;
 import com.surge.server.modules.system.model.entity.Dict;
 import com.surge.server.modules.system.entity.dto.DictSaveDto;
-import com.surge.server.modules.system.entity.dto.DictSelfView;
-import com.surge.server.modules.system.entity.dto.DictView;
+import com.surge.server.modules.system.entity.dto.DictSummaryView;
+import com.surge.server.modules.system.entity.dto.DictDetailView;
 import org.babyfish.jimmer.Specification;
 
 import java.util.List;
@@ -19,7 +19,7 @@ public interface DictService {
      * @param sorts         排序字段
      * @return 字典列表
      */
-    List<DictSelfView> getListBySpec(Specification<Dict> specification, String sorts);
+    List<DictSummaryView> getListBySpec(Specification<Dict> specification, String sorts);
     
     /**
      * 根据条件获取字典分页列表
@@ -29,7 +29,7 @@ public interface DictService {
      * @param sorts         排序字段
      * @return 字典列表
      */
-    PageResult<DictSelfView> getPageListBySpec(PageParam pageParam, Specification<Dict> specification, String sorts);
+    PageResult<DictSummaryView> getPageListBySpec(PageParam pageParam, Specification<Dict> specification, String sorts);
     
     /**
      * 根据 ID 获取字典详情
@@ -37,7 +37,7 @@ public interface DictService {
      * @param id 字典 id
      * @return 字典详情
      */
-    DictView getDetailById(Long id);
+    DictDetailView getDetailById(Long id);
     
     /**
      * 创建字典

@@ -6,8 +6,8 @@ import com.surge.server.infra.redis.utils.RedisCacheTemplate;
 import com.surge.server.modules.system.constant.SysCacheKey;
 import com.surge.server.modules.system.model.entity.DictItem;
 import com.surge.server.modules.system.entity.dto.DictItemSaveDto;
-import com.surge.server.modules.system.entity.dto.DictItemSelfView;
-import com.surge.server.modules.system.entity.dto.DictItemView;
+import com.surge.server.modules.system.entity.dto.DictItemSummaryView;
+import com.surge.server.modules.system.entity.dto.DictItemDetailView;
 import com.surge.server.modules.system.enums.SystemCode;
 import com.surge.server.modules.system.repository.DictItemRepository;
 import lombok.RequiredArgsConstructor;
@@ -34,8 +34,8 @@ public class DictItemServiceImpl implements DictItemService {
      * @return 字典项列表
      */
     @Override
-    public List<DictItemSelfView> getListBySpec(Specification<DictItem> specification) {
-        return dictItemRepository.findListBySpec(specification, DictItemSelfView.class);
+    public List<DictItemSummaryView> getListBySpec(Specification<DictItem> specification) {
+        return dictItemRepository.findListBySpec(specification, DictItemSummaryView.class);
     }
     
     /**
@@ -45,8 +45,8 @@ public class DictItemServiceImpl implements DictItemService {
      * @return 字典项列表
      */
     @Override
-    public List<DictItemSelfView> getListByDictCode(String dictCode) {
-        return dictItemRepository.findListByDictCode(dictCode, DictItemSelfView.class);
+    public List<DictItemSummaryView> getListByDictCode(String dictCode) {
+        return dictItemRepository.findListByDictCode(dictCode, DictItemSummaryView.class);
     }
     
     /**
@@ -56,10 +56,10 @@ public class DictItemServiceImpl implements DictItemService {
      * @return 字典项分组 Map：Key 为字典编码，Value 为对应的字典项列表
      */
     @Override
-    public Map<String, List<DictItemSelfView>> getGroupedDictItemsByCodes(List<String> codes) {
-        List<DictItemSelfView> list = dictItemRepository.findListByDictCodes(codes, DictItemSelfView.class);
+    public Map<String, List<DictItemSummaryView>> getGroupedDictItemsByCodes(List<String> codes) {
+        List<DictItemSummaryView> list = dictItemRepository.findListByDictCodes(codes, DictItemSummaryView.class);
         return list.stream()
-                .collect(Collectors.groupingBy(DictItemSelfView::getDictCode));
+                .collect(Collectors.groupingBy(DictItemSummaryView::getDictCode));
     }
     
     /**
@@ -80,11 +80,11 @@ public class DictItemServiceImpl implements DictItemService {
                 dictCodes,
                 missingCodes -> {
                     // 查询缺失 dictCode 下全部的子字典项
-                    List<DictItemSelfView> list = dictItemRepository.findListByDictCodes(missingCodes, DictItemSelfView.class);
+                    List<DictItemSummaryView> list = dictItemRepository.findListByDictCodes(missingCodes, DictItemSummaryView.class);
                     
                     Map<String, Map<String, String>> result = new HashMap<>();
                     
-                    for (DictItemSelfView view : list) {
+                    for (DictItemSummaryView view : list) {
                         Map<String, String> map = result.computeIfAbsent(view.getDictCode(), k -> new HashMap<>());
                         
                         map.put(view.getValue(), view.getLabel());
@@ -103,8 +103,8 @@ public class DictItemServiceImpl implements DictItemService {
      * @return 字典项详情
      */
     @Override
-    public DictItemView getDetailById(Long id) {
-        DictItemView dictItem = dictItemRepository.findById(id, DictItemView.class);
+    public DictItemDetailView getDetailById(Long id) {
+        DictItemDetailView dictItem = dictItemRepository.findById(id, DictItemDetailView.class);
         if (dictItem == null)
             throw new BusinessException(SystemCode.DICT_ITEM_NOT_FOUND);
         return dictItem;
@@ -153,7 +153,7 @@ public class DictItemServiceImpl implements DictItemService {
      */
     @Override
     public void deleteById(Long id) {
-        DictItemView view = getDetailById(id);
+        DictItemDetailView view = getDetailById(id);
         String dictCode = view.getDict().getCode();
         dictItemRepository.deleteById(id);
         clearDictCache(dictCode);

@@ -5,7 +5,7 @@ import jakarta.validation.constraints.NotBlank
 import jakarta.validation.constraints.NotNull
 
 // 字典视图
-DictView {
+DictDetailView {
     #allScalars
     dictItems {
         #allScalars
@@ -13,7 +13,7 @@ DictView {
 }
 
 // 字典简单视图
-DictSelfView {
+DictSummaryView {
     #allScalars
 }
 

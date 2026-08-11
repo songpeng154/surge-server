@@ -10,7 +10,7 @@ public interface PermissionService {
      *
      * @return 权限列表
      */
-    List<PermissionSelfView> getList();
+    List<PermissionSummaryView> getList();
 
     /**
      * 获取权限树
@@ -26,7 +26,7 @@ public interface PermissionService {
      * @param id 权限 id
      * @return 权限详情
      */
-    PermissionView getDetailById(long id);
+    PermissionDetailView getDetailById(long id);
     
     /**
      * 创建权限

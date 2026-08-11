@@ -5,14 +5,14 @@ import jakarta.validation.constraints.NotBlank
 import jakarta.validation.constraints.NotNull
 
 
-OrganizationView {
+OrganizationDetailView {
     #allScalars
     parent {
         #allScalars
     }
 }
 
-OrganizationSelfView {
+OrganizationSummaryView {
     #allScalars
 }
 

@@ -1,6 +1,6 @@
 package com.surge.server.modules.system.repository;
 
-import com.surge.server.modules.system.dto.UserView;
+import com.surge.server.modules.system.dto.UserDetailView;
 import com.surge.server.support.IntegrationTest;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,7 +14,7 @@ class UserRepositoryTest extends IntegrationTest {
 
     @Test
     void shouldQueryUserById() {
-        UserView user = userRepository.findById(1L, UserView.class);
+        UserDetailView user = userRepository.findById(1L, UserDetailView.class);
         assertNotNull(user);
     }
 }

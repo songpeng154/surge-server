@@ -5,8 +5,8 @@ import com.surge.server.infra.orm.entity.PageParam;
 import com.surge.server.infra.orm.entity.PageResult;
 import com.surge.server.modules.system.dto.RoleAssignUsersDto;
 import com.surge.server.modules.system.dto.RoleSaveDto;
-import com.surge.server.modules.system.dto.RoleSelfView;
-import com.surge.server.modules.system.dto.RoleView;
+import com.surge.server.modules.system.dto.RoleSummaryView;
+import com.surge.server.modules.system.dto.RoleDetailView;
 import com.surge.server.modules.system.model.entity.Role;
 import com.surge.server.modules.system.enums.SystemCode;
 import com.surge.server.modules.system.repository.RoleRepository;
@@ -30,8 +30,8 @@ public class RoleServiceImpl implements RoleService {
      * @return 角色列表
      */
     @Override
-    public List<RoleSelfView> getListBySpec(Specification<Role> specification, String sorts) {
-        return roleRepository.findListBySpec(specification, sorts, RoleSelfView.class);
+    public List<RoleSummaryView> getListBySpec(Specification<Role> specification, String sorts) {
+        return roleRepository.findListBySpec(specification, sorts, RoleSummaryView.class);
     }
     
     /**
@@ -43,12 +43,12 @@ public class RoleServiceImpl implements RoleService {
      * @return 角色列表
      */
     @Override
-    public PageResult<RoleSelfView> getPageListBySpec(
+    public PageResult<RoleSummaryView> getPageListBySpec(
             PageParam pageParam,
             Specification<Role> specification,
             String sorts
     ) {
-        return roleRepository.findPageListBySpec(pageParam, specification, sorts, RoleSelfView.class);
+        return roleRepository.findPageListBySpec(pageParam, specification, sorts, RoleSummaryView.class);
     }
     
     /**
@@ -58,8 +58,8 @@ public class RoleServiceImpl implements RoleService {
      * @return 角色详情
      */
     @Override
-    public RoleView getDetailById(Long id) {
-        RoleView role = roleRepository.findById(id, RoleView.class);
+    public RoleDetailView getDetailById(Long id) {
+        RoleDetailView role = roleRepository.findById(id, RoleDetailView.class);
         if (role == null) throw new BusinessException(SystemCode.ROLE_NOT_FOUND);
         return role;
     }

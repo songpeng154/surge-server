@@ -12,7 +12,7 @@ public interface OrganizationService {
      *
      * @return 组织列表
      */
-    List<OrganizationSelfView> getList();
+    List<OrganizationSummaryView> getList();
     
     /**
      * 根据 ID 获取组织详情
@@ -20,7 +20,7 @@ public interface OrganizationService {
      * @param id 组织 id
      * @return 组织详情
      */
-    OrganizationView getDetailById(Long id);
+    OrganizationDetailView getDetailById(Long id);
     
     /**
      * 创建组织

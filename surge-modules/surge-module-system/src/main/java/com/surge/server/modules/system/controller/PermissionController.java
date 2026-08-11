@@ -26,7 +26,7 @@ public class PermissionController {
      * @return 权限列表
      */
     @GetMapping
-    public R<List<PermissionSelfView>> getPermissionList() {
+    public R<List<PermissionSummaryView>> getPermissionList() {
         return R.success(permissionService.getList());
     }
 
@@ -47,8 +47,8 @@ public class PermissionController {
      * @return 权限详情
      */
     @GetMapping("/{id}")
-    public R<PermissionView> getPermissionDetail(@PathVariable @NotNull Long id) {
-        PermissionView detail = permissionService.getDetailById(id);
+    public R<PermissionDetailView> getPermissionDetail(@PathVariable @NotNull Long id) {
+        PermissionDetailView detail = permissionService.getDetailById(id);
         return R.success(detail);
     }
     

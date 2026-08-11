@@ -12,6 +12,7 @@ import com.surge.server.modules.system.dto.*;
 import com.surge.server.modules.system.enums.SystemCode;
 import com.surge.server.modules.system.model.dto.UpdatePasswordDto;
 import com.surge.server.modules.system.model.entity.User;
+import com.surge.server.modules.system.repository.RoleRepository;
 import com.surge.server.modules.system.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -21,9 +22,11 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
 
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 
 @Slf4j
 @Service
@@ -31,6 +34,7 @@ import java.util.Objects;
 @Validated
 public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
+    private final RoleRepository roleRepository;
     private final RedisCacheTemplate redisCacheTemplate;
     private final RedisProperties redisProperties;
     private final AuthProperties authProperties;
@@ -44,8 +48,8 @@ public class UserServiceImpl implements UserService {
      * @return 用户列表
      */
     @Override
-    public List<UserSelfView> getListBySpec(Specification<User> specification, String sorts) {
-        return userRepository.findListBySpec(specification, sorts, UserSelfView.class);
+    public List<UserSummaryView> getListBySpec(Specification<User> specification, String sorts) {
+        return userRepository.findListBySpec(specification, sorts, UserSummaryView.class);
     }
     
     /**
@@ -56,12 +60,12 @@ public class UserServiceImpl implements UserService {
      * @return 用户列表
      */
     @Override
-    public PageResult<UserSelfView> getPageListSpec(
+    public PageResult<UserSummaryView> getPageListSpec(
             @Validated PageParam pageParam,
             Specification<User> specification,
             String sorts
     ) {
-        return userRepository.findPageListBySpec(pageParam, specification, sorts, UserSelfView.class);
+        return userRepository.findPageListBySpec(pageParam, specification, sorts, UserSummaryView.class);
     }
     
     /**
@@ -87,8 +91,8 @@ public class UserServiceImpl implements UserService {
      * @return 用户详情
      */
     @Override
-    public UserView getDetailById(Long id) {
-        UserView user = userRepository.findById(id, UserView.class);
+    public UserDetailView getDetailById(Long id) {
+        UserDetailView user = userRepository.findById(id, UserDetailView.class);
         if (user == null)
             throw new BusinessException(SystemCode.USER_NOT_FOUND);
         return user;
@@ -124,6 +128,7 @@ public class UserServiceImpl implements UserService {
     @Override
     @Transactional
     public long create(@Validated UserCreateDto userDto) {
+        ensureRolesEnabled(userDto.getRoleIds());
         userDto.setEmail(StringUtils.emptyToNull(userDto.getEmail()));
         userDto.setPhoneNumber(StringUtils.emptyToNull(userDto.getPhoneNumber()));
         return userRepository
@@ -143,6 +148,7 @@ public class UserServiceImpl implements UserService {
     public void update(long id, @Validated UserUpdateDto userDto) {
         // 确保用户存在
         ensureUserExist(id);
+        ensureRolesEnabled(userDto.getRoleIds());
         userDto.setEmail(StringUtils.emptyToNull(userDto.getEmail()));
         userDto.setPhoneNumber(StringUtils.emptyToNull(userDto.getPhoneNumber()));
         userRepository.updateAndCheckAssociations(userDto.toEntityById(id));
@@ -171,7 +177,28 @@ public class UserServiceImpl implements UserService {
     @Transactional
     public void assignRoles(long id,@Validated UserAssignRolesDto userAssignRolesDto) {
         ensureUserExist(id);
+        ensureRolesEnabled(userAssignRolesDto.getRoleIds());
         userRepository.updateAndCheckAssociations(userAssignRolesDto.toEntityById(id));
+    }
+
+    /**
+     * 确保待分配的角色均存在且已启用
+     *
+     * @param roleIds 角色 ID 列表
+     */
+    private void ensureRolesEnabled(List<Long> roleIds) {
+        if (roleIds == null || roleIds.isEmpty()) return;
+
+        Set<Long> illegalRoleIds = new LinkedHashSet<>(roleIds);
+        List<Long> nonNullRoleIds = illegalRoleIds.stream()
+                .filter(Objects::nonNull)
+                .toList();
+        if (!nonNullRoleIds.isEmpty()) {
+            illegalRoleIds.removeAll(roleRepository.findEnabledIds(nonNullRoleIds));
+        }
+        if (!illegalRoleIds.isEmpty()) {
+            throw new BusinessException(SystemCode.USER_ILLEGAL_ROLE_ID, illegalRoleIds);
+        }
     }
     
     /**
@@ -219,8 +246,8 @@ public class UserServiceImpl implements UserService {
      * @return 菜单扁平列表
      */
     @Override
-    public List<PermissionSelfView> getMenusByUserId(long userId) {
-        return userRepository.findMenusByUserId(userId,PermissionSelfView.class);
+    public List<PermissionSummaryView> getMenusByUserId(long userId) {
+        return userRepository.findMenusByUserId(userId,PermissionSummaryView.class);
     }
     
     /**
@@ -230,8 +257,8 @@ public class UserServiceImpl implements UserService {
      * @return 角色列表
      */
     @Override
-    public List<RoleSelfView> getRolesByUserId(long userId) {
-        return userRepository.findRolesByUserId(userId,RoleSelfView.class);
+    public List<RoleSummaryView> getRolesByUserId(long userId) {
+        return userRepository.findRolesByUserId(userId,RoleSummaryView.class);
     }
     
     /**
